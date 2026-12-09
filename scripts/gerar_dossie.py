@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from datetime import date, datetime, timedelta
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
@@ -35,7 +36,49 @@ def safe_text(raw):
     return s
 
 
-def build(pautas, itens, prior, now):
+def financial_digest(data):
+    """Revisa estrutura de agregados sem confundir eventos de execução orçamentária."""
+    if not isinstance(data, dict) or data.get("schema") != 1 or data.get("status") != "experimental_nao_publicar":
+        raise ValueError("Base financeira com estado ou formato desconhecido")
+    if data.get("exercicio") != 2026 or data.get("fonte") != (
+        "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
+    ):
+        raise ValueError("Fonte financeira inesperada")
+    if not isinstance(data.get("agregados"), list) or not data["agregados"]:
+        raise ValueError("Agregados financeiros vazios")
+    permitted = {"Empenhado", "Valor Liquidado", "Valor Pago", "Anulação"}
+    totals = {}
+    for row in data["agregados"]:
+        month, kind = row.get("mes"), row.get("tipo_original")
+        if type(month) is not int or not 1 <= month <= 12 or kind not in permitted:
+            raise ValueError("Mês ou fase financeira inesperados")
+        if not isinstance(row.get("orgao"), str) or not row["orgao"].strip():
+            raise ValueError("Órgão financeiro inválido")
+        try:
+            amount = Decimal(row["valor_somado_reais"])
+        except (InvalidOperation, KeyError, TypeError):
+            raise ValueError("Valor financeiro inválido") from None
+        if not amount.is_finite() or amount.as_tuple().exponent < -2:
+            raise ValueError("Precisão ou valor financeiro inválido")
+        totals[(month, kind)] = totals.get((month, kind), Decimal("0")) + amount
+    latest_month = max(month for month, _ in totals)
+    events = {
+        kind: f"{totals.get((latest_month, kind), Decimal('0')):.2f}"
+        for kind in ("Empenhado", "Valor Liquidado", "Valor Pago", "Anulação")
+        if (latest_month, kind) in totals
+    }
+    return {
+        "ano": 2026,
+        "mes_mais_recente_no_arquivo": latest_month,
+        "eventos_no_mes": events,
+        "fonte": data["fonte"],
+        "hash_zip": data["sha256_zip"],
+        "quantidade_registros_originais": data["quantidade_registros"],
+        "advertencia": "Somas por tipo original do TCE; não combinar categorias. Arquivo pode estar incompleto."
+    }
+
+
+def build(pautas, itens, prior, now, financeiro=None):
     today = now.date()
     start = today - timedelta(days=13)
     for category, rows in (("pautas", pautas), ("itens", itens)):
@@ -82,6 +125,7 @@ def build(pautas, itens, prior, now):
         "totais": {"pautas": len(pautas), "itens": len(itens)},
         "recorte": selection, "mudancas": changes, "inventario": inventory,
         "aviso": "Pautado não significa aprovado. Dados parciais; sem análise de irregularidade. Publicação exige aprovação editorial.",
+        "financeiro": financial_digest(financeiro) if financeiro is not None else None,
     }
     out = [
         "# Dossiê Editorial — Observatório Mogi Guaçu", "",
@@ -128,6 +172,27 @@ def build(pautas, itens, prior, now):
         if len(rows) > 80:
             out.append("_Mais registros disponíveis no JSON do dossiê._")
         out.append("")
+    out.extend(["## Painel financeiro experimental — TCE-SP", ""])
+    f = report["financeiro"]
+    if f is None:
+        out.extend(["_Dados financeiros não disponíveis ou ainda não validados._", ""])
+    else:
+        out.extend([
+            "Fonte: [ZIP oficial de despesas](" + f["fonte"] + ").",
+            "Exercício: 2026 | Último mês presente no arquivo: " + str(f["mes_mais_recente_no_arquivo"]) + ".",
+            "Registros originais do arquivo: " + str(f["quantidade_registros_originais"]) + ".",
+            "",
+            "**Valores agregados por tipo original, em reais — não somar entre tipos:**",
+            "",
+        ])
+        for kind, amount in f["eventos_no_mes"].items():
+            out.append("- " + safe_text(kind) + ": R$ " + amount + ".")
+        out.extend([
+            "",
+            "_Resumo experimental; não é total pago, total de contratos nem indício de irregularidade._",
+            "_Não há interpretação automática sobre fornecedores, culpabilidade ou gasto legítimo._",
+            "",
+        ])
     out.extend([
         "## Pendências para checagem humana", "",
         "- Pautas não comprovam votação, sanção, aprovação ou vigência.",
@@ -135,7 +200,8 @@ def build(pautas, itens, prior, now):
         "- PDFs não reconhecidos não entram nos itens extraídos; a cobertura é parcial.",
         "- Datas são de sessões, não necessariamente da publicação ou descoberta do documento.",
         "- Confirmar contexto, documentos e eventual manifestação dos citados antes de publicar.",
-        "- Nenhuma análise de contratos, despesas ou ilícitos está incluída nesta versão.", "",
+        "- Os dados financeiros agregados, quando disponíveis, exigem conferência de competência e tipologia.",
+        "- Não foi feita análise de contratos individuais nem de ilícitos nesta versão.", "",
         "## Fonte", "",
         "https://camaramogiguacu.sp.gov.br/pautas-das-sessoes/", "",
     ])
@@ -151,8 +217,10 @@ def main():
     now = datetime.fromisoformat(args.momento).astimezone(TZ) if args.momento else datetime.now(TZ)
     old_path = args.saida / "ultimo.json"
     prior = json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else None
+    finance_path = args.dados / "financeiro" / "2026" / "resumo_zip.json"
+    financeiro = json.loads(finance_path.read_text(encoding="utf-8")) if finance_path.exists() else None
     report, markdown = build(read_items(args.dados / "pautas.json"),
-                             read_items(args.dados / "itens_pauta.json"), prior, now)
+                             read_items(args.dados / "itens_pauta.json"), prior, now, financeiro)
     args.saida.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     for name, data in (("ultimo.md", markdown), ("ultimo.json", raw),

@@ -1,6 +1,9 @@
 name: Coletar ZIP financeiro TCE-SP (agregados experimentais)
 
 on:
+  schedule:
+    # Terça e sexta às 08:13, horário de Brasília (11:13 UTC).
+    - cron: "13 11 * * 2,5"
   push:
     paths:
       - ".github/workflows/coleta-financeiro-zip.yml"
