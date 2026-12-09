@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - ".github/workflows/monitor-fontes.yml"
+      - "scripts/monitor_prefeitura.py"
 
 permissions:
   contents: write
@@ -35,7 +36,7 @@ jobs:
           python-version: "3.12"
       - name: Validar monitor
         working-directory: codigo
-        run: python -m unittest discover -s tests -p 'test_monitor_fontes.py' -v
+        run: python -m unittest discover -s tests -p 'test_monitor*.py' -v
       - name: Consultar fonte oficial e atualizar histórico
         shell: bash
         run: |
