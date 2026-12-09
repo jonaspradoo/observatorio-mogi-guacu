@@ -1,0 +1,60 @@
+name: Dossiê editorial — relatórios para revisão
+
+on:
+  schedule:
+    # Terça e sexta-feira às 09:47 no horário de Brasília (12:47 UTC).
+    - cron: "47 12 * * 2,5"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/dossie-editorial.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-coletados-escrita
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Código da branch main
+        uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+
+      - name: Histórico da branch de dados
+        uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+          persist-credentials: true
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar dossiê a partir de dados oficiais já coletados
+        shell: bash
+        run: |
+          set -euo pipefail
+          python codigo/scripts/gerar_dossie.py --dados historico/dados --saida historico/dossies
+
+      - name: Salvar dossiê sem publicar conteúdo no site
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C historico config user.name "observatorio-mg-bot"
+          git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C historico add dossies/
+          if git -C historico diff --cached --quiet; then
+            echo "Sem alterações."
+          else
+            git -C historico commit -m "data: dossie editorial para revisao"
+            git -C historico push origin HEAD:dados-coletados
+          fi
