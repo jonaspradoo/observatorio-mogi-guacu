@@ -1,0 +1,61 @@
+import unittest
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from scripts.gerar_dossie import build
+
+
+def pauta(ident, day):
+    return {"id": ident, "data_sessao": day, "documento_url": "https://camaramogiguacu.sp.gov.br/a.pdf"}
+
+
+def item(ident, day):
+    return {
+        **pauta(ident, day),
+        "ordem": 1,
+        "tipo_materia": "Projeto de Lei",
+        "numero": 23,
+        "ano": 2026,
+        "autor_informado": "Ana",
+        "partido_informado": "PSB",
+        "ementa": "Teste",
+        "situacao": "incluido_na_pauta",
+    }
+
+
+class TestDossie(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 8, 20, 0, tzinfo=ZoneInfo("America/Sao_Paulo"))
+
+    def test_primeiro_relatório_e_datas_futuras(self):
+        report, markdown = build(
+            [pauta("a", "2026-12-09"), pauta("b", "2026-12-07")],
+            [item("c", "2026-12-09")], None, self.now)
+        self.assertTrue(report["primeira_linha_de_base"])
+        self.assertIsNone(report["mudancas"]["pautas"])
+        self.assertEqual(len(report["recorte"]["pautas_futuras"]), 1)
+        self.assertEqual(len(report["recorte"]["pautas_periodo"]), 1)
+        self.assertIn("não autorizado", markdown)
+
+    def test_novo_alterado_e_ausente(self):
+        baseline, _ = build([pauta("a", "2026-12-07"), pauta("b", "2026-12-06")], [], None, self.now)
+        later, _ = build([pauta("a", "2026-12-08"), pauta("c", "2026-12-08")], [], baseline, self.now)
+        diff = later["mudancas"]["pautas"]
+        self.assertEqual(diff["novos"], ["c"])
+        self.assertEqual(diff["alterados"], ["a"])
+        self.assertEqual(diff["ausentes"], ["b"])
+
+    def test_nao_aceita_url_externa(self):
+        other = pauta("fake", "2026-12-08")
+        other["documento_url"] = "https://exemplo.com/doc.pdf"
+        with self.assertRaises(ValueError):
+            build([other], [], None, self.now)
+
+    def test_nao_inventa_aprovacao(self):
+        report, md = build([], [item("x", "2026-12-08")], None, self.now)
+        self.assertEqual(report["recorte"]["itens_periodo"][0]["situacao"], "incluido_na_pauta")
+        self.assertIn("Pautas não comprovam votação", md)
+
+
+if __name__ == "__main__":
+    unittest.main()
