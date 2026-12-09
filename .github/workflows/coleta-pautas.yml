@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: coleta-pautas-oficiais
+  group: dados-coletados-escrita
   cancel-in-progress: false
 
 jobs:
