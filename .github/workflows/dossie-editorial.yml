@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - ".github/workflows/dossie-editorial.yml"
+      - "scripts/gerar_dossie.py"
 
 permissions:
   contents: write
