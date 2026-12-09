@@ -9,6 +9,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
+from scripts.comparar_financeiro import build_comparisons, render
+
 ROOT = Path(__file__).resolve().parents[1]
 TZ = ZoneInfo("America/Sao_Paulo")
 HOSTS = {"camaramogiguacu.sp.gov.br", "www.camaramogiguacu.sp.gov.br"}
@@ -78,7 +80,7 @@ def financial_digest(data):
     }
 
 
-def build(pautas, itens, prior, now, financeiro=None, noticias=None):
+def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo=None):
     today = now.date()
     start = today - timedelta(days=13)
     for category, rows in (("pautas", pautas), ("itens", itens)):
@@ -143,6 +145,7 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None):
         "recorte": selection, "noticias_periodo": recent_news, "mudancas": changes, "inventario": inventory,
         "aviso": "Pautado não significa aprovado. Dados parciais; sem análise de irregularidade. Publicação exige aprovação editorial.",
         "financeiro": financial_digest(financeiro) if financeiro is not None else None,
+        "comparativo_executivo": comparativo,
     }
     out = [
         "# Dossiê Editorial — Observatório Mogi Guaçu", "",
@@ -225,6 +228,7 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None):
             "_Não há interpretação automática sobre fornecedores, culpabilidade ou gasto legítimo._",
             "",
         ])
+    out.append(render(comparativo))
     out.extend([
         "## Pendências para checagem humana", "",
         "- Pautas não comprovam votação, sanção, aprovação ou vigência.",
@@ -251,10 +255,16 @@ def main():
     prior = json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else None
     finance_path = args.dados / "financeiro" / "2026" / "resumo_zip.json"
     financeiro = json.loads(finance_path.read_text(encoding="utf-8")) if finance_path.exists() else None
+    historico = {}
+    for ano in (2024, 2025, 2026):
+        path = args.dados / "financeiro" / str(ano) / "resumo_zip.json"
+        if path.exists():
+            historico[ano] = json.loads(path.read_text(encoding="utf-8"))
+    comparativo = build_comparisons(historico)
     news_path = args.dados / "noticias_oficiais.json"
     noticias = read_items(news_path) if news_path.exists() else None
     report, markdown = build(read_items(args.dados / "pautas.json"),
-                             read_items(args.dados / "itens_pauta.json"), prior, now, financeiro, noticias)
+                             read_items(args.dados / "itens_pauta.json"), prior, now, financeiro, noticias, comparativo)
     args.saida.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     for name, data in (("ultimo.md", markdown), ("ultimo.json", raw),
