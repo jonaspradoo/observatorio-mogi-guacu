@@ -54,7 +54,7 @@ def normalize(row):
         raise ValueError("Identificador de contratação PNCP inesperado")
     publish = row.get("dataPublicacaoPncp")
     try:
-        date.fromisoformat(publish)
+        publication_date = datetime.fromisoformat(publish).date() if 'T' in publish else date.fromisoformat(publish)
     except (TypeError, ValueError) as exc:
         raise ValueError("Data de publicação PNCP ausente") from exc
     number = row.get("numeroCompra")
@@ -80,7 +80,7 @@ def normalize(row):
         "processo": str(row.get("processo") or "")[:100],
         "objeto": obj.strip()[:7000],
         "situacao_informada": str(row.get("situacaoCompraNome") or "")[:150],
-        "publicado_em": publish,
+        "publicado_em": publication_date.isoformat(),
         "atualizado_em": row.get("dataAtualizacao"),
         "valor_estimado": parse_money(row.get("valorTotalEstimado")),
         "valor_homologado": parse_money(row.get("valorTotalHomologado")),

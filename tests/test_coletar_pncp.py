@@ -29,6 +29,12 @@ class PncpTests(unittest.TestCase):
         self.assertEqual(result["tipo"], "contratacao_publicada_pncp")
         self.assertIn("não comprova", result["alerta"])
 
+    def test_api_retorna_data_com_hora(self):
+        row = item()
+        row["dataPublicacaoPncp"] = "2026-11-25T15:10:06"
+        parsed = normalize(row)
+        self.assertEqual(parsed["publicado_em"], "2026-11-25")
+
     def test_exclui_outra_cidade_e_outra_esfera(self):
         wrong = item()
         wrong["unidadeOrgao"]["codigoIbge"] = 3530607
