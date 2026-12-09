@@ -70,6 +70,20 @@ class TestDossie(unittest.TestCase):
         with self.assertRaises(ValueError):
             build([], [], None, self.now, {"status": "publicar"})
 
+    def test_noticias_separadas_de_votos_e_com_linha_de_base(self):
+        news = [{
+            "id": "n1", "tipo": "noticia_institucional",
+            "titulo": "Câmara noticia projetos aprovados",
+            "publicado_em": "2026-12-08T12:00:00+00:00",
+            "url": "https://camaramogiguacu.sp.gov.br/noticia-teste/"
+        }]
+        before, _ = build([], [], None, self.now)
+        report, markdown = build([], [], before, self.now, noticias=news)
+        self.assertEqual(report["totais"]["noticias_institucionais"], 1)
+        self.assertIsNone(report["mudancas"]["noticias"])
+        self.assertIn("não equivalem a votação", markdown)
+        self.assertIn("linha de base dessa fonte", markdown)
+
     def test_nao_inventa_aprovacao(self):
         report, md = build([], [item("x", "2026-12-08")], None, self.now)
         self.assertEqual(report["recorte"]["itens_periodo"][0]["situacao"], "incluido_na_pauta")
