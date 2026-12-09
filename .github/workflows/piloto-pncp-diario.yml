@@ -1,0 +1,57 @@
+name: Piloto PNCP e Diário Oficial — sem publicação
+
+on:
+  push:
+    paths:
+      - ".github/workflows/piloto-pncp-diario.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-coletados-escrita
+  cancel-in-progress: false
+
+jobs:
+  piloto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Código
+        uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+      - name: Histórico de dados
+        uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar testes locais
+        working-directory: codigo
+        run: python -m unittest discover -s tests -p 'test_coletar_pncp.py' -v
+      - name: Consultar PNCP em janela de 14 dias
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=codigo python -m scripts.coletar_pncp --dias 14 \
+            --saida historico/dados/pncp/pregoes_eletronicos.json
+      - name: Verificar acesso ao Diário Oficial
+        working-directory: codigo
+        run: python -m scripts.diagnostico_diario
+      - name: Salvar apenas registros validados na branch de dados
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C historico config user.name "observatorio-mg-bot"
+          git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C historico add dados/pncp/pregoes_eletronicos.json
+          if ! git -C historico diff --cached --quiet; then
+            git -C historico commit -m "data: piloto PNCP pregoes Mogi Guacu"
+            git -C historico push origin HEAD:dados-coletados
+          fi
