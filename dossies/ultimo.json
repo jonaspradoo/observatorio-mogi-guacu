@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "id": "2026-12-08T22-19-57-0300",
-  "gerado_em": "2026-12-08T22:19:57.615127-03:00",
+  "id": "2026-12-08T22-20-38-0300",
+  "gerado_em": "2026-12-08T22:20:38.174845-03:00",
   "janela_datas_sessao": {
     "inicio": "2026-11-25",
     "fim": "2026-12-08"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-08T22-16-58-0300",
+  "comparado_a": "2026-12-08T22-19-57-0300",
   "totais": {
     "pautas": 482,
     "itens": 12,
@@ -783,7 +783,7 @@
     "schema": 1,
     "tipo": "monitor_atualizacao_fontes",
     "ultima_consulta": {
-      "consultado_em": "2026-12-08T22:19:44.006347-03:00",
+      "consultado_em": "2026-12-08T22:20:29.371105-03:00",
       "arquivo_tce": {
         "exercicio": 2026,
         "ultimo_mes_com_registros": 10,
@@ -800,7 +800,7 @@
           10
         ],
         "sha256": "1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4",
-        "mudou_desde_ultima_consulta": null,
+        "mudou_desde_ultima_consulta": false,
         "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
       },
       "pagina_tce": {
@@ -812,7 +812,7 @@
     },
     "observacoes": [
       {
-        "consultado_em": "2026-12-08T22:19:44.006347-03:00",
+        "consultado_em": "2026-12-08T22:20:29.371105-03:00",
         "arquivo_tce": {
           "exercicio": 2026,
           "ultimo_mes_com_registros": 10,
@@ -829,7 +829,7 @@
             10
           ],
           "sha256": "1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4",
-          "mudou_desde_ultima_consulta": null,
+          "mudou_desde_ultima_consulta": false,
           "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
         },
         "pagina_tce": {
