@@ -1,0 +1,56 @@
+name: Piloto financeiro TCE-SP (sem publicação)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/piloto-financeiro.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-coletados-escrita
+  cancel-in-progress: false
+
+jobs:
+  validar-fonte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+      - name: Obter branch de dados
+        uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+          persist-credentials: true
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar testes locais
+        working-directory: codigo
+        run: python -m unittest discover -s tests -p 'test_financeiro_tce.py' -v
+      - name: Consultar API oficial e validar resposta 2026/11
+        working-directory: codigo
+        run: python scripts/collect_financeiro_tce.py --ano 2026 --mes 11
+      - name: Salvar apenas agregados conferidos na branch de dados
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p historico/dados/financeiro/2026
+          cp codigo/dados/financeiro/2026/11.json historico/dados/financeiro/2026/11.json
+          git -C historico config user.name "observatorio-mg-bot"
+          git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C historico add dados/financeiro/2026/11.json
+          if git -C historico diff --cached --quiet; then
+            echo "Sem mudanças no resumo financeiro."
+          else
+            git -C historico commit -m "data: piloto agregado despesas TCE-SP 2026-11"
+            git -C historico push origin HEAD:dados-coletados
+          fi
