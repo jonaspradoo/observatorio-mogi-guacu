@@ -25,5 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Instalar leitor de PDFs para testes
+        run: python -m pip install -r scripts/requirements.txt
       - name: Testar extrator sem acesso a rede
         run: python -m unittest discover -s tests -v
