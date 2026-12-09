@@ -84,6 +84,27 @@ class TestDossie(unittest.TestCase):
         self.assertIn("não equivalem a votação", markdown)
         self.assertIn("linha de base dessa fonte", markdown)
 
+    def test_comparativo_financeiro_aparece_sem_publicacao_automatica(self):
+        comparativo = {
+            "status": "experimental_revisao_humana",
+            "comparacoes": [{
+                "ano_base": 2025, "ano_final": 2026, "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+                "meses": {"inicio": 1, "fim": 10},
+                "fases_separadas": [{
+                    "tipo_original": "Valor Pago", "valor_ano_base": "100.00",
+                    "valor_ano_final": "120.00", "variacao_percentual": "20.00"
+                }],
+                "fontes": [
+                    {"ano": 2025, "url": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2025.zip"},
+                    {"ano": 2026, "url": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"}
+                ]
+            }]
+        }
+        report, markdown = build([], [], None, self.now, comparativo=comparativo)
+        self.assertEqual(report["comparativo_executivo"]["status"], "experimental_revisao_humana")
+        self.assertIn("janeiro a mês 10", markdown)
+        self.assertIn("não autorizado para publicação editorial", markdown)
+
     def test_nao_inventa_aprovacao(self):
         report, md = build([], [item("x", "2026-12-08")], None, self.now)
         self.assertEqual(report["recorte"]["itens_periodo"][0]["situacao"], "incluido_na_pauta")
