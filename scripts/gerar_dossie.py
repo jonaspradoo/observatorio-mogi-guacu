@@ -90,6 +90,7 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None):
             date.fromisoformat(row["data_sessao"])
             if category == "itens" and row.get("situacao") != "incluido_na_pauta":
                 raise ValueError("Estado legislativo desconhecido")
+    fonte_noticias_disponivel = noticias is not None
     noticias = noticias or []
     for item in noticias:
         url = urlparse(item.get("url", ""))
@@ -102,10 +103,11 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None):
         except (KeyError, TypeError, ValueError) as exc:
             raise ValueError("Data de notícia inválida") from exc
     inventory = {
-        "noticias": {r["id"]: fingerprint(r) for r in noticias},
         "pautas": {r["id"]: fingerprint(r) for r in pautas},
         "itens": {r["id"]: fingerprint(r) for r in itens},
     }
+    if fonte_noticias_disponivel:
+        inventory["noticias"] = {r["id"]: fingerprint(r) for r in noticias}
     if prior is not None and (prior.get("schema") != 1 or not isinstance(prior.get("inventario"), dict)):
         raise ValueError("Inventário anterior incompatível")
     changes = {}
@@ -137,7 +139,7 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None):
         "janela_datas_sessao": {"inicio": start.isoformat(), "fim": today.isoformat()},
         "primeira_linha_de_base": prior is None,
         "comparado_a": prior.get("id") if prior else None,
-        "totais": {"pautas": len(pautas), "itens": len(itens), "noticias_institucionais": len(noticias)},
+        "totais": {"pautas": len(pautas), "itens": len(itens), "noticias_institucionais": len(noticias) if fonte_noticias_disponivel else None},
         "recorte": selection, "noticias_periodo": recent_news, "mudancas": changes, "inventario": inventory,
         "aviso": "Pautado não significa aprovado. Dados parciais; sem análise de irregularidade. Publicação exige aprovação editorial.",
         "financeiro": financial_digest(financeiro) if financeiro is not None else None,
@@ -160,6 +162,8 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None):
         out.append("Primeira geração: linha de base. Não classificamos o acervo anterior como notícia nova.")
     else:
         for key in ("pautas", "itens", "noticias"):
+            if key not in changes:
+                continue
             change = changes[key]
             if change is None:
                 out.append("- " + key + ": primeira linha de base dessa fonte; sem inferir novidades.")
@@ -248,7 +252,7 @@ def main():
     finance_path = args.dados / "financeiro" / "2026" / "resumo_zip.json"
     financeiro = json.loads(finance_path.read_text(encoding="utf-8")) if finance_path.exists() else None
     news_path = args.dados / "noticias_oficiais.json"
-    noticias = read_items(news_path) if news_path.exists() else []
+    noticias = read_items(news_path) if news_path.exists() else None
     report, markdown = build(read_items(args.dados / "pautas.json"),
                              read_items(args.dados / "itens_pauta.json"), prior, now, financeiro, noticias)
     args.saida.mkdir(parents=True, exist_ok=True)
