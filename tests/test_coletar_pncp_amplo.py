@@ -5,7 +5,20 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts.coletar_pncp_amplo import collect_all
-from tests.test_coletar_pncp import item
+def item():
+    return {
+        "numeroControlePNCP": "45301264000113-1-000357/2026",
+        "numeroCompra": "PE36/2026", "anoCompra": 2026, "sequencialCompra": 357,
+        "modalidadeId": 6, "modalidadeNome": "Pregão - Eletrônico",
+        "dataPublicacaoPncp": "2026-11-16", "dataAtualizacao": "2026-11-18",
+        "objetoCompra": "Aquisição de playgrounds", "processo": "1234/2026",
+        "situacaoCompraNome": "Divulgada", "valorTotalEstimado": 100.0,
+        "valorTotalHomologado": None,
+        "orgaoEntidade": {"cnpj": "45301264000113", "razaoSocial": "PREFEITURA MUNICIPAL",
+                         "poderId": "E", "esferaId": "M"},
+        "unidadeOrgao": {"codigoIbge": 3530706, "ufSigla": "SP", "nomeUnidade": "Compras"},
+    }
+
 
 
 class ColetorAmploTests(unittest.TestCase):
