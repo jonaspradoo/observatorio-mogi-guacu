@@ -2,8 +2,8 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 08/12/2026 22:41 (Brasília)
-ID: 2026-12-08T22-41-53-0300
+Gerado: 08/12/2026 22:43 (Brasília)
+ID: 2026-12-08T22-43-44-0300
 Janela por data da sessão: 2026-11-25 a 2026-12-08
 
 ## Visão do acervo
@@ -19,7 +19,7 @@ Janela por data da sessão: 2026-11-25 a 2026-12-08
 - pautas: 0 novos IDs, 0 alterados, 0 ausentes.
 - itens: 0 novos IDs, 0 alterados, 0 ausentes.
 - noticias: 0 novos IDs, 0 alterados, 0 ausentes.
-- pncp: primeira linha de base dessa fonte; sem inferir novidades.
+- pncp: 0 novos IDs, 0 alterados, 0 ausentes.
 
 ## Publicações institucionais do período (não equivalem a votação)
 

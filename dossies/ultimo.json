@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "id": "2026-12-08T22-41-53-0300",
-  "gerado_em": "2026-12-08T22:41:53.029486-03:00",
+  "id": "2026-12-08T22-43-44-0300",
+  "gerado_em": "2026-12-08T22:43:44.981689-03:00",
   "janela_datas_sessao": {
     "inicio": "2026-11-25",
     "fim": "2026-12-08"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-08T22-31-08-0300",
+  "comparado_a": "2026-12-08T22-41-53-0300",
   "totais": {
     "pautas": 482,
     "itens": 12,
@@ -161,7 +161,11 @@
       "alterados": [],
       "ausentes": []
     },
-    "pncp": null
+    "pncp": {
+      "novos": [],
+      "alterados": [],
+      "ausentes": []
+    }
   },
   "inventario": {
     "pautas": {
