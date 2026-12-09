@@ -18,7 +18,7 @@ class TestPortalPrefeitura(unittest.TestCase):
         self.assertEqual(result["Compras"], "2026-12-07T11:38:58")
 
     def test_nao_inventa_data_ausente(self):
-        html = """<p>Despesas sem informação</p><p>Receita Atualizado em: 07/12/2026 12:00:00</p>
+        html = """<p>Portal de transparência municipal público para acompanhar datas oficiais de atualizações.</p><p>Despesas sem informação</p><p>Receita Atualizado em: 07/12/2026 12:00:00</p>
         <p>Folha de Pagamento</p><p>Compras</p>"""
         result = extract_updates(html)
         self.assertIsNone(result["Despesas"])
