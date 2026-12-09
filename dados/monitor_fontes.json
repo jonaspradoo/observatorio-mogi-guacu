@@ -2,7 +2,7 @@
   "schema": 1,
   "tipo": "monitor_atualizacao_fontes",
   "ultima_consulta": {
-    "consultado_em": "2026-12-08T22:30:33.562462-03:00",
+    "consultado_em": "2026-12-08T22:31:21.062504-03:00",
     "arquivo_tce": {
       "exercicio": 2026,
       "ultimo_mes_com_registros": 10,
@@ -39,7 +39,7 @@
   },
   "observacoes": [
     {
-      "consultado_em": "2026-12-08T22:30:33.562462-03:00",
+      "consultado_em": "2026-12-08T22:31:21.062504-03:00",
       "arquivo_tce": {
         "exercicio": 2026,
         "ultimo_mes_com_registros": 10,
