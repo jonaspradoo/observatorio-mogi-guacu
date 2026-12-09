@@ -78,7 +78,7 @@ def financial_digest(data):
     }
 
 
-def build(pautas, itens, prior, now, financeiro=None):
+def build(pautas, itens, prior, now, financeiro=None, noticias=None):
     today = now.date()
     start = today - timedelta(days=13)
     for category, rows in (("pautas", pautas), ("itens", itens)):
@@ -90,7 +90,19 @@ def build(pautas, itens, prior, now, financeiro=None):
             date.fromisoformat(row["data_sessao"])
             if category == "itens" and row.get("situacao") != "incluido_na_pauta":
                 raise ValueError("Estado legislativo desconhecido")
+    noticias = noticias or []
+    for item in noticias:
+        url = urlparse(item.get("url", ""))
+        if url.scheme != "https" or url.hostname not in HOSTS:
+            raise ValueError("Notícia fora da fonte oficial")
+        if item.get("tipo") != "noticia_institucional":
+            raise ValueError("Classificação institucional inválida")
+        try:
+            datetime.fromisoformat(item["publicado_em"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError("Data de notícia inválida") from exc
     inventory = {
+        "noticias": {r["id"]: fingerprint(r) for r in noticias},
         "pautas": {r["id"]: fingerprint(r) for r in pautas},
         "itens": {r["id"]: fingerprint(r) for r in itens},
     }
@@ -117,13 +129,16 @@ def build(pautas, itens, prior, now, financeiro=None):
         "itens_futuros": future(itens),
     }
     stamp = now.strftime("%Y-%m-%dT%H-%M-%S%z")
+    recent_news = sorted(
+        (r for r in noticias if start <= datetime.fromisoformat(r["publicado_em"]).date() <= today),
+        key=lambda r: r["publicado_em"], reverse=True)
     report = {
         "schema": 1, "id": stamp, "gerado_em": now.isoformat(),
         "janela_datas_sessao": {"inicio": start.isoformat(), "fim": today.isoformat()},
         "primeira_linha_de_base": prior is None,
         "comparado_a": prior.get("id") if prior else None,
-        "totais": {"pautas": len(pautas), "itens": len(itens)},
-        "recorte": selection, "mudancas": changes, "inventario": inventory,
+        "totais": {"pautas": len(pautas), "itens": len(itens), "noticias_institucionais": len(noticias)},
+        "recorte": selection, "noticias_periodo": recent_news, "mudancas": changes, "inventario": inventory,
         "aviso": "Pautado não significa aprovado. Dados parciais; sem análise de irregularidade. Publicação exige aprovação editorial.",
         "financeiro": financial_digest(financeiro) if financeiro is not None else None,
     }
@@ -136,6 +151,7 @@ def build(pautas, itens, prior, now, financeiro=None):
         "## Visão do acervo", "",
         "- Pautas: " + str(len(pautas)),
         "- Itens legislativos extraídos: " + str(len(itens)),
+        "- Manchetes institucionais armazenadas: " + str(len(noticias)),
         "- Pautas na janela: " + str(len(selection["pautas_periodo"])),
         "- Itens na janela: " + str(len(selection["itens_periodo"])), "",
         "## Mudanças desde o dossiê anterior", "",
@@ -143,11 +159,20 @@ def build(pautas, itens, prior, now, financeiro=None):
     if prior is None:
         out.append("Primeira geração: linha de base. Não classificamos o acervo anterior como notícia nova.")
     else:
-        for key in ("pautas", "itens"):
+        for key in ("pautas", "itens", "noticias"):
             change = changes[key]
             out.append("- " + key + ": " + str(len(change["novos"])) + " novos IDs, "
                        + str(len(change["alterados"])) + " alterados, "
                        + str(len(change["ausentes"])) + " ausentes.")
+    out.append("")
+    out.extend(["## Publicações institucionais do período (não equivalem a votação)", ""])
+    if not recent_news:
+        out.append("_Nenhuma manchete registrada no recorte; não significa ausência de notícias._")
+    for row in recent_news[:60]:
+        out.append("- " + row["publicado_em"][:10] + " — " + safe_text(row["titulo"]) +
+                   " | [Notícia oficial](" + row["url"] + ")")
+    if len(recent_news) > 60:
+        out.append("_Outras notícias disponíveis no JSON._")
     out.append("")
     for key, title in (
         ("itens_periodo", "Itens com sessão na janela"),
@@ -219,8 +244,10 @@ def main():
     prior = json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else None
     finance_path = args.dados / "financeiro" / "2026" / "resumo_zip.json"
     financeiro = json.loads(finance_path.read_text(encoding="utf-8")) if finance_path.exists() else None
+    news_path = args.dados / "noticias_oficiais.json"
+    noticias = read_items(news_path) if news_path.exists() else []
     report, markdown = build(read_items(args.dados / "pautas.json"),
-                             read_items(args.dados / "itens_pauta.json"), prior, now, financeiro)
+                             read_items(args.dados / "itens_pauta.json"), prior, now, financeiro, noticias)
     args.saida.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     for name, data in (("ultimo.md", markdown), ("ultimo.json", raw),
