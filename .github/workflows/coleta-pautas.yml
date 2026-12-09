@@ -1,0 +1,73 @@
+name: Coleta diária de pautas oficiais
+
+on:
+  schedule:
+    # 10:17 UTC = 07:17 em Mogi Guaçu (UTC-3)
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/coleta-pautas.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coleta-pautas-oficiais
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obter código da branch principal
+        uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+
+      - name: Obter histórico da branch de dados
+        uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+          persist-credentials: true
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validar parser antes da coleta
+        working-directory: codigo
+        run: python -m unittest discover -s tests -v
+
+      - name: Recuperar histórico anterior
+        shell: bash
+        run: |
+          mkdir -p codigo/dados
+          if [[ -f historico/dados/pautas.json ]]; then
+            cp historico/dados/pautas.json codigo/dados/pautas.json
+          fi
+
+      - name: Consultar fonte oficial
+        working-directory: codigo
+        run: python scripts/collect_pautas.py
+
+      - name: Atualizar histórico sem duplicações
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p historico/dados
+          cp codigo/dados/pautas.json historico/dados/pautas.json
+          git -C historico config user.name "observatorio-mg-bot"
+          git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C historico add dados/pautas.json
+          if git -C historico diff --cached --quiet; then
+            echo "Nenhum dado novo. Nenhum commit necessário."
+          else
+            git -C historico commit -m "data: atualizar pautas oficiais"
+            git -C historico push origin HEAD:dados-coletados
+            echo "Histórico atualizado na branch dados-coletados."
+          fi
