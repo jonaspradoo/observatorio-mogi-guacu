@@ -1,0 +1,22 @@
+name: Diagnóstico de acesso aos portais (sem coleta)
+
+on:
+  push:
+    paths:
+      - ".github/workflows/diagnostico-acesso-executivo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnosticar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir metadados HTTP sem autenticação
+        run: python scripts/diagnostico_acesso_executivo.py
