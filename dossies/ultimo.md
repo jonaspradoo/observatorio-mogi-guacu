@@ -2,8 +2,8 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 08/12/2026 22:30 (Brasília)
-ID: 2026-12-08T22-30-14-0300
+Gerado: 08/12/2026 22:31 (Brasília)
+ID: 2026-12-08T22-31-08-0300
 Janela por data da sessão: 2026-11-25 a 2026-12-08
 
 ## Visão do acervo
@@ -90,7 +90,7 @@ _Não somar tipos e não inferir irregularidade; datas e classificações exigem
 
 ## Monitor de atualização das fontes — observação, não acusação
 
-- Data da consulta: 2026-12-08T22:29:54.324736-03:00.
+- Data da consulta: 2026-12-08T22:30:33.562462-03:00.
 - Último mês identificado no ZIP TCE-SP de 2026: **10**.
 - Data de atualização exibida no painel TCE-SP: **2026-11-26**.
 - Alteração do arquivo desde a consulta anterior: **não**.
@@ -99,7 +99,7 @@ _O monitor não informa quando a Prefeitura enviou os dados e não comprova atra
 
 ### Portal de transparência da Prefeitura
 
-_Datas municipais não disponíveis nesta consulta._
+_Acesso automatizado recusado pelo servidor municipal (HTTP 401)._
 
 Fonte: [Portal oficial da Prefeitura](https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1).
 _Datas exibidas não comprovam que a competência dos lançamentos esteja completa. Não são equivalentes à data do TCE-SP._

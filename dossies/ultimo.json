@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "id": "2026-12-08T22-30-14-0300",
-  "gerado_em": "2026-12-08T22:30:14.536805-03:00",
+  "id": "2026-12-08T22-31-08-0300",
+  "gerado_em": "2026-12-08T22:31:08.773098-03:00",
   "janela_datas_sessao": {
     "inicio": "2026-11-25",
     "fim": "2026-12-08"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-08T22-24-45-0300",
+  "comparado_a": "2026-12-08T22-30-14-0300",
   "totais": {
     "pautas": 482,
     "itens": 12,
@@ -783,7 +783,7 @@
     "schema": 1,
     "tipo": "monitor_atualizacao_fontes",
     "ultima_consulta": {
-      "consultado_em": "2026-12-08T22:29:54.324736-03:00",
+      "consultado_em": "2026-12-08T22:30:33.562462-03:00",
       "arquivo_tce": {
         "exercicio": 2026,
         "ultimo_mes_com_registros": 10,
@@ -812,13 +812,15 @@
         "url": "https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1",
         "datas_atualizacao_exibidas": null,
         "ultima_competencia_despesa": null,
-        "observacao": "Consulta municipal indisponível: PortalMunicipalHttpError"
+        "status_acesso": "acesso_negado",
+        "codigo_http": 401,
+        "observacao": "A consulta automatizada foi recusada pelo servidor municipal. Não representa ausência de dados."
       },
       "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
     },
     "observacoes": [
       {
-        "consultado_em": "2026-12-08T22:29:54.324736-03:00",
+        "consultado_em": "2026-12-08T22:30:33.562462-03:00",
         "arquivo_tce": {
           "exercicio": 2026,
           "ultimo_mes_com_registros": 10,
@@ -847,7 +849,9 @@
           "url": "https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1",
           "datas_atualizacao_exibidas": null,
           "ultima_competencia_despesa": null,
-          "observacao": "Consulta municipal indisponível: PortalMunicipalHttpError"
+          "status_acesso": "acesso_negado",
+          "codigo_http": 401,
+          "observacao": "A consulta automatizada foi recusada pelo servidor municipal. Não representa ausência de dados."
         },
         "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
       }
