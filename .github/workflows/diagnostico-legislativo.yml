@@ -1,0 +1,24 @@
+name: Diagnosticar fontes legislativas oficiais
+
+on:
+  push:
+    paths:
+      - ".github/workflows/diagnostico-legislativo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fontes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes sem rede
+        run: python -m unittest discover -s tests -p 'test_diagnostico_portal.py' -v
+      - name: Verificar acessibilidade técnica de quatro fontes oficiais
+        run: python -m scripts.diagnostico_portal
