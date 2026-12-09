@@ -2,8 +2,8 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 08/12/2026 22:31 (Brasília)
-ID: 2026-12-08T22-31-08-0300
+Gerado: 08/12/2026 22:41 (Brasília)
+ID: 2026-12-08T22-41-53-0300
 Janela por data da sessão: 2026-11-25 a 2026-12-08
 
 ## Visão do acervo
@@ -19,6 +19,7 @@ Janela por data da sessão: 2026-11-25 a 2026-12-08
 - pautas: 0 novos IDs, 0 alterados, 0 ausentes.
 - itens: 0 novos IDs, 0 alterados, 0 ausentes.
 - noticias: 0 novos IDs, 0 alterados, 0 ausentes.
+- pncp: primeira linha de base dessa fonte; sem inferir novidades.
 
 ## Publicações institucionais do período (não equivalem a votação)
 
@@ -62,6 +63,19 @@ Registros originais do arquivo: 61805.
 _Resumo experimental; não é total pago, total de contratos nem indício de irregularidade._
 _Não há interpretação automática sobre fornecedores, culpabilidade ou gasto legítimo._
 
+## PNCP — pregões eletrônicos municipais publicados
+
+Registros encontrados com publicação entre 2026-11-25 e 2026-12-08: **4**.
+_Somente modalidade 6 e órgãos municipais; não representa todas as licitações._
+
+- 2026-11-25 · **HOSPITAL MUNICIPAL DR. TABAJARA RAMOS** · Contratação de empresa especializada para o fornecimento, em parcela única, e instalação de aparelhos de ar condicionados para os setores assistenciais do Hospital Municipal Dr. Tabajara Ramos, de acordo com a Emenda Impositiva nº 85 do vereador Amaraí de Oliveira (Pezão) e 233 do vereador Jeferson Luís da Silva. · [Fonte PNCP](https://pncp.gov.br/app/editais/59015438000196/2026/171)
+- 2026-11-25 · **HOSPITAL MUNICIPAL DR. TABAJARA RAMOS** · Registro de preços para o fornecimento parcelado de medicamentos oncológicos para uso no Setor de Oncologia do Hospital Municipal Dr. Tabajara Ramos, por um período de 12(doze)meses. · [Fonte PNCP](https://pncp.gov.br/app/editais/59015438000196/2026/170)
+- 2026-11-25 · **HOSPITAL MUNICIPAL DR. TABAJARA RAMOS** · Registro de preços para aquisição parcelada de materiais oncológicos destinado ao setor de oncologia do Hospital Municipal Dr. Tabajara Ramos, por um período de 12(doze) meses. · [Fonte PNCP](https://pncp.gov.br/app/editais/59015438000196/2026/169)
+- 2026-11-25 · **HOSPITAL MUNICIPAL DR. TABAJARA RAMOS** · Contratação de empresa especializada no fornecimento de internet, telefonia fixa e móvel e locação de PABX, por um período de 60 (sessenta) meses. · [Fonte PNCP](https://pncp.gov.br/app/editais/59015438000196/2026/168)
+
+_Valores estimados zerados ou ausentes no PNCP não representam custo zero; confirmação documental necessária._
+_Contratação divulgada não significa assinatura contratual ou pagamento._
+
 ## Comparativos financeiros da Prefeitura — experimentais
 
 ### 2024 × 2025 — janeiro a mês 12
@@ -90,7 +104,7 @@ _Não somar tipos e não inferir irregularidade; datas e classificações exigem
 
 ## Monitor de atualização das fontes — observação, não acusação
 
-- Data da consulta: 2026-12-08T22:30:33.562462-03:00.
+- Data da consulta: 2026-12-08T22:31:21.062504-03:00.
 - Último mês identificado no ZIP TCE-SP de 2026: **10**.
 - Data de atualização exibida no painel TCE-SP: **2026-11-26**.
 - Alteração do arquivo desde a consulta anterior: **não**.

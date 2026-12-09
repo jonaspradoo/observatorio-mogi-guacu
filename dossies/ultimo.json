@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "id": "2026-12-08T22-31-08-0300",
-  "gerado_em": "2026-12-08T22:31:08.773098-03:00",
+  "id": "2026-12-08T22-41-53-0300",
+  "gerado_em": "2026-12-08T22:41:53.029486-03:00",
   "janela_datas_sessao": {
     "inicio": "2026-11-25",
     "fim": "2026-12-08"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-08T22-30-14-0300",
+  "comparado_a": "2026-12-08T22-31-08-0300",
   "totais": {
     "pautas": 482,
     "itens": 12,
@@ -160,7 +160,8 @@
       "novos": [],
       "alterados": [],
       "ausentes": []
-    }
+    },
+    "pncp": null
   },
   "inventario": {
     "pautas": {
@@ -672,6 +673,12 @@
       "a7bae72a0746de05a466dcf3": "56a0603864079774279bc61efa3a2299e2d2ce540841670175c9409c3736defb",
       "b0f346cc4d34a1402216f03a": "d15444b6fc8e032e9411b3ff543abb5c870c6a85bf4171a915447bf54bc6ca1f",
       "b16f308c586bb5f74104713a": "07249b69868ed7054a840eb7e99c102cc3bd3283d165bce6a94e3c571a287f81"
+    },
+    "pncp": {
+      "59015438000196-1-000171/2026": "c42c12b71fe91b3e2238247d738246193204da09238eff632026b29dbbe9f3e7",
+      "59015438000196-1-000170/2026": "b95ef07420373d42c378102cd69f2aa949a14cbeebf0c55e538959de98dd1326",
+      "59015438000196-1-000169/2026": "51b6446633c6dad90f52e6ea485392106da2673d3acf6fa5f24aa249d5482e28",
+      "59015438000196-1-000168/2026": "9a44b505d1b2c9517fe20510d9c9ceb91812a451dab41421af760d727f3800a6"
     }
   },
   "aviso": "Pautado não significa aprovado. Dados parciais; sem análise de irregularidade. Publicação exige aprovação editorial.",
@@ -783,7 +790,7 @@
     "schema": 1,
     "tipo": "monitor_atualizacao_fontes",
     "ultima_consulta": {
-      "consultado_em": "2026-12-08T22:30:33.562462-03:00",
+      "consultado_em": "2026-12-08T22:31:21.062504-03:00",
       "arquivo_tce": {
         "exercicio": 2026,
         "ultimo_mes_com_registros": 10,
@@ -820,7 +827,7 @@
     },
     "observacoes": [
       {
-        "consultado_em": "2026-12-08T22:30:33.562462-03:00",
+        "consultado_em": "2026-12-08T22:31:21.062504-03:00",
         "arquivo_tce": {
           "exercicio": 2026,
           "ultimo_mes_com_registros": 10,
@@ -857,5 +864,110 @@
       }
     ],
     "alerta_metodologico": "Não atribuir atraso à Prefeitura com base apenas em dados publicados pelo TCE-SP."
+  },
+  "pncp": {
+    "schema": 1,
+    "fonte": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
+    "municipio_ibge": 3530706,
+    "status": "piloto_modalidade_6_nao_publicar",
+    "modalidade_id": 6,
+    "ultima_janela_consultada": {
+      "inicio": "2026-11-25",
+      "fim": "2026-12-08"
+    },
+    "registros_na_ultima_consulta": 4,
+    "registros_outras_esferas_descartados": 3,
+    "registros": [
+      {
+        "id": "59015438000196-1-000171/2026",
+        "tipo": "contratacao_publicada_pncp",
+        "municipio_ibge_unidade": 3530706,
+        "poder": "E",
+        "cnpj_orgao": "59015438000196",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "unidade": "DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS",
+        "modalidade": "Pregão - Eletrônico",
+        "numero_compra": "043",
+        "ano_compra": 2026,
+        "processo": "175/2026",
+        "objeto": "Contratação de empresa especializada para o fornecimento, em parcela única, e instalação de aparelhos de ar condicionados para os setores assistenciais do Hospital Municipal Dr. Tabajara Ramos, de acordo com a Emenda Impositiva nº 85 do vereador Amaraí de Oliveira (Pezão) e 233 do vereador Jeferson Luís da Silva.",
+        "situacao_informada": "Divulgada no PNCP",
+        "publicado_em": "2026-11-25",
+        "atualizado_em": "2026-11-25T15:10:49",
+        "valor_estimado": "0.0",
+        "valor_homologado": null,
+        "url_documental": "https://pncp.gov.br/app/editais/59015438000196/2026/171",
+        "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+      },
+      {
+        "id": "59015438000196-1-000170/2026",
+        "tipo": "contratacao_publicada_pncp",
+        "municipio_ibge_unidade": 3530706,
+        "poder": "E",
+        "cnpj_orgao": "59015438000196",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "unidade": "DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS",
+        "modalidade": "Pregão - Eletrônico",
+        "numero_compra": "042",
+        "ano_compra": 2026,
+        "processo": "171/2026",
+        "objeto": "Registro de preços para o fornecimento parcelado de medicamentos oncológicos para uso no Setor de Oncologia do Hospital Municipal Dr. Tabajara Ramos, por um período de 12(doze)meses.",
+        "situacao_informada": "Divulgada no PNCP",
+        "publicado_em": "2026-11-25",
+        "atualizado_em": "2026-11-25T15:10:35",
+        "valor_estimado": "0.0",
+        "valor_homologado": null,
+        "url_documental": "https://pncp.gov.br/app/editais/59015438000196/2026/170",
+        "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+      },
+      {
+        "id": "59015438000196-1-000169/2026",
+        "tipo": "contratacao_publicada_pncp",
+        "municipio_ibge_unidade": 3530706,
+        "poder": "E",
+        "cnpj_orgao": "59015438000196",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "unidade": "DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS",
+        "modalidade": "Pregão - Eletrônico",
+        "numero_compra": "041",
+        "ano_compra": 2026,
+        "processo": "170/2026",
+        "objeto": "Registro de preços para aquisição parcelada de materiais oncológicos destinado ao setor de oncologia do Hospital Municipal Dr. Tabajara Ramos,  por um período de 12(doze) meses.",
+        "situacao_informada": "Divulgada no PNCP",
+        "publicado_em": "2026-11-25",
+        "atualizado_em": "2026-11-25T15:10:20",
+        "valor_estimado": "0.0",
+        "valor_homologado": null,
+        "url_documental": "https://pncp.gov.br/app/editais/59015438000196/2026/169",
+        "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+      },
+      {
+        "id": "59015438000196-1-000168/2026",
+        "tipo": "contratacao_publicada_pncp",
+        "municipio_ibge_unidade": 3530706,
+        "poder": "E",
+        "cnpj_orgao": "59015438000196",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "unidade": "DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS",
+        "modalidade": "Pregão - Eletrônico",
+        "numero_compra": "040",
+        "ano_compra": 2026,
+        "processo": "161/2026",
+        "objeto": "Contratação de empresa especializada no fornecimento de internet, telefonia fixa e móvel e locação de PABX, por um período de 60 (sessenta) meses.",
+        "situacao_informada": "Divulgada no PNCP",
+        "publicado_em": "2026-11-25",
+        "atualizado_em": "2026-12-01T11:58:14",
+        "valor_estimado": "0.0",
+        "valor_homologado": null,
+        "url_documental": "https://pncp.gov.br/app/editais/59015438000196/2026/168",
+        "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+      }
+    ],
+    "limites": [
+      "Somente pregão eletrônico (modalidade 6); outras modalidades não consultadas.",
+      "Consulta por município da unidade administrativa, e não necessariamente órgão Prefeitura.",
+      "Registros PNCP não comprovam contrato firmado, pagamento ou irregularidade.",
+      "Ausência de resultados não comprova ausência de licitações; validar cobertura e disponibilidade."
+    ]
   }
 }
