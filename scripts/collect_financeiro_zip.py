@@ -22,11 +22,12 @@ from urllib.request import Request, urlopen
 
 from scripts.collect_financeiro_tce import parse_amount
 
-SOURCE = "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
+SOURCE_TEMPLATE = "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-{year}.zip"
+SOURCE = SOURCE_TEMPLATE.format(year=2026)
 DEFAULT_OUT = Path(__file__).resolve().parents[1] / "dados/financeiro/2026/resumo_zip.json"
 EXPECTED_YEAR = 2026
-MAX_ZIP = 26_000_000
-MAX_UNCOMPRESSED = 76_000_000
+MAX_ZIP = 80_000_000
+MAX_UNCOMPRESSED = 250_000_000
 HEADERS = {
     "ano_exercicio", "ds_municipio", "ds_orgao", "mes_referencia",
     "tp_despesa", "nr_empenho", "dt_emissao_despesa", "vl_despesa"
@@ -87,8 +88,13 @@ def aggregate(reader, year: int = EXPECTED_YEAR):
     return rows, groups, dict(sorted(event_codes.items()))
 
 
-def collect(output: Path = DEFAULT_OUT) -> Path:
-    request = Request(SOURCE, headers={
+def collect(output: Path | None = None, year: int = EXPECTED_YEAR) -> Path:
+    if type(year) is not int or not 2024 <= year <= 2026:
+        raise ValueError("Exercício não permitido; somente 2024–2026")
+    source = SOURCE_TEMPLATE.format(year=year)
+    if output is None:
+        output = Path(__file__).resolve().parents[1] / "dados" / "financeiro" / str(year) / "resumo_zip.json"
+    request = Request(source, headers={
         "User-Agent": "ObservatorioMogiGuacu/0.4 (dados-abertos; leitura semanal)",
         "Accept": "application/zip,application/octet-stream",
     })
@@ -106,13 +112,13 @@ def collect(output: Path = DEFAULT_OUT) -> Path:
         with archive.open(csv_files[0]) as stream:
             text = io.TextIOWrapper(stream, encoding="cp1252", newline="")
             reader = csv.DictReader(text, delimiter=";")
-            rows, groups, types = aggregate(reader)
+            rows, groups, types = aggregate(reader, year=year)
     result = {
         "schema": 1,
         "status": "experimental_nao_publicar",
         "municipio": "Mogi Guaçu",
-        "exercicio": EXPECTED_YEAR,
-        "fonte": SOURCE,
+        "exercicio": year,
+        "fonte": source,
         "sha256_zip": hashlib.sha256(raw).hexdigest(),
         "quantidade_registros": rows,
         "tipos_originais_tce": types,
@@ -121,7 +127,7 @@ def collect(output: Path = DEFAULT_OUT) -> Path:
         "advertencias": [
             "Tipos ainda não mapeados para fases do gasto; não chamar valores de pagamentos.",
             "Agregados não representam valor de contrato nem irregularidade.",
-            "Arquivo de 2026 pode ser parcial, atrasado ou atualizado pelo órgão de origem.",
+            "O arquivo do exercício pode ser parcial, atrasado ou atualizado pelo órgão de origem.",
             "Não somar tipos distintos entre si como se fossem total de despesa.",
             "Nenhum dado de fornecedor, CPF ou registro individual foi persistido.",
         ],
@@ -135,5 +141,7 @@ def collect(output: Path = DEFAULT_OUT) -> Path:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--saida", type=Path, default=DEFAULT_OUT)
-    collect(parser.parse_args().saida)
+    parser.add_argument("--ano", type=int, default=2026, choices=(2024, 2025, 2026))
+    parser.add_argument("--saida", type=Path, default=None)
+    args = parser.parse_args()
+    collect(args.saida, year=args.ano)

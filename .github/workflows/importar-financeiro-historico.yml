@@ -1,0 +1,57 @@
+name: Importar historico financeiro TCE-SP (2024 e 2025)
+
+on:
+  push:
+    paths:
+      - ".github/workflows/importar-financeiro-historico.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-coletados-escrita
+  cancel-in-progress: false
+
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Obter código validado
+        uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+      - name: Obter branch de dados
+        uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+          persist-credentials: true
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar testes antes da importação
+        working-directory: codigo
+        run: python -m unittest discover -s tests -p 'test_financeiro_zip.py' -v
+      - name: Importar 2024 e 2025 com validação e sem dados pessoais
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=codigo python -m scripts.collect_financeiro_zip --ano 2024 --saida historico/dados/financeiro/2024/resumo_zip.json
+          PYTHONPATH=codigo python -m scripts.collect_financeiro_zip --ano 2025 --saida historico/dados/financeiro/2025/resumo_zip.json
+      - name: Preservar históricos sem modificar portal público
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C historico config user.name "observatorio-mg-bot"
+          git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C historico add dados/financeiro/2024/resumo_zip.json dados/financeiro/2025/resumo_zip.json
+          if git -C historico diff --cached --quiet; then
+            echo "Histórico já atualizado."
+          else
+            git -C historico commit -m "data: importar agregados financeiros TCE-SP 2024 e 2025"
+            git -C historico push origin HEAD:dados-coletados
+          fi
