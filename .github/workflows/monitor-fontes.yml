@@ -1,0 +1,56 @@
+name: Monitorar atualização de fontes públicas
+
+on:
+  schedule:
+    # Terça e sexta, 09:02 Brasília; antes do dossiê 09:47
+    - cron: "2 12 * * 2,5"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/monitor-fontes.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-coletados-escrita
+  cancel-in-progress: false
+
+jobs:
+  monitorar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar monitor
+        working-directory: codigo
+        run: python -m unittest discover -s tests -p 'test_monitor_fontes.py' -v
+      - name: Consultar fonte oficial e atualizar histórico
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=codigo python codigo/scripts/monitor_fontes.py --dados historico/dados
+      - name: Gravar observação somente na branch de dados
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C historico config user.name "observatorio-mg-bot"
+          git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C historico add dados/monitor_fontes.json
+          if git -C historico diff --cached --quiet; then
+            echo "Monitor sem alterações."
+          else
+            git -C historico commit -m "data: observacao de atualizacao das fontes"
+            git -C historico push origin HEAD:dados-coletados
+          fi
