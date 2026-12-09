@@ -103,7 +103,7 @@ export default function Home() {
 
       <footer className="border-t border-[#deded7] bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 text-xs text-[#718076]">
-          <p>© {new Date().getFullYear()} Observatório Mogi Guaçu</p>
+          <p>© Observatório Mogi Guaçu</p>
           <p>Iniciativa independente. Sem vínculo com órgãos governamentais.</p>
         </div>
       </footer>
