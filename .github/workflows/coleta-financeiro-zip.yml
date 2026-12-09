@@ -1,0 +1,56 @@
+name: Coletar ZIP financeiro TCE-SP (agregados experimentais)
+
+on:
+  push:
+    paths:
+      - ".github/workflows/coleta-financeiro-zip.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-coletados-escrita
+  cancel-in-progress: false
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Código main
+        uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+      - name: Histórico de dados
+        uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+          persist-credentials: true
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar importador sem acesso a rede
+        working-directory: codigo
+        run: python -m unittest discover -s tests -p 'test_financeiro_zip.py' -v
+      - name: Baixar ZIP oficial e salvar apenas valores agregados
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=codigo python -m scripts.collect_financeiro_zip --saida historico/dados/financeiro/2026/resumo_zip.json
+      - name: Persistir dados na branch separada
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C historico config user.name "observatorio-mg-bot"
+          git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C historico add dados/financeiro/2026/resumo_zip.json
+          if git -C historico diff --cached --quiet; then
+            echo "Agregados sem alteração."
+          else
+            git -C historico commit -m "data: agregados experimentais despesas TCE-SP"
+            git -C historico push origin HEAD:dados-coletados
+          fi
