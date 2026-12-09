@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 from scripts.comparar_financeiro import build_comparisons, render
+from scripts.pncp_dossie import validate as validate_pncp, render as render_pncp
 
 ROOT = Path(__file__).resolve().parents[1]
 TZ = ZoneInfo("America/Sao_Paulo")
@@ -80,7 +81,7 @@ def financial_digest(data):
     }
 
 
-def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo=None, monitoramento=None):
+def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo=None, monitoramento=None, pncp=None):
     today = now.date()
     start = today - timedelta(days=13)
     for category, rows in (("pautas", pautas), ("itens", itens)):
@@ -110,6 +111,9 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo
     }
     if fonte_noticias_disponivel:
         inventory["noticias"] = {r["id"]: fingerprint(r) for r in noticias}
+    pncp_rows = validate_pncp(pncp) if pncp is not None else None
+    if pncp_rows is not None:
+        inventory["pncp"] = {r["id"]: fingerprint(r) for r in pncp_rows}
     if prior is not None and (prior.get("schema") != 1 or not isinstance(prior.get("inventario"), dict)):
         raise ValueError("Inventário anterior incompatível")
     changes = {}
@@ -147,6 +151,7 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo
         "financeiro": financial_digest(financeiro) if financeiro is not None else None,
         "comparativo_executivo": comparativo,
         "monitoramento_fontes": monitoramento,
+        "pncp": pncp,
     }
     out = [
         "# Dossiê Editorial — Observatório Mogi Guaçu", "",
@@ -165,7 +170,7 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo
     if prior is None:
         out.append("Primeira geração: linha de base. Não classificamos o acervo anterior como notícia nova.")
     else:
-        for key in ("pautas", "itens", "noticias"):
+        for key in ("pautas", "itens", "noticias", "pncp"):
             if key not in changes:
                 continue
             change = changes[key]
@@ -229,6 +234,10 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo
             "_Não há interpretação automática sobre fornecedores, culpabilidade ou gasto legítimo._",
             "",
         ])
+    if pncp_rows is None:
+        out.extend(["## PNCP — pregões municipais", "", "_Fonte ainda não disponível._", ""])
+    else:
+        out.append(render_pncp(pncp_rows, start.isoformat(), today.isoformat(), safe_text))
     out.append(render(comparativo))
     out.extend(["## Monitor de atualização das fontes — observação, não acusação", ""])
     if monitoramento is None:
@@ -310,8 +319,10 @@ def main():
     noticias = read_items(news_path) if news_path.exists() else None
     monitor_path = args.dados / "monitor_fontes.json"
     monitoramento = json.loads(monitor_path.read_text(encoding="utf-8")) if monitor_path.exists() else None
+    pncp_path = args.dados / "pncp" / "pregoes_eletronicos.json"
+    pncp = json.loads(pncp_path.read_text(encoding="utf-8")) if pncp_path.exists() else None
     report, markdown = build(read_items(args.dados / "pautas.json"),
-                             read_items(args.dados / "itens_pauta.json"), prior, now, financeiro, noticias, comparativo, monitoramento)
+                             read_items(args.dados / "itens_pauta.json"), prior, now, financeiro, noticias, comparativo, monitoramento, pncp)
     args.saida.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     for name, data in (("ultimo.md", markdown), ("ultimo.json", raw),

@@ -10,4 +10,4 @@ O Diário Oficial municipal tem consulta pública em https://www.imprensaoficial
 
 Fontes: [Manual API PNCP](https://www.gov.br/pncp/pt-br/pncp/manuais/ManualPNCPAPIConsultasVerso1.0.pdf), [IBGE](https://www.ibge.gov.br/explica/codigos-dos-municipios.php) e [Diário Oficial](https://www.imprensaoficialmunicipal.com.br/mogi_guacu).
 
-A coleta não publica conteúdo editorial no site e não tem execução recorrente até validar o resultado real.
+A primeira execução real foi validada em 08/12/2026 (horário de Brasília): quatro pregões eletrônicos de órgãos municipais, três registros de outras esferas descartados, na janela de 25/11 a 08/12. O arquivo de registros tem seção específica no Dossiê Editorial, **não publica artigos**. A rotina foi agendada para terça e sexta às 08h43 (Brasília). O sistema também testa o acesso às páginas públicas do Diário Oficial, mas ainda não extrai atos nem PDFs. Em alguns itens o PNCP devolve valor estimado zero; isso **não significa** ausência de custo e pode refletir orçamento sigiloso ou informação não disponível.

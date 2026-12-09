@@ -1,6 +1,9 @@
 name: Piloto PNCP e Diário Oficial — sem publicação
 
 on:
+  schedule:
+    # Terças e sextas às 08:43, Brasília; antes do dossiê das 09:47.
+    - cron: "43 11 * * 2,5"
   push:
     paths:
       - ".github/workflows/piloto-pncp-diario.yml"
@@ -17,7 +20,7 @@ concurrency:
 jobs:
   piloto:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - name: Código
         uses: actions/checkout@v4

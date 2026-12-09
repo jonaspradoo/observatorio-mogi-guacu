@@ -123,6 +123,28 @@ class TestDossie(unittest.TestCase):
         self.assertIn("não comprova atraso legal", md)
         self.assertIn("2026-11-26", md)
 
+
+    def test_pncp_tem_linha_de_base_e_nao_inventa_gasto(self):
+        pncp = {
+            "schema": 1, "status": "piloto_modalidade_6_nao_publicar",
+            "fonte": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
+            "municipio_ibge": 3530706, "modalidade_id": 6,
+            "registros": [{
+                "id": "59015438000196-1-000170/2026",
+                "tipo": "contratacao_publicada_pncp", "municipio_ibge_unidade": 3530706,
+                "poder": "E", "orgao": "Hospital Municipal", "objeto": "Medicamentos",
+                "publicado_em": "2026-12-01", "valor_estimado": "0.0",
+                "url_documental": "https://pncp.gov.br/app/editais/59015438000196/2026/170"
+            }]
+        }
+        previous, _ = build([], [], None, self.now)
+        report, markdown = build([], [], previous, self.now, pncp=pncp)
+        self.assertIsNone(report["mudancas"]["pncp"])
+        self.assertIn("custo zero", markdown)
+        self.assertIn("Medicamentos", markdown)
+        self.assertIn("linha de base dessa fonte", markdown)
+        self.assertIn("não autorizado para publicação editorial", markdown)
+
     def test_nao_inventa_aprovacao(self):
         report, md = build([], [item("x", "2026-12-08")], None, self.now)
         self.assertEqual(report["recorte"]["itens_periodo"][0]["situacao"], "incluido_na_pauta")
