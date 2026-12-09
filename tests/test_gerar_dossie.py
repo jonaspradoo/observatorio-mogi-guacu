@@ -105,6 +105,24 @@ class TestDossie(unittest.TestCase):
         self.assertIn("janeiro a mês 10", markdown)
         self.assertIn("não autorizado para publicação editorial", markdown)
 
+    def test_monitoramento_e_apenas_observacao_documental(self):
+        monitor = {
+            "schema": 1, "tipo": "monitor_atualizacao_fontes",
+            "ultima_consulta": {
+                "consultado_em": "2026-12-08T20:00:00-03:00",
+                "arquivo_tce": {
+                    "ultimo_mes_com_registros": 10,
+                    "mudou_desde_ultima_consulta": None,
+                    "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
+                },
+                "pagina_tce": {"data_atualizacao_exibida": "2026-11-26"}
+            }
+        }
+        report, md = build([], [], None, self.now, monitoramento=monitor)
+        self.assertEqual(report["monitoramento_fontes"]["ultima_consulta"]["arquivo_tce"]["ultimo_mes_com_registros"], 10)
+        self.assertIn("não comprova atraso legal", md)
+        self.assertIn("2026-11-26", md)
+
     def test_nao_inventa_aprovacao(self):
         report, md = build([], [item("x", "2026-12-08")], None, self.now)
         self.assertEqual(report["recorte"]["itens_periodo"][0]["situacao"], "incluido_na_pauta")
