@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "id": "2026-12-08T22-24-45-0300",
-  "gerado_em": "2026-12-08T22:24:45.898910-03:00",
+  "id": "2026-12-08T22-30-14-0300",
+  "gerado_em": "2026-12-08T22:30:14.536805-03:00",
   "janela_datas_sessao": {
     "inicio": "2026-11-25",
     "fim": "2026-12-08"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-08T22-22-53-0300",
+  "comparado_a": "2026-12-08T22-24-45-0300",
   "totais": {
     "pautas": 482,
     "itens": 12,
@@ -783,7 +783,7 @@
     "schema": 1,
     "tipo": "monitor_atualizacao_fontes",
     "ultima_consulta": {
-      "consultado_em": "2026-12-08T22:24:34.474753-03:00",
+      "consultado_em": "2026-12-08T22:29:54.324736-03:00",
       "arquivo_tce": {
         "exercicio": 2026,
         "ultimo_mes_com_registros": 10,
@@ -804,21 +804,21 @@
         "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
       },
       "pagina_tce": {
+        "data_atualizacao_exibida": "2026-11-26",
         "url": "https://transparencia.tce.sp.gov.br/municipio/mogi-guacu/2026",
-        "data_atualizacao_exibida": null,
-        "observacao": "Painel indisponível: URLError."
+        "observacao": null
       },
       "pagina_prefeitura": {
         "url": "https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1",
         "datas_atualizacao_exibidas": null,
         "ultima_competencia_despesa": null,
-        "observacao": "Consulta municipal indisponível: HTTPError"
+        "observacao": "Consulta municipal indisponível: PortalMunicipalHttpError"
       },
       "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
     },
     "observacoes": [
       {
-        "consultado_em": "2026-12-08T22:24:34.474753-03:00",
+        "consultado_em": "2026-12-08T22:29:54.324736-03:00",
         "arquivo_tce": {
           "exercicio": 2026,
           "ultimo_mes_com_registros": 10,
@@ -839,15 +839,15 @@
           "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
         },
         "pagina_tce": {
+          "data_atualizacao_exibida": "2026-11-26",
           "url": "https://transparencia.tce.sp.gov.br/municipio/mogi-guacu/2026",
-          "data_atualizacao_exibida": null,
-          "observacao": "Painel indisponível: URLError."
+          "observacao": null
         },
         "pagina_prefeitura": {
           "url": "https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1",
           "datas_atualizacao_exibidas": null,
           "ultima_competencia_despesa": null,
-          "observacao": "Consulta municipal indisponível: HTTPError"
+          "observacao": "Consulta municipal indisponível: PortalMunicipalHttpError"
         },
         "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
       }
