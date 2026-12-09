@@ -80,7 +80,7 @@ def financial_digest(data):
     }
 
 
-def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo=None):
+def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo=None, monitoramento=None):
     today = now.date()
     start = today - timedelta(days=13)
     for category, rows in (("pautas", pautas), ("itens", itens)):
@@ -146,6 +146,7 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo
         "aviso": "Pautado não significa aprovado. Dados parciais; sem análise de irregularidade. Publicação exige aprovação editorial.",
         "financeiro": financial_digest(financeiro) if financeiro is not None else None,
         "comparativo_executivo": comparativo,
+        "monitoramento_fontes": monitoramento,
     }
     out = [
         "# Dossiê Editorial — Observatório Mogi Guaçu", "",
@@ -229,6 +230,31 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo
             "",
         ])
     out.append(render(comparativo))
+    out.extend(["## Monitor de atualização das fontes — observação, não acusação", ""])
+    if monitoramento is None:
+        out.extend(["_Monitor de fontes ainda não disponível._", ""])
+    else:
+        if monitoramento.get("schema") != 1 or monitoramento.get("tipo") != "monitor_atualizacao_fontes":
+            raise ValueError("Monitor de fontes incompatível")
+        observado = monitoramento["ultima_consulta"]
+        arquivo = observado["arquivo_tce"]
+        painel = observado["pagina_tce"]
+        if arquivo.get("fonte") != "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip":
+            raise ValueError("Monitor de fonte inesperada")
+        mes = arquivo.get("ultimo_mes_com_registros")
+        if type(mes) is not int or not 1 <= mes <= 12:
+            raise ValueError("Competência monitorada inválida")
+        out.extend([
+            "- Data da consulta: " + safe_text(observado["consultado_em"]) + ".",
+            "- Último mês identificado no ZIP TCE-SP de 2026: **" + str(mes) + "**.",
+            "- Data de atualização exibida no painel TCE-SP: **" +
+                safe_text(painel.get("data_atualizacao_exibida") or "não identificada") + "**.",
+            "- Alteração do arquivo desde a consulta anterior: **" +
+                ("sim" if arquivo.get("mudou_desde_ultima_consulta") is True else
+                 "não" if arquivo.get("mudou_desde_ultima_consulta") is False else "linha de base") + "**.",
+            "",
+            "_O monitor não informa quando a Prefeitura enviou os dados e não comprova atraso legal._", "",
+        ])
     out.extend([
         "## Pendências para checagem humana", "",
         "- Pautas não comprovam votação, sanção, aprovação ou vigência.",
@@ -263,8 +289,10 @@ def main():
     comparativo = build_comparisons(historico)
     news_path = args.dados / "noticias_oficiais.json"
     noticias = read_items(news_path) if news_path.exists() else None
+    monitor_path = args.dados / "monitor_fontes.json"
+    monitoramento = json.loads(monitor_path.read_text(encoding="utf-8")) if monitor_path.exists() else None
     report, markdown = build(read_items(args.dados / "pautas.json"),
-                             read_items(args.dados / "itens_pauta.json"), prior, now, financeiro, noticias, comparativo)
+                             read_items(args.dados / "itens_pauta.json"), prior, now, financeiro, noticias, comparativo, monitoramento)
     args.saida.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     for name, data in (("ultimo.md", markdown), ("ultimo.json", raw),
