@@ -39,6 +39,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Instalar leitor PDF gratuito
+        working-directory: codigo
+        run: python -m pip install -r scripts/requirements.txt
+
       - name: Validar parser antes da coleta
         working-directory: codigo
         run: python -m unittest discover -s tests -v
@@ -50,10 +54,17 @@ jobs:
           if [[ -f historico/dados/pautas.json ]]; then
             cp historico/dados/pautas.json codigo/dados/pautas.json
           fi
+          if [[ -f historico/dados/itens_pauta.json ]]; then
+            cp historico/dados/itens_pauta.json codigo/dados/itens_pauta.json
+          fi
 
       - name: Consultar fonte oficial
         working-directory: codigo
         run: python scripts/collect_pautas.py
+
+      - name: Extrair projetos e autores explicitamente pautados
+        working-directory: codigo
+        run: python scripts/collect_itens_pauta.py
 
       - name: Atualizar histórico sem duplicações
         shell: bash
@@ -61,9 +72,10 @@ jobs:
           set -euo pipefail
           mkdir -p historico/dados
           cp codigo/dados/pautas.json historico/dados/pautas.json
+          cp codigo/dados/itens_pauta.json historico/dados/itens_pauta.json
           git -C historico config user.name "observatorio-mg-bot"
           git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C historico add dados/pautas.json
+          git -C historico add dados/pautas.json dados/itens_pauta.json
           if git -C historico diff --cached --quiet; then
             echo "Nenhum dado novo. Nenhum commit necessário."
           else
