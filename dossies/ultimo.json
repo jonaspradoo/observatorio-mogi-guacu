@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "id": "2026-12-08T21-57-08-0300",
-  "gerado_em": "2026-12-08T21:57:08.256857-03:00",
+  "id": "2026-12-08T22-04-47-0300",
+  "gerado_em": "2026-12-08T22:04:47.362584-03:00",
   "janela_datas_sessao": {
     "inicio": "2026-11-25",
     "fim": "2026-12-08"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-08T21-56-59-0300",
+  "comparado_a": "2026-12-08T21-57-08-0300",
   "totais": {
     "pautas": 482,
     "itens": 12
@@ -627,5 +627,19 @@
       "2d3029cb78c0c81dd7b49031": "1227f344f6f50225cfd47d8d6a2e510f64eb7d02dabec95713fa86ff65ae5271"
     }
   },
-  "aviso": "Pautado não significa aprovado. Dados parciais; sem análise de irregularidade. Publicação exige aprovação editorial."
+  "aviso": "Pautado não significa aprovado. Dados parciais; sem análise de irregularidade. Publicação exige aprovação editorial.",
+  "financeiro": {
+    "ano": 2026,
+    "mes_mais_recente_no_arquivo": 10,
+    "eventos_no_mes": {
+      "Empenhado": "75557396.51",
+      "Valor Liquidado": "87444680.24",
+      "Valor Pago": "69389551.22",
+      "Anulação": "14675782.88"
+    },
+    "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip",
+    "hash_zip": "1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4",
+    "quantidade_registros_originais": 61805,
+    "advertencia": "Somas por tipo original do TCE; não combinar categorias. Arquivo pode estar incompleto."
+  }
 }

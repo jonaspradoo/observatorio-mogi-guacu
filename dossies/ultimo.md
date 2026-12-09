@@ -2,8 +2,8 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 08/12/2026 21:57 (Brasília)
-ID: 2026-12-08T21-57-08-0300
+Gerado: 08/12/2026 22:04 (Brasília)
+ID: 2026-12-08T22-04-47-0300
 Janela por data da sessão: 2026-11-25 a 2026-12-08
 
 ## Visão do acervo
@@ -38,6 +38,22 @@ _Nenhum registro no recorte; não significa ausência de atividade._
 
 - Pauta 2026-12-09 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
 
+## Painel financeiro experimental — TCE-SP
+
+Fonte: [ZIP oficial de despesas](https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip).
+Exercício: 2026 | Último mês presente no arquivo: 10.
+Registros originais do arquivo: 61805.
+
+**Valores agregados por tipo original, em reais — não somar entre tipos:**
+
+- Empenhado: R$ 75557396.51.
+- Valor Liquidado: R$ 87444680.24.
+- Valor Pago: R$ 69389551.22.
+- Anulação: R$ 14675782.88.
+
+_Resumo experimental; não é total pago, total de contratos nem indício de irregularidade._
+_Não há interpretação automática sobre fornecedores, culpabilidade ou gasto legítimo._
+
 ## Pendências para checagem humana
 
 - Pautas não comprovam votação, sanção, aprovação ou vigência.
@@ -45,7 +61,8 @@ _Nenhum registro no recorte; não significa ausência de atividade._
 - PDFs não reconhecidos não entram nos itens extraídos; a cobertura é parcial.
 - Datas são de sessões, não necessariamente da publicação ou descoberta do documento.
 - Confirmar contexto, documentos e eventual manifestação dos citados antes de publicar.
-- Nenhuma análise de contratos, despesas ou ilícitos está incluída nesta versão.
+- Os dados financeiros agregados, quando disponíveis, exigem conferência de competência e tipologia.
+- Não foi feita análise de contratos individuais nem de ilícitos nesta versão.
 
 ## Fonte
 
