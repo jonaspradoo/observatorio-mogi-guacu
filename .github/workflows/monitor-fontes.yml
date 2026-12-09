@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/monitor-fontes.yml"
       - "scripts/monitor_prefeitura.py"
+      - "scripts/monitor_fontes.py"
 
 permissions:
   contents: write

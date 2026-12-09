@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-from scripts.monitor_prefeitura import fetch_updates, PREFEITURA_URL
+from scripts.monitor_prefeitura import fetch_updates, PREFEITURA_URL, PortalMunicipalHttpError
 
 BASE = Path(__file__).resolve().parents[1]
 TZ = ZoneInfo("America/Sao_Paulo")
@@ -150,12 +150,25 @@ def main():
                     "observacao": f"Painel indisponível: {type(exc).__name__}."}
     try:
         prefeitura_meta = fetch_updates()
+        prefeitura_meta["status_acesso"] = "acessivel"
+        prefeitura_meta["codigo_http"] = 200
+    except PortalMunicipalHttpError as exc:
+        prefeitura_meta = {
+            "url": PREFEITURA_URL,
+            "datas_atualizacao_exibidas": None,
+            "ultima_competencia_despesa": None,
+            "status_acesso": "acesso_negado" if exc.status in (401, 403) else "erro_http",
+            "codigo_http": exc.status,
+            "observacao": "A consulta automatizada foi recusada pelo servidor municipal. Não representa ausência de dados.",
+        }
     except Exception as exc:
         prefeitura_meta = {
             "url": PREFEITURA_URL,
             "datas_atualizacao_exibidas": None,
             "ultima_competencia_despesa": None,
-            "observacao": f"Consulta municipal indisponível: {type(exc).__name__}",
+            "status_acesso": "indisponivel",
+            "codigo_http": None,
+            "observacao": f"Consulta municipal falhou: {type(exc).__name__}. Não representa ausência de dados.",
         }
     result = monitor(finance, old, datetime.now(TZ), meta, prefeitura_meta)
     output.parent.mkdir(parents=True, exist_ok=True)

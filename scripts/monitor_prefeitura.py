@@ -8,10 +8,20 @@ import re
 from datetime import datetime
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 
 PREFEITURA_URL = "https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1"
 MAX_BYTES = 1_500_000
 CATEGORIES = ("Despesas", "Receita", "Folha de Pagamento", "Compras")
+
+
+class PortalMunicipalHttpError(Exception):
+    """HTTP público recusado pelo servidor, sem tentativa de contornar controles."""
+
+    def __init__(self, status):
+        self.status = status
+        super().__init__(f"Portal municipal recusou requisição com HTTP {status}")
+
 
 
 class TextOnly(HTMLParser):
@@ -75,14 +85,17 @@ def fetch_updates() -> dict:
         "User-Agent": "ObservatorioMogiGuacu/0.9 (consulta-publica-de-datas)",
         "Accept": "text/html",
     })
-    with urlopen(request, timeout=30) as response:
-        if response.status != 200:
-            raise ValueError("Resposta municipal não satisfatória")
-        if "html" not in response.headers.get("content-type", "").lower():
-            raise ValueError("Resposta municipal não é HTML")
-        content = response.read(MAX_BYTES + 1)
-        if len(content) > MAX_BYTES:
-            raise ValueError("Página municipal excedeu limite")
+    try:
+        with urlopen(request, timeout=30) as response:
+            if response.status != 200:
+                raise PortalMunicipalHttpError(response.status)
+            if "html" not in response.headers.get("content-type", "").lower():
+                raise ValueError("Resposta municipal não é HTML")
+            content = response.read(MAX_BYTES + 1)
+            if len(content) > MAX_BYTES:
+                raise ValueError("Página municipal excedeu limite")
+    except HTTPError as exc:
+        raise PortalMunicipalHttpError(exc.code) from None
     updates = extract_updates(content.decode("utf-8", errors="replace"))
     return {
         "url": PREFEITURA_URL,

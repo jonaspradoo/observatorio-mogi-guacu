@@ -1,6 +1,8 @@
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
 
-from scripts.monitor_prefeitura import extract_updates
+from scripts.monitor_prefeitura import extract_updates, fetch_updates, PortalMunicipalHttpError
 
 
 class TestPortalPrefeitura(unittest.TestCase):
@@ -26,6 +28,20 @@ class TestPortalPrefeitura(unittest.TestCase):
     def test_bloqueia_pagina_inesperada(self):
         with self.assertRaises(ValueError):
             extract_updates("<body>acesso não autorizado</body>")
+
+    def test_http_401_e_identificado_sem_tentar_burlar_acesso(self):
+        with patch("scripts.monitor_prefeitura.urlopen", side_effect=HTTPError(
+            "https://example.invalid", 401, "Unauthorized", {}, None)):
+            with self.assertRaises(PortalMunicipalHttpError) as ex:
+                fetch_updates()
+        self.assertEqual(ex.exception.status, 401)
+
+    def test_http_403_e_identificado_sem_confundir_com_falta_de_dados(self):
+        with patch("scripts.monitor_prefeitura.urlopen", side_effect=HTTPError(
+            "https://example.invalid", 403, "Forbidden", {}, None)):
+            with self.assertRaises(PortalMunicipalHttpError) as ex:
+                fetch_updates()
+        self.assertEqual(ex.exception.status, 403)
 
 
 if __name__ == "__main__":
