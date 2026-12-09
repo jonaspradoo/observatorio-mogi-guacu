@@ -36,7 +36,7 @@ def parse_money(value):
     return str(number)
 
 
-def normalize(row):
+def normalize(row, modalidade=MODALIDADE):
     if not isinstance(row, dict):
         raise ValueError("Registro PNCP não é objeto")
     unidade = row.get("unidadeOrgao")
@@ -51,7 +51,7 @@ def normalize(row):
         return None  # filtro do IBGE também abrange unidades federais/estaduais na cidade
     if orgao.get("poderId") not in ("E", "L"):
         raise ValueError("Poder municipal inesperado")
-    if row.get("modalidadeId") != MODALIDADE:
+    if row.get("modalidadeId") != modalidade:
         raise ValueError("Modalidade retornada não corresponde ao filtro")
     pncp_id = row.get("numeroControlePNCP")
     if not isinstance(pncp_id, str) or not re.fullmatch(r"\d{14}-\d-\d{1,10}/\d{4}", pncp_id):
@@ -78,7 +78,8 @@ def normalize(row):
         "cnpj_orgao": cnpj,
         "orgao": str(orgao.get("razaoSocial") or orgao.get("razaosocial") or "")[:180],
         "unidade": str(unidade.get("nomeUnidade") or "")[:180],
-        "modalidade": str(row.get("modalidadeNome") or "Pregão Eletrônico")[:100],
+        "modalidade": str(row.get("modalidadeNome") or "Modalidade não informada")[:100],
+        "modalidade_id": modalidade,
         "numero_compra": number,
         "ano_compra": row.get("anoCompra"),
         "processo": str(row.get("processo") or "")[:100],
@@ -93,11 +94,11 @@ def normalize(row):
     }
 
 
-def request_page(start: date, end: date, page: int):
+def request_page(start: date, end: date, page: int, modalidade: int = MODALIDADE):
     params = {
         "dataInicial": start.strftime("%Y%m%d"),
         "dataFinal": end.strftime("%Y%m%d"),
-        "codigoModalidadeContratacao": MODALIDADE,
+        "codigoModalidadeContratacao": modalidade,
         "codigoMunicipioIbge": MUNICIPIO,
         "pagina": page,
         "tamanhoPagina": 50,
