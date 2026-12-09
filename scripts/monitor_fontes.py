@@ -17,6 +17,8 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from scripts.monitor_prefeitura import fetch_updates, PREFEITURA_URL
+
 BASE = Path(__file__).resolve().parents[1]
 TZ = ZoneInfo("America/Sao_Paulo")
 TCE_PANEL = "https://transparencia.tce.sp.gov.br/municipio/mogi-guacu/2026"
@@ -74,7 +76,7 @@ def fetch_update() -> dict:
             "observacao": None if update else "Data de atualização não identificável no HTML."}
 
 
-def monitor(finance: dict, other: dict, now: datetime, tce_meta: dict) -> dict:
+def monitor(finance: dict, other: dict, now: datetime, tce_meta: dict, prefeitura_meta: dict | None = None) -> dict:
     if finance.get("schema") != 1 or finance.get("exercicio") != 2026 or finance.get("status") != "experimental_nao_publicar":
         raise ValueError("Financeiro inválido")
     groups = finance.get("agregados")
@@ -111,6 +113,7 @@ def monitor(finance: dict, other: dict, now: datetime, tce_meta: dict) -> dict:
             "fonte": finance["fonte"],
         },
         "pagina_tce": tce_meta,
+        "pagina_prefeitura": prefeitura_meta,
         "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão.",
     }
     # Preserva histórico de mudanças de snapshot: não duplica consultas da mesma data
@@ -145,13 +148,23 @@ def main():
         except Exception as exc:
             meta = {"url": TCE_PANEL, "data_atualizacao_exibida": None,
                     "observacao": f"Painel indisponível: {type(exc).__name__}."}
-    result = monitor(finance, old, datetime.now(TZ), meta)
+    try:
+        prefeitura_meta = fetch_updates()
+    except Exception as exc:
+        prefeitura_meta = {
+            "url": PREFEITURA_URL,
+            "datas_atualizacao_exibidas": None,
+            "ultima_competencia_despesa": None,
+            "observacao": f"Consulta municipal indisponível: {type(exc).__name__}",
+        }
+    result = monitor(finance, old, datetime.now(TZ), meta, prefeitura_meta)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     obs = result["ultima_consulta"]
     print("Monitor salvo; última competência no ZIP:", obs["arquivo_tce"]["ultimo_mes_com_registros"],
           "| data exibida pelo TCE:", obs["pagina_tce"]["data_atualizacao_exibida"],
-          "| mudou desde consulta anterior:", obs["arquivo_tce"]["mudou_desde_ultima_consulta"])
+          "| mudou desde consulta anterior:", obs["arquivo_tce"]["mudou_desde_ultima_consulta"],
+          "| datas prefeitura:", obs["pagina_prefeitura"].get("datas_atualizacao_exibidas"))
 
 
 if __name__ == "__main__":
