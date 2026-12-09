@@ -9,6 +9,7 @@ import argparse
 import json
 import re
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import urlencode
@@ -119,7 +120,7 @@ def request_page(start: date, end: date, page: int):
 
 
 def collect(start: date, end: date, destination: Path = DATA):
-    if end < start or (end - start).days > 30 or end > date.today():
+    if end < start or (end - start).days > 30 or end > datetime.now(ZoneInfo('America/Sao_Paulo')).date():
         raise ValueError("Período inválido: no máximo 31 dias, sem datas futuras")
     collected = {}
     total_pages = None
@@ -176,5 +177,5 @@ if __name__ == "__main__":
     args = ap.parse_args()
     if not 1 <= args.dias <= 30:
         raise ValueError("Janela deve ter 1 a 30 dias")
-    end = date.today()
+    end = datetime.now(ZoneInfo('America/Sao_Paulo')).date()
     collect(end - timedelta(days=args.dias - 1), end, args.saida)
