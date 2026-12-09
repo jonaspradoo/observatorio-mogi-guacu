@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python codigo/scripts/gerar_dossie.py --dados historico/dados --saida historico/dossies
+          PYTHONPATH=codigo python codigo/scripts/gerar_dossie.py --dados historico/dados --saida historico/dossies
 
       - name: Salvar dossiê sem publicar conteúdo no site
         shell: bash
