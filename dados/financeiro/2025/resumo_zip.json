@@ -1,0 +1,1698 @@
+{
+  "schema": 1,
+  "status": "experimental_nao_publicar",
+  "municipio": "Mogi Guaçu",
+  "exercicio": 2025,
+  "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2025.zip",
+  "sha256_zip": "8001f66b15265755e7ac528a8b8329a060c00b77a99c72b6d1b83b133e5cc15d",
+  "quantidade_registros": 81041,
+  "tipos_originais_tce": {
+    "Anulação": 2563,
+    "Empenhado": 21738,
+    "Valor Liquidado": 29527,
+    "Valor Pago": 27213
+  },
+  "agregados": [
+    {
+      "mes": 1,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 4,
+      "valor_somado_reais": "338195.81"
+    },
+    {
+      "mes": 1,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 66,
+      "valor_somado_reais": "2010875.45"
+    },
+    {
+      "mes": 1,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 48,
+      "valor_somado_reais": "753046.12"
+    },
+    {
+      "mes": 1,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 34,
+      "valor_somado_reais": "623599.95"
+    },
+    {
+      "mes": 1,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 19,
+      "valor_somado_reais": "478680.11"
+    },
+    {
+      "mes": 1,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 244,
+      "valor_somado_reais": "4272312.76"
+    },
+    {
+      "mes": 1,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 205,
+      "valor_somado_reais": "2708981.66"
+    },
+    {
+      "mes": 1,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 120,
+      "valor_somado_reais": "1135339.93"
+    },
+    {
+      "mes": 1,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 8,
+      "valor_somado_reais": "571773.31"
+    },
+    {
+      "mes": 1,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 229,
+      "valor_somado_reais": "39235529.39"
+    },
+    {
+      "mes": 1,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 105,
+      "valor_somado_reais": "4459101.78"
+    },
+    {
+      "mes": 1,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 20,
+      "valor_somado_reais": "238866.66"
+    },
+    {
+      "mes": 1,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 28,
+      "valor_somado_reais": "5063507.74"
+    },
+    {
+      "mes": 1,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1535,
+      "valor_somado_reais": "176849233.20"
+    },
+    {
+      "mes": 1,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1136,
+      "valor_somado_reais": "52089114.68"
+    },
+    {
+      "mes": 1,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 426,
+      "valor_somado_reais": "18733153.67"
+    },
+    {
+      "mes": 1,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 12,
+      "valor_somado_reais": "208287.49"
+    },
+    {
+      "mes": 1,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 515,
+      "valor_somado_reais": "33235935.93"
+    },
+    {
+      "mes": 1,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 196,
+      "valor_somado_reais": "6162949.93"
+    },
+    {
+      "mes": 1,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 142,
+      "valor_somado_reais": "4583286.25"
+    },
+    {
+      "mes": 2,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 5,
+      "valor_somado_reais": "5908.99"
+    },
+    {
+      "mes": 2,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 70,
+      "valor_somado_reais": "824607.30"
+    },
+    {
+      "mes": 2,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 101,
+      "valor_somado_reais": "885502.77"
+    },
+    {
+      "mes": 2,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 89,
+      "valor_somado_reais": "870747.49"
+    },
+    {
+      "mes": 2,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 2,
+      "valor_somado_reais": "4047.76"
+    },
+    {
+      "mes": 2,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 124,
+      "valor_somado_reais": "2348384.30"
+    },
+    {
+      "mes": 2,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 159,
+      "valor_somado_reais": "2390235.83"
+    },
+    {
+      "mes": 2,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 171,
+      "valor_somado_reais": "2029794.35"
+    },
+    {
+      "mes": 2,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 22,
+      "valor_somado_reais": "22941260.56"
+    },
+    {
+      "mes": 2,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 177,
+      "valor_somado_reais": "30117872.89"
+    },
+    {
+      "mes": 2,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 270,
+      "valor_somado_reais": "9801095.17"
+    },
+    {
+      "mes": 2,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 153,
+      "valor_somado_reais": "9030148.44"
+    },
+    {
+      "mes": 2,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 48,
+      "valor_somado_reais": "2255964.10"
+    },
+    {
+      "mes": 2,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1103,
+      "valor_somado_reais": "73440574.89"
+    },
+    {
+      "mes": 2,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1432,
+      "valor_somado_reais": "53953479.83"
+    },
+    {
+      "mes": 2,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1266,
+      "valor_somado_reais": "48973198.04"
+    },
+    {
+      "mes": 2,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 7,
+      "valor_somado_reais": "233683.26"
+    },
+    {
+      "mes": 2,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 245,
+      "valor_somado_reais": "6541447.16"
+    },
+    {
+      "mes": 2,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 412,
+      "valor_somado_reais": "8352447.35"
+    },
+    {
+      "mes": 2,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 355,
+      "valor_somado_reais": "7830302.35"
+    },
+    {
+      "mes": 3,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 1,
+      "valor_somado_reais": "39900.00"
+    },
+    {
+      "mes": 3,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 39,
+      "valor_somado_reais": "894488.11"
+    },
+    {
+      "mes": 3,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 65,
+      "valor_somado_reais": "810413.43"
+    },
+    {
+      "mes": 3,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 72,
+      "valor_somado_reais": "814301.19"
+    },
+    {
+      "mes": 3,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 212,
+      "valor_somado_reais": "4066907.05"
+    },
+    {
+      "mes": 3,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 218,
+      "valor_somado_reais": "2732014.28"
+    },
+    {
+      "mes": 3,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 187,
+      "valor_somado_reais": "2622246.69"
+    },
+    {
+      "mes": 3,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 3,
+      "valor_somado_reais": "7177.61"
+    },
+    {
+      "mes": 3,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 134,
+      "valor_somado_reais": "3701071.03"
+    },
+    {
+      "mes": 3,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 172,
+      "valor_somado_reais": "9295634.12"
+    },
+    {
+      "mes": 3,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 276,
+      "valor_somado_reais": "11089533.08"
+    },
+    {
+      "mes": 3,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 37,
+      "valor_somado_reais": "9443466.99"
+    },
+    {
+      "mes": 3,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1193,
+      "valor_somado_reais": "62761302.37"
+    },
+    {
+      "mes": 3,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1602,
+      "valor_somado_reais": "72561622.19"
+    },
+    {
+      "mes": 3,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1497,
+      "valor_somado_reais": "53158671.60"
+    },
+    {
+      "mes": 3,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 11,
+      "valor_somado_reais": "65522.23"
+    },
+    {
+      "mes": 3,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 301,
+      "valor_somado_reais": "2578053.92"
+    },
+    {
+      "mes": 3,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 431,
+      "valor_somado_reais": "6338779.27"
+    },
+    {
+      "mes": 3,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 407,
+      "valor_somado_reais": "5992453.45"
+    },
+    {
+      "mes": 4,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 5,
+      "valor_somado_reais": "1293.59"
+    },
+    {
+      "mes": 4,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 54,
+      "valor_somado_reais": "971802.12"
+    },
+    {
+      "mes": 4,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 82,
+      "valor_somado_reais": "924434.27"
+    },
+    {
+      "mes": 4,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 71,
+      "valor_somado_reais": "856163.44"
+    },
+    {
+      "mes": 4,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 4,
+      "valor_somado_reais": "225809.38"
+    },
+    {
+      "mes": 4,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 174,
+      "valor_somado_reais": "3227243.70"
+    },
+    {
+      "mes": 4,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 297,
+      "valor_somado_reais": "2998769.07"
+    },
+    {
+      "mes": 4,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 226,
+      "valor_somado_reais": "2649363.03"
+    },
+    {
+      "mes": 4,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 7,
+      "valor_somado_reais": "149048.82"
+    },
+    {
+      "mes": 4,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 159,
+      "valor_somado_reais": "11981110.32"
+    },
+    {
+      "mes": 4,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 246,
+      "valor_somado_reais": "9727357.68"
+    },
+    {
+      "mes": 4,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 258,
+      "valor_somado_reais": "10103994.67"
+    },
+    {
+      "mes": 4,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 36,
+      "valor_somado_reais": "2335321.95"
+    },
+    {
+      "mes": 4,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1085,
+      "valor_somado_reais": "47720451.01"
+    },
+    {
+      "mes": 4,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1397,
+      "valor_somado_reais": "51379458.81"
+    },
+    {
+      "mes": 4,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1486,
+      "valor_somado_reais": "58210472.03"
+    },
+    {
+      "mes": 4,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 13,
+      "valor_somado_reais": "1293929.09"
+    },
+    {
+      "mes": 4,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 335,
+      "valor_somado_reais": "7372685.86"
+    },
+    {
+      "mes": 4,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 333,
+      "valor_somado_reais": "6806485.67"
+    },
+    {
+      "mes": 4,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 339,
+      "valor_somado_reais": "6254500.17"
+    },
+    {
+      "mes": 5,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 8,
+      "valor_somado_reais": "80494.51"
+    },
+    {
+      "mes": 5,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 71,
+      "valor_somado_reais": "847065.17"
+    },
+    {
+      "mes": 5,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 103,
+      "valor_somado_reais": "959927.81"
+    },
+    {
+      "mes": 5,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 105,
+      "valor_somado_reais": "967125.84"
+    },
+    {
+      "mes": 5,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 20,
+      "valor_somado_reais": "144265.36"
+    },
+    {
+      "mes": 5,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 221,
+      "valor_somado_reais": "5185770.28"
+    },
+    {
+      "mes": 5,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 348,
+      "valor_somado_reais": "3189996.94"
+    },
+    {
+      "mes": 5,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 368,
+      "valor_somado_reais": "3378552.55"
+    },
+    {
+      "mes": 5,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 16,
+      "valor_somado_reais": "635592.88"
+    },
+    {
+      "mes": 5,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 172,
+      "valor_somado_reais": "6612077.14"
+    },
+    {
+      "mes": 5,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 214,
+      "valor_somado_reais": "10820696.99"
+    },
+    {
+      "mes": 5,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 193,
+      "valor_somado_reais": "9879957.71"
+    },
+    {
+      "mes": 5,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 125,
+      "valor_somado_reais": "5098159.74"
+    },
+    {
+      "mes": 5,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1171,
+      "valor_somado_reais": "82174991.62"
+    },
+    {
+      "mes": 5,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1720,
+      "valor_somado_reais": "70207625.49"
+    },
+    {
+      "mes": 5,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1492,
+      "valor_somado_reais": "59906782.57"
+    },
+    {
+      "mes": 5,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 20,
+      "valor_somado_reais": "329795.48"
+    },
+    {
+      "mes": 5,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 299,
+      "valor_somado_reais": "4712673.44"
+    },
+    {
+      "mes": 5,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 376,
+      "valor_somado_reais": "6255515.53"
+    },
+    {
+      "mes": 5,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 379,
+      "valor_somado_reais": "7213020.72"
+    },
+    {
+      "mes": 6,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 11,
+      "valor_somado_reais": "31944.49"
+    },
+    {
+      "mes": 6,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 66,
+      "valor_somado_reais": "1427733.82"
+    },
+    {
+      "mes": 6,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 104,
+      "valor_somado_reais": "1151605.58"
+    },
+    {
+      "mes": 6,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 105,
+      "valor_somado_reais": "1199268.15"
+    },
+    {
+      "mes": 6,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 17,
+      "valor_somado_reais": "221944.13"
+    },
+    {
+      "mes": 6,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 187,
+      "valor_somado_reais": "6335309.77"
+    },
+    {
+      "mes": 6,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 274,
+      "valor_somado_reais": "4625740.57"
+    },
+    {
+      "mes": 6,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 248,
+      "valor_somado_reais": "3372440.48"
+    },
+    {
+      "mes": 6,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 40,
+      "valor_somado_reais": "4500315.61"
+    },
+    {
+      "mes": 6,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 119,
+      "valor_somado_reais": "9234533.02"
+    },
+    {
+      "mes": 6,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 271,
+      "valor_somado_reais": "10523996.13"
+    },
+    {
+      "mes": 6,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 251,
+      "valor_somado_reais": "10336558.49"
+    },
+    {
+      "mes": 6,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 44,
+      "valor_somado_reais": "1299859.88"
+    },
+    {
+      "mes": 6,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1067,
+      "valor_somado_reais": "43670810.13"
+    },
+    {
+      "mes": 6,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1499,
+      "valor_somado_reais": "51835379.03"
+    },
+    {
+      "mes": 6,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1467,
+      "valor_somado_reais": "55694856.90"
+    },
+    {
+      "mes": 6,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 20,
+      "valor_somado_reais": "1279355.77"
+    },
+    {
+      "mes": 6,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 297,
+      "valor_somado_reais": "6343955.67"
+    },
+    {
+      "mes": 6,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 396,
+      "valor_somado_reais": "7877543.13"
+    },
+    {
+      "mes": 6,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 391,
+      "valor_somado_reais": "7263835.55"
+    },
+    {
+      "mes": 7,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 2,
+      "valor_somado_reais": "0.51"
+    },
+    {
+      "mes": 7,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 39,
+      "valor_somado_reais": "841906.12"
+    },
+    {
+      "mes": 7,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 66,
+      "valor_somado_reais": "896943.13"
+    },
+    {
+      "mes": 7,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 70,
+      "valor_somado_reais": "870646.41"
+    },
+    {
+      "mes": 7,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 37,
+      "valor_somado_reais": "877830.94"
+    },
+    {
+      "mes": 7,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 168,
+      "valor_somado_reais": "3127014.71"
+    },
+    {
+      "mes": 7,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 352,
+      "valor_somado_reais": "3433331.15"
+    },
+    {
+      "mes": 7,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 326,
+      "valor_somado_reais": "5086684.51"
+    },
+    {
+      "mes": 7,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 11,
+      "valor_somado_reais": "237888.96"
+    },
+    {
+      "mes": 7,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 158,
+      "valor_somado_reais": "4090322.06"
+    },
+    {
+      "mes": 7,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 206,
+      "valor_somado_reais": "10914831.11"
+    },
+    {
+      "mes": 7,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 221,
+      "valor_somado_reais": "11089086.16"
+    },
+    {
+      "mes": 7,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 59,
+      "valor_somado_reais": "1629496.24"
+    },
+    {
+      "mes": 7,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1241,
+      "valor_somado_reais": "54730401.40"
+    },
+    {
+      "mes": 7,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1691,
+      "valor_somado_reais": "61654716.77"
+    },
+    {
+      "mes": 7,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1526,
+      "valor_somado_reais": "61963473.16"
+    },
+    {
+      "mes": 7,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 12,
+      "valor_somado_reais": "1538071.58"
+    },
+    {
+      "mes": 7,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 255,
+      "valor_somado_reais": "6256247.50"
+    },
+    {
+      "mes": 7,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 341,
+      "valor_somado_reais": "6866247.62"
+    },
+    {
+      "mes": 7,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 343,
+      "valor_somado_reais": "6815716.27"
+    },
+    {
+      "mes": 8,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 11,
+      "valor_somado_reais": "3969.74"
+    },
+    {
+      "mes": 8,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 46,
+      "valor_somado_reais": "794419.62"
+    },
+    {
+      "mes": 8,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 74,
+      "valor_somado_reais": "838529.11"
+    },
+    {
+      "mes": 8,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 73,
+      "valor_somado_reais": "872197.70"
+    },
+    {
+      "mes": 8,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 23,
+      "valor_somado_reais": "788042.04"
+    },
+    {
+      "mes": 8,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 175,
+      "valor_somado_reais": "4439621.05"
+    },
+    {
+      "mes": 8,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 284,
+      "valor_somado_reais": "2608320.71"
+    },
+    {
+      "mes": 8,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 274,
+      "valor_somado_reais": "2429705.26"
+    },
+    {
+      "mes": 8,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 40,
+      "valor_somado_reais": "297683.03"
+    },
+    {
+      "mes": 8,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 160,
+      "valor_somado_reais": "8931790.92"
+    },
+    {
+      "mes": 8,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 272,
+      "valor_somado_reais": "10259776.97"
+    },
+    {
+      "mes": 8,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 34,
+      "valor_somado_reais": "6316781.07"
+    },
+    {
+      "mes": 8,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 72,
+      "valor_somado_reais": "1538814.95"
+    },
+    {
+      "mes": 8,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1138,
+      "valor_somado_reais": "52716688.03"
+    },
+    {
+      "mes": 8,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1778,
+      "valor_somado_reais": "61380193.33"
+    },
+    {
+      "mes": 8,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1718,
+      "valor_somado_reais": "54192686.36"
+    },
+    {
+      "mes": 8,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 15,
+      "valor_somado_reais": "216127.66"
+    },
+    {
+      "mes": 8,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 246,
+      "valor_somado_reais": "5911334.15"
+    },
+    {
+      "mes": 8,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 303,
+      "valor_somado_reais": "7047206.28"
+    },
+    {
+      "mes": 8,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 348,
+      "valor_somado_reais": "7190646.56"
+    },
+    {
+      "mes": 9,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 5,
+      "valor_somado_reais": "237.47"
+    },
+    {
+      "mes": 9,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 63,
+      "valor_somado_reais": "789253.69"
+    },
+    {
+      "mes": 9,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 103,
+      "valor_somado_reais": "899780.98"
+    },
+    {
+      "mes": 9,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 93,
+      "valor_somado_reais": "894688.71"
+    },
+    {
+      "mes": 9,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 41,
+      "valor_somado_reais": "136924.50"
+    },
+    {
+      "mes": 9,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 144,
+      "valor_somado_reais": "2711190.95"
+    },
+    {
+      "mes": 9,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 289,
+      "valor_somado_reais": "2915345.87"
+    },
+    {
+      "mes": 9,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 301,
+      "valor_somado_reais": "2939570.14"
+    },
+    {
+      "mes": 9,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 21,
+      "valor_somado_reais": "255525.80"
+    },
+    {
+      "mes": 9,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 133,
+      "valor_somado_reais": "3152544.59"
+    },
+    {
+      "mes": 9,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 246,
+      "valor_somado_reais": "3958835.64"
+    },
+    {
+      "mes": 9,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 290,
+      "valor_somado_reais": "4390188.83"
+    },
+    {
+      "mes": 9,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 85,
+      "valor_somado_reais": "10402156.20"
+    },
+    {
+      "mes": 9,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1086,
+      "valor_somado_reais": "50250595.35"
+    },
+    {
+      "mes": 9,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1571,
+      "valor_somado_reais": "56933018.77"
+    },
+    {
+      "mes": 9,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1632,
+      "valor_somado_reais": "58704884.72"
+    },
+    {
+      "mes": 9,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 109,
+      "valor_somado_reais": "1820251.09"
+    },
+    {
+      "mes": 9,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 202,
+      "valor_somado_reais": "4979310.88"
+    },
+    {
+      "mes": 9,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 323,
+      "valor_somado_reais": "6555011.71"
+    },
+    {
+      "mes": 9,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 313,
+      "valor_somado_reais": "6963295.88"
+    },
+    {
+      "mes": 10,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 12,
+      "valor_somado_reais": "84611.10"
+    },
+    {
+      "mes": 10,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 75,
+      "valor_somado_reais": "948196.23"
+    },
+    {
+      "mes": 10,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 112,
+      "valor_somado_reais": "1125680.09"
+    },
+    {
+      "mes": 10,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 110,
+      "valor_somado_reais": "1007286.80"
+    },
+    {
+      "mes": 10,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 33,
+      "valor_somado_reais": "230564.21"
+    },
+    {
+      "mes": 10,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 138,
+      "valor_somado_reais": "3660778.17"
+    },
+    {
+      "mes": 10,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 275,
+      "valor_somado_reais": "3365758.90"
+    },
+    {
+      "mes": 10,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 289,
+      "valor_somado_reais": "3232800.58"
+    },
+    {
+      "mes": 10,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 12,
+      "valor_somado_reais": "176788.58"
+    },
+    {
+      "mes": 10,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 232,
+      "valor_somado_reais": "10120667.51"
+    },
+    {
+      "mes": 10,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 219,
+      "valor_somado_reais": "10538201.92"
+    },
+    {
+      "mes": 10,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 232,
+      "valor_somado_reais": "9849841.89"
+    },
+    {
+      "mes": 10,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 257,
+      "valor_somado_reais": "8203814.32"
+    },
+    {
+      "mes": 10,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1110,
+      "valor_somado_reais": "47527451.12"
+    },
+    {
+      "mes": 10,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1788,
+      "valor_somado_reais": "58686944.78"
+    },
+    {
+      "mes": 10,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1546,
+      "valor_somado_reais": "51454458.07"
+    },
+    {
+      "mes": 10,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 21,
+      "valor_somado_reais": "1648321.53"
+    },
+    {
+      "mes": 10,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 195,
+      "valor_somado_reais": "6692457.39"
+    },
+    {
+      "mes": 10,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 296,
+      "valor_somado_reais": "7036702.21"
+    },
+    {
+      "mes": 10,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 305,
+      "valor_somado_reais": "6899561.40"
+    },
+    {
+      "mes": 11,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 5,
+      "valor_somado_reais": "620.33"
+    },
+    {
+      "mes": 11,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 48,
+      "valor_somado_reais": "725465.86"
+    },
+    {
+      "mes": 11,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 85,
+      "valor_somado_reais": "841201.09"
+    },
+    {
+      "mes": 11,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 94,
+      "valor_somado_reais": "968549.67"
+    },
+    {
+      "mes": 11,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 23,
+      "valor_somado_reais": "187528.49"
+    },
+    {
+      "mes": 11,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 165,
+      "valor_somado_reais": "2706829.49"
+    },
+    {
+      "mes": 11,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 321,
+      "valor_somado_reais": "4447072.61"
+    },
+    {
+      "mes": 11,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 253,
+      "valor_somado_reais": "3443116.80"
+    },
+    {
+      "mes": 11,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 18,
+      "valor_somado_reais": "255657.17"
+    },
+    {
+      "mes": 11,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 186,
+      "valor_somado_reais": "4195504.84"
+    },
+    {
+      "mes": 11,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 332,
+      "valor_somado_reais": "5672239.03"
+    },
+    {
+      "mes": 11,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 198,
+      "valor_somado_reais": "2884678.89"
+    },
+    {
+      "mes": 11,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 66,
+      "valor_somado_reais": "4557948.18"
+    },
+    {
+      "mes": 11,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 946,
+      "valor_somado_reais": "49061099.06"
+    },
+    {
+      "mes": 11,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1363,
+      "valor_somado_reais": "57568996.58"
+    },
+    {
+      "mes": 11,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1423,
+      "valor_somado_reais": "57244177.29"
+    },
+    {
+      "mes": 11,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 25,
+      "valor_somado_reais": "2005607.21"
+    },
+    {
+      "mes": 11,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 181,
+      "valor_somado_reais": "4004911.86"
+    },
+    {
+      "mes": 11,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 264,
+      "valor_somado_reais": "4885872.71"
+    },
+    {
+      "mes": 11,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 254,
+      "valor_somado_reais": "5027587.15"
+    },
+    {
+      "mes": 12,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 47,
+      "valor_somado_reais": "310829.59"
+    },
+    {
+      "mes": 12,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 50,
+      "valor_somado_reais": "1357004.52"
+    },
+    {
+      "mes": 12,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 95,
+      "valor_somado_reais": "1432798.06"
+    },
+    {
+      "mes": 12,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 107,
+      "valor_somado_reais": "1575287.09"
+    },
+    {
+      "mes": 12,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 88,
+      "valor_somado_reais": "425815.47"
+    },
+    {
+      "mes": 12,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 231,
+      "valor_somado_reais": "6214860.41"
+    },
+    {
+      "mes": 12,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 243,
+      "valor_somado_reais": "6401058.78"
+    },
+    {
+      "mes": 12,
+      "orgao": "FEG-FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 280,
+      "valor_somado_reais": "7244440.65"
+    },
+    {
+      "mes": 12,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 132,
+      "valor_somado_reais": "3333403.23"
+    },
+    {
+      "mes": 12,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 57,
+      "valor_somado_reais": "18927018.10"
+    },
+    {
+      "mes": 12,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 252,
+      "valor_somado_reais": "19625611.61"
+    },
+    {
+      "mes": 12,
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 242,
+      "valor_somado_reais": "20722643.84"
+    },
+    {
+      "mes": 12,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 661,
+      "valor_somado_reais": "11822822.71"
+    },
+    {
+      "mes": 12,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1049,
+      "valor_somado_reais": "70474103.28"
+    },
+    {
+      "mes": 12,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1510,
+      "valor_somado_reais": "76088575.23"
+    },
+    {
+      "mes": 12,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1433,
+      "valor_somado_reais": "69743492.62"
+    },
+    {
+      "mes": 12,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 27,
+      "valor_somado_reais": "849536.51"
+    },
+    {
+      "mes": 12,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 157,
+      "valor_somado_reais": "4116170.99"
+    },
+    {
+      "mes": 12,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 261,
+      "valor_somado_reais": "5405948.15"
+    },
+    {
+      "mes": 12,
+      "orgao": "SAMAE-SERVIÇO AUTON. ÁGUA E ESGOTO",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 291,
+      "valor_somado_reais": "5618764.93"
+    }
+  ],
+  "metodologia": "Valores por mês, órgão e tipo_original, sem unir eventos distintos.",
+  "advertencias": [
+    "Tipos ainda não mapeados para fases do gasto; não chamar valores de pagamentos.",
+    "Agregados não representam valor de contrato nem irregularidade.",
+    "O arquivo do exercício pode ser parcial, atrasado ou atualizado pelo órgão de origem.",
+    "Não somar tipos distintos entre si como se fossem total de despesa.",
+    "Nenhum dado de fornecedor, CPF ou registro individual foi persistido."
+  ]
+}
