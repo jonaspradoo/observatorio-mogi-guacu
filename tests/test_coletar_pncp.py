@@ -42,8 +42,7 @@ class PncpTests(unittest.TestCase):
             normalize(wrong)
         wrong = item()
         wrong["orgaoEntidade"]["esferaId"] = "F"
-        with self.assertRaises(ValueError):
-            normalize(wrong)
+        self.assertIsNone(normalize(wrong))
 
     def test_paginas_consultadas_e_arquivo_gerado(self):
         with TemporaryDirectory() as tmp:
