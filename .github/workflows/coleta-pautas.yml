@@ -66,6 +66,17 @@ jobs:
         working-directory: codigo
         run: python scripts/collect_itens_pauta.py
 
+      - name: Recuperar notícias institucionais anteriores
+        shell: bash
+        run: |
+          if [[ -f historico/dados/noticias_oficiais.json ]]; then
+            cp historico/dados/noticias_oficiais.json codigo/dados/noticias_oficiais.json
+          fi
+
+      - name: Coletar manchetes institucionais do RSS
+        working-directory: codigo
+        run: python scripts/collect_noticias.py
+
       - name: Atualizar histórico sem duplicações
         shell: bash
         run: |
@@ -73,9 +84,10 @@ jobs:
           mkdir -p historico/dados
           cp codigo/dados/pautas.json historico/dados/pautas.json
           cp codigo/dados/itens_pauta.json historico/dados/itens_pauta.json
+          cp codigo/dados/noticias_oficiais.json historico/dados/noticias_oficiais.json
           git -C historico config user.name "observatorio-mg-bot"
           git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C historico add dados/pautas.json dados/itens_pauta.json
+          git -C historico add dados/pautas.json dados/itens_pauta.json dados/noticias_oficiais.json
           if git -C historico diff --cached --quiet; then
             echo "Nenhum dado novo. Nenhum commit necessário."
           else
