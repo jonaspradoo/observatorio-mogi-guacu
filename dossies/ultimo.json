@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "id": "2026-12-08T22-10-09-0300",
-  "gerado_em": "2026-12-08T22:10:09.743832-03:00",
+  "id": "2026-12-08T22-16-14-0300",
+  "gerado_em": "2026-12-08T22:16:14.546946-03:00",
   "janela_datas_sessao": {
     "inicio": "2026-11-25",
     "fim": "2026-12-08"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-08T22-09-46-0300",
+  "comparado_a": "2026-12-08T22-10-09-0300",
   "totais": {
     "pautas": 482,
     "itens": 12,
-    "noticias_institucionais": null
+    "noticias_institucionais": 10
   },
   "recorte": {
     "pautas_periodo": [
@@ -116,7 +116,35 @@
       }
     ]
   },
-  "noticias_periodo": [],
+  "noticias_periodo": [
+    {
+      "id": "66fc9de55b936ec8d86ad72f",
+      "titulo": "Ordem do dia – Sessão Ordinária de 09/12/2026",
+      "url": "https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-09-12-2026/",
+      "publicado_em": "2026-12-04T10:34:05+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "3f741030ae4eabec7f49ea49",
+      "titulo": "Seis Projetos são aprovados na Sessão Ordinária desta semana",
+      "url": "https://camaramogiguacu.sp.gov.br/seis-projetos-sao-aprovados-na-sessao-ordinaria-desta-semana-2/",
+      "publicado_em": "2026-12-01T18:24:26+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "46f5e883dd1ba7e6b9b3c3d5",
+      "titulo": "Ordem do dia – Sessão Ordinária de 30/11/2026",
+      "url": "https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-30-11-2026-2/",
+      "publicado_em": "2026-11-27T16:06:49+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    }
+  ],
   "mudancas": {
     "pautas": {
       "novos": [],
@@ -127,7 +155,8 @@
       "novos": [],
       "alterados": [],
       "ausentes": []
-    }
+    },
+    "noticias": null
   },
   "inventario": {
     "pautas": {
@@ -627,6 +656,18 @@
       "534853d2f9529af92099dba1": "70e5203437172ce472e1b5c61158ed9a7b6c3d19d2d5c69604a23b98029df676",
       "00ca8287f4cb57fe21a6e696": "0b022cedb09730e1bd87cdaea41bfca46dcd8dffec260163b143f1e8be84a206",
       "2d3029cb78c0c81dd7b49031": "1227f344f6f50225cfd47d8d6a2e510f64eb7d02dabec95713fa86ff65ae5271"
+    },
+    "noticias": {
+      "66fc9de55b936ec8d86ad72f": "e29c1a79ee3209b501849a71f08bb5e8ea93df526dd45c335f013d8c818e4fe7",
+      "3f741030ae4eabec7f49ea49": "22761a5aa2ca576b038e4709807b9b7d35d6dcb9d551540e6170991dbff4a3ec",
+      "46f5e883dd1ba7e6b9b3c3d5": "b3b58385966bf91d5edfcc6ea652f5e934a60c2245621ebe174f6a668a8db01d",
+      "3baeb23c95b177d93b20a072": "bebd1a1b96d39845bb4a52fe431ed5396573d8e9bd82f1680b2ab26039ab387d",
+      "8918a367670664e5fdfb3f56": "8e8cb66a205c8dbd5bc1cdf7336a832f60007859448768181e089c8bb9936046",
+      "d9321dbe34bd18f1d3ddbf01": "6b5ec252b1b758f27cc0f4c86d0da9a18d9880bf7e64129dd2fa38af798a0bd6",
+      "4ffced8fd0e3d0294e16f15c": "a58afde21086f471b1af9c1bd95b70327dc0626857559a9f59a2a70bd97cfd19",
+      "a7bae72a0746de05a466dcf3": "56a0603864079774279bc61efa3a2299e2d2ce540841670175c9409c3736defb",
+      "b0f346cc4d34a1402216f03a": "d15444b6fc8e032e9411b3ff543abb5c870c6a85bf4171a915447bf54bc6ca1f",
+      "b16f308c586bb5f74104713a": "07249b69868ed7054a840eb7e99c102cc3bd3283d165bce6a94e3c571a287f81"
     }
   },
   "aviso": "Pautado não significa aprovado. Dados parciais; sem análise de irregularidade. Publicação exige aprovação editorial.",
@@ -643,5 +684,95 @@
     "hash_zip": "1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4",
     "quantidade_registros_originais": 61805,
     "advertencia": "Somas por tipo original do TCE; não combinar categorias. Arquivo pode estar incompleto."
+  },
+  "comparativo_executivo": {
+    "status": "experimental_revisao_humana",
+    "comparacoes": [
+      {
+        "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+        "ano_base": 2024,
+        "ano_final": 2025,
+        "meses": {
+          "inicio": 1,
+          "fim": 12
+        },
+        "fases_separadas": [
+          {
+            "tipo_original": "Empenhado",
+            "valor_ano_base": "740976787.20",
+            "valor_ano_final": "811377701.46",
+            "variacao_percentual": "9.50"
+          },
+          {
+            "tipo_original": "Valor Liquidado",
+            "valor_ano_base": "655190243.46",
+            "valor_ano_final": "724339125.49",
+            "variacao_percentual": "10.55"
+          },
+          {
+            "tipo_original": "Valor Pago",
+            "valor_ano_base": "592283101.56",
+            "valor_ano_final": "647980307.03",
+            "variacao_percentual": "9.40"
+          }
+        ],
+        "fontes": [
+          {
+            "ano": 2024,
+            "url": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2024.zip",
+            "sha256": "970667e622c19a1fa7377da437cd38300563454a9e9a2b7ffcf70f82df0859b2"
+          },
+          {
+            "ano": 2025,
+            "url": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2025.zip",
+            "sha256": "8001f66b15265755e7ac528a8b8329a060c00b77a99c72b6d1b83b133e5cc15d"
+          }
+        ],
+        "aviso": "Variação de somas de eventos da Prefeitura no mesmo período; não comprova irregularidade ou mudança de custo real. Valores nominais, sem deflator."
+      },
+      {
+        "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+        "ano_base": 2025,
+        "ano_final": 2026,
+        "meses": {
+          "inicio": 1,
+          "fim": 10
+        },
+        "fases_separadas": [
+          {
+            "tipo_original": "Empenhado",
+            "valor_ano_base": "691842499.12",
+            "valor_ano_final": "754809962.41",
+            "variacao_percentual": "9.10"
+          },
+          {
+            "tipo_original": "Valor Liquidado",
+            "valor_ano_base": "590681553.68",
+            "valor_ano_final": "607577843.84",
+            "variacao_percentual": "2.86"
+          },
+          {
+            "tipo_original": "Valor Pago",
+            "valor_ano_base": "520992637.12",
+            "valor_ano_final": "518104091.68",
+            "variacao_percentual": "-0.55"
+          }
+        ],
+        "fontes": [
+          {
+            "ano": 2025,
+            "url": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2025.zip",
+            "sha256": "8001f66b15265755e7ac528a8b8329a060c00b77a99c72b6d1b83b133e5cc15d"
+          },
+          {
+            "ano": 2026,
+            "url": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip",
+            "sha256": "1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4"
+          }
+        ],
+        "aviso": "Variação de somas de eventos da Prefeitura no mesmo período; não comprova irregularidade ou mudança de custo real. Valores nominais, sem deflator."
+      }
+    ],
+    "observacao": "Mesmos meses e apenas Prefeitura Municipal, sem misturar Câmara, autarquias e fundações; revisão dos dados TCE necessária antes de publicar."
   }
 }

@@ -2,15 +2,15 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 08/12/2026 22:10 (Brasília)
-ID: 2026-12-08T22-10-09-0300
+Gerado: 08/12/2026 22:16 (Brasília)
+ID: 2026-12-08T22-16-14-0300
 Janela por data da sessão: 2026-11-25 a 2026-12-08
 
 ## Visão do acervo
 
 - Pautas: 482
 - Itens legislativos extraídos: 12
-- Manchetes institucionais armazenadas: 0
+- Manchetes institucionais armazenadas: 10
 - Pautas na janela: 1
 - Itens na janela: 0
 
@@ -18,10 +18,13 @@ Janela por data da sessão: 2026-11-25 a 2026-12-08
 
 - pautas: 0 novos IDs, 0 alterados, 0 ausentes.
 - itens: 0 novos IDs, 0 alterados, 0 ausentes.
+- noticias: primeira linha de base dessa fonte; sem inferir novidades.
 
 ## Publicações institucionais do período (não equivalem a votação)
 
-_Nenhuma manchete registrada no recorte; não significa ausência de notícias._
+- 2026-12-04 — Ordem do dia – Sessão Ordinária de 09/12/2026 | [Notícia oficial](https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-09-12-2026/)
+- 2026-12-01 — Seis Projetos são aprovados na Sessão Ordinária desta semana | [Notícia oficial](https://camaramogiguacu.sp.gov.br/seis-projetos-sao-aprovados-na-sessao-ordinaria-desta-semana-2/)
+- 2026-11-27 — Ordem do dia – Sessão Ordinária de 30/11/2026 | [Notícia oficial](https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-30-11-2026-2/)
 
 ## Itens com sessão na janela
 
@@ -58,6 +61,32 @@ Registros originais do arquivo: 61805.
 
 _Resumo experimental; não é total pago, total de contratos nem indício de irregularidade._
 _Não há interpretação automática sobre fornecedores, culpabilidade ou gasto legítimo._
+
+## Comparativos financeiros da Prefeitura — experimentais
+
+### 2024 × 2025 — janeiro a mês 12
+
+**Órgão: Prefeitura Municipal de Mogi Guaçu; valores nominais em reais.**
+
+- Empenhado: R$ 740976787.20 (2024) → R$ 811377701.46 (2025); variação 9.50%.
+- Valor Liquidado: R$ 655190243.46 (2024) → R$ 724339125.49 (2025); variação 10.55%.
+- Valor Pago: R$ 592283101.56 (2024) → R$ 647980307.03 (2025); variação 9.40%.
+
+Documentos oficiais: [ZIP 2024](https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2024.zip) e [ZIP 2025](https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2025.zip).
+
+_Não somar tipos e não inferir irregularidade; datas e classificações exigem revisão humana._
+
+### 2025 × 2026 — janeiro a mês 10
+
+**Órgão: Prefeitura Municipal de Mogi Guaçu; valores nominais em reais.**
+
+- Empenhado: R$ 691842499.12 (2025) → R$ 754809962.41 (2026); variação 9.10%.
+- Valor Liquidado: R$ 590681553.68 (2025) → R$ 607577843.84 (2026); variação 2.86%.
+- Valor Pago: R$ 520992637.12 (2025) → R$ 518104091.68 (2026); variação -0.55%.
+
+Documentos oficiais: [ZIP 2025](https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2025.zip) e [ZIP 2026](https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip).
+
+_Não somar tipos e não inferir irregularidade; datas e classificações exigem revisão humana._
 
 ## Pendências para checagem humana
 
