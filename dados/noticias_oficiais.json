@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "tipo": "noticias_institucionais",
+  "fonte": "https://camaramogiguacu.sp.gov.br/feed/",
+  "registros": [
+    {
+      "id": "66fc9de55b936ec8d86ad72f",
+      "titulo": "Ordem do dia – Sessão Ordinária de 09/12/2026",
+      "url": "https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-09-12-2026/",
+      "publicado_em": "2026-12-04T10:34:05+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "3f741030ae4eabec7f49ea49",
+      "titulo": "Seis Projetos são aprovados na Sessão Ordinária desta semana",
+      "url": "https://camaramogiguacu.sp.gov.br/seis-projetos-sao-aprovados-na-sessao-ordinaria-desta-semana-2/",
+      "publicado_em": "2026-12-01T18:24:26+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "46f5e883dd1ba7e6b9b3c3d5",
+      "titulo": "Ordem do dia – Sessão Ordinária de 30/11/2026",
+      "url": "https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-30-11-2026-2/",
+      "publicado_em": "2026-11-27T16:06:49+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "3baeb23c95b177d93b20a072",
+      "titulo": "Câmara entrega Título de “Cidadã Guaçuana” à Dra. Luciane Bonelli Pasqua",
+      "url": "https://camaramogiguacu.sp.gov.br/camara-entrega-titulo-de-cidada-guacuana-a-dra-luciane-bonelli-pasqua/",
+      "publicado_em": "2026-11-24T19:09:18+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "8918a367670664e5fdfb3f56",
+      "titulo": "Vereadores aprovam cinco Projetos de Lei em Sessão Ordinária",
+      "url": "https://camaramogiguacu.sp.gov.br/vereadores-aprovam-cinco-projetos-de-lei-em-sessao-ordinaria/",
+      "publicado_em": "2026-11-24T19:04:22+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "d9321dbe34bd18f1d3ddbf01",
+      "titulo": "Medalha “Bombeiro do Ano” homenageia profissionais que se destacam na corporação",
+      "url": "https://camaramogiguacu.sp.gov.br/medalha-bombeiro-do-ano-homenageia-profissionais-que-se-destacam-na-corporacao/",
+      "publicado_em": "2026-11-19T17:11:51+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "4ffced8fd0e3d0294e16f15c",
+      "titulo": "Ordem do dia – Sessão Ordinária de 23/11/2026",
+      "url": "https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-23-11-2026/",
+      "publicado_em": "2026-11-19T15:52:34+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "a7bae72a0746de05a466dcf3",
+      "titulo": "Vereadores aprovam 16 Projetos na Sessão desta segunda-feira",
+      "url": "https://camaramogiguacu.sp.gov.br/vereadores-aprovam-16-projetos-na-sessao-desta-segunda-feira/",
+      "publicado_em": "2026-11-17T14:27:28+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "b0f346cc4d34a1402216f03a",
+      "titulo": "Ordem do dia – Sessão Ordinária de 16/11/2026",
+      "url": "https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-16-11-2026-2/",
+      "publicado_em": "2026-11-13T22:46:36+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "b16f308c586bb5f74104713a",
+      "titulo": "Quatro Projetos são aprovados na Sessão desta semana",
+      "url": "https://camaramogiguacu.sp.gov.br/quatro-projetos-sao-aprovados-na-sessao-desta-semana/",
+      "publicado_em": "2026-11-13T13:59:38+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    }
+  ],
+  "aviso": "Manchetes não comprovam aprovação, autoria legislativa ou regularidade."
+}
