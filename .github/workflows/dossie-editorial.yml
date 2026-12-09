@@ -5,6 +5,9 @@ on:
     # Terça e sexta-feira às 09:47 no horário de Brasília (12:47 UTC).
     - cron: "47 12 * * 2,5"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/dossie-editorial.yml"
 
 permissions:
   contents: write
