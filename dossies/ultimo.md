@@ -2,8 +2,8 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 08/12/2026 22:08 (Brasília)
-ID: 2026-12-08T22-08-53-0300
+Gerado: 08/12/2026 22:09 (Brasília)
+ID: 2026-12-08T22-09-03-0300
 Janela por data da sessão: 2026-11-25 a 2026-12-08
 
 ## Visão do acervo
