@@ -110,7 +110,7 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None):
         raise ValueError("Inventário anterior incompatível")
     changes = {}
     for key, current in inventory.items():
-        old = prior["inventario"].get(key, {}) if prior else None
+        old = prior["inventario"].get(key) if prior else None
         changes[key] = None if old is None else {
             "novos": sorted(current.keys() - old.keys()),
             "alterados": sorted(k for k in current.keys() & old.keys() if current[k] != old[k]),
@@ -161,6 +161,9 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None):
     else:
         for key in ("pautas", "itens", "noticias"):
             change = changes[key]
+            if change is None:
+                out.append("- " + key + ": primeira linha de base dessa fonte; sem inferir novidades.")
+                continue
             out.append("- " + key + ": " + str(len(change["novos"])) + " novos IDs, "
                        + str(len(change["alterados"])) + " alterados, "
                        + str(len(change["ausentes"])) + " ausentes.")
