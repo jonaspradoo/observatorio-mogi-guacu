@@ -51,6 +51,25 @@ class TestDossie(unittest.TestCase):
         with self.assertRaises(ValueError):
             build([other], [], None, self.now)
 
+    def test_financeiro_exibe_fases_separadas_e_nao_passa_por_artigo(self):
+        base = {
+            "schema": 1, "status": "experimental_nao_publicar", "exercicio": 2026,
+            "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip",
+            "sha256_zip": "hash", "quantidade_registros": 2,
+            "agregados": [
+                {"mes": 11, "orgao": "Câmara", "tipo_original": "Empenhado", "valor_somado_reais": "200.00"},
+                {"mes": 11, "orgao": "Câmara", "tipo_original": "Valor Pago", "valor_somado_reais": "80.00"},
+            ],
+        }
+        report, markdown = build([], [], None, self.now, base)
+        self.assertEqual(report["financeiro"]["eventos_no_mes"]["Valor Pago"], "80.00")
+        self.assertEqual(report["financeiro"]["eventos_no_mes"]["Empenhado"], "200.00")
+        self.assertIn("não somar entre tipos", markdown)
+
+    def test_bloqueia_financeiro_nao_validado(self):
+        with self.assertRaises(ValueError):
+            build([], [], None, self.now, {"status": "publicar"})
+
     def test_nao_inventa_aprovacao(self):
         report, md = build([], [item("x", "2026-12-08")], None, self.now)
         self.assertEqual(report["recorte"]["itens_periodo"][0]["situacao"], "incluido_na_pauta")
