@@ -1,0 +1,52 @@
+name: PNCP completo — modalidades e órgãos municipais (piloto)
+
+on:
+  push:
+    paths:
+      - ".github/workflows/pncp-municipal-amplo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-coletados-escrita
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar coletor sem rede
+        working-directory: codigo
+        run: python -m unittest discover -s tests -p 'test_coletar_pncp_amplo.py' -v
+      - name: Consultar modalidades 1-13 e órgãos de esfera municipal
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=codigo python -m scripts.coletar_pncp_amplo --dias 14 \
+            --saida historico/dados/pncp/contratacoes_municipais.json
+      - name: Persistir catálogo validado
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C historico config user.name "observatorio-mg-bot"
+          git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C historico add dados/pncp/contratacoes_municipais.json
+          if ! git -C historico diff --cached --quiet; then
+            git -C historico commit -m "data: PNCP modalidades e orgaos municipais"
+            git -C historico push origin HEAD:dados-coletados
+          fi
