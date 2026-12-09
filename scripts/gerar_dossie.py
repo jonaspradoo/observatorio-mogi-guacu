@@ -255,6 +255,21 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo
             "",
             "_O monitor não informa quando a Prefeitura enviou os dados e não comprova atraso legal._", "",
         ])
+        municipal = observado.get("pagina_prefeitura")
+        if municipal:
+            out.extend(["### Portal de transparência da Prefeitura", ""])
+            dates = municipal.get("datas_atualizacao_exibidas")
+            if isinstance(dates, dict):
+                for category in ("Despesas", "Receita", "Folha de Pagamento", "Compras"):
+                    out.append("- " + category + ": **" + safe_text(dates.get(category) or "não identificada") + "**.")
+            else:
+                out.append("_Datas municipais não disponíveis nesta consulta._")
+            out.extend([
+                "",
+                "Fonte: [Portal oficial da Prefeitura](https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1).",
+                "_Datas exibidas não comprovam que a competência dos lançamentos esteja completa. Não são equivalentes à data do TCE-SP._",
+                "",
+            ])
     out.extend([
         "## Pendências para checagem humana", "",
         "- Pautas não comprovam votação, sanção, aprovação ou vigência.",
