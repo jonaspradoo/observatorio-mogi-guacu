@@ -45,8 +45,12 @@ def normalize(row):
         raise ValueError("Identificação de órgão ausente no PNCP")
     if str(unidade.get("codigoIbge")) != str(MUNICIPIO) or unidade.get("ufSigla") != "SP":
         raise ValueError("Município retornado pelo PNCP diverge do filtro")
-    if orgao.get("esferaId") != "M" or orgao.get("poderId") not in ("E", "L"):
-        raise ValueError("Registro não é de órgão municipal Executivo/Legislativo")
+    if orgao.get("esferaId") not in ("M", "E", "F", "D"):
+        raise ValueError("Esfera de governo inesperada")
+    if orgao.get("esferaId") != "M":
+        return None  # filtro do IBGE também abrange unidades federais/estaduais na cidade
+    if orgao.get("poderId") not in ("E", "L"):
+        raise ValueError("Poder municipal inesperado")
     if row.get("modalidadeId") != MODALIDADE:
         raise ValueError("Modalidade retornada não corresponde ao filtro")
     pncp_id = row.get("numeroControlePNCP")
@@ -123,6 +127,7 @@ def collect(start: date, end: date, destination: Path = DATA):
     if end < start or (end - start).days > 30 or end > datetime.now(ZoneInfo('America/Sao_Paulo')).date():
         raise ValueError("Período inválido: no máximo 31 dias, sem datas futuras")
     collected = {}
+    ignorados_outras_esferas = 0
     total_pages = None
     page = 1
     while True:
@@ -135,6 +140,9 @@ def collect(start: date, end: date, destination: Path = DATA):
                 raise ValueError("Total de páginas não confirmado; consulta interrompida")
         for obj in response["data"]:
             normalized = normalize(obj)
+            if normalized is None:
+                ignorados_outras_esferas += 1
+                continue
             if not start.isoformat() <= normalized["publicado_em"] <= end.isoformat():
                 raise ValueError("Data PNCP fora do recorte solicitado")
             old = collected.get(normalized["id"])
@@ -156,6 +164,7 @@ def collect(start: date, end: date, destination: Path = DATA):
         "modalidade_id": MODALIDADE,
         "ultima_janela_consultada": {"inicio": start.isoformat(), "fim": end.isoformat()},
         "registros_na_ultima_consulta": len(collected),
+        "registros_outras_esferas_descartados": ignorados_outras_esferas,
         "registros": records,
         "limites": [
             "Somente pregão eletrônico (modalidade 6); outras modalidades não consultadas.",
@@ -166,7 +175,7 @@ def collect(start: date, end: date, destination: Path = DATA):
     }
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"PNCP: {len(collected)} registros na janela; {len(records)} no histórico.")
+    print(f"PNCP: {len(collected)} registros municipais; {ignorados_outras_esferas} de outras esferas descartados; {len(records)} no histórico.")
     return out
 
 
