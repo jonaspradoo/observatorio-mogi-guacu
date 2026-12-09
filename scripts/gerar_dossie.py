@@ -263,7 +263,11 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo
                 for category in ("Despesas", "Receita", "Folha de Pagamento", "Compras"):
                     out.append("- " + category + ": **" + safe_text(dates.get(category) or "não identificada") + "**.")
             else:
-                out.append("_Datas municipais não disponíveis nesta consulta._")
+                http = municipal.get("codigo_http")
+                if municipal.get("status_acesso") == "acesso_negado" and http in (401, 403):
+                    out.append("_Acesso automatizado recusado pelo servidor municipal (HTTP " + str(http) + ")._")
+                else:
+                    out.append("_Datas municipais não disponíveis nesta consulta._")
             out.extend([
                 "",
                 "Fonte: [Portal oficial da Prefeitura](https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1).",
