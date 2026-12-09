@@ -2,14 +2,15 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 08/12/2026 22:04 (Brasília)
-ID: 2026-12-08T22-04-47-0300
+Gerado: 08/12/2026 22:08 (Brasília)
+ID: 2026-12-08T22-08-53-0300
 Janela por data da sessão: 2026-11-25 a 2026-12-08
 
 ## Visão do acervo
 
 - Pautas: 482
 - Itens legislativos extraídos: 12
+- Manchetes institucionais armazenadas: 0
 - Pautas na janela: 1
 - Itens na janela: 0
 
@@ -17,6 +18,11 @@ Janela por data da sessão: 2026-11-25 a 2026-12-08
 
 - pautas: 0 novos IDs, 0 alterados, 0 ausentes.
 - itens: 0 novos IDs, 0 alterados, 0 ausentes.
+- noticias: 0 novos IDs, 0 alterados, 0 ausentes.
+
+## Publicações institucionais do período (não equivalem a votação)
+
+_Nenhuma manchete registrada no recorte; não significa ausência de notícias._
 
 ## Itens com sessão na janela
 

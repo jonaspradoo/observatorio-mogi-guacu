@@ -1,16 +1,17 @@
 {
   "schema": 1,
-  "id": "2026-12-08T22-04-47-0300",
-  "gerado_em": "2026-12-08T22:04:47.362584-03:00",
+  "id": "2026-12-08T22-08-53-0300",
+  "gerado_em": "2026-12-08T22:08:53.506159-03:00",
   "janela_datas_sessao": {
     "inicio": "2026-11-25",
     "fim": "2026-12-08"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-08T21-57-08-0300",
+  "comparado_a": "2026-12-08T22-04-47-0300",
   "totais": {
     "pautas": 482,
-    "itens": 12
+    "itens": 12,
+    "noticias_institucionais": 0
   },
   "recorte": {
     "pautas_periodo": [
@@ -115,7 +116,13 @@
       }
     ]
   },
+  "noticias_periodo": [],
   "mudancas": {
+    "noticias": {
+      "novos": [],
+      "alterados": [],
+      "ausentes": []
+    },
     "pautas": {
       "novos": [],
       "alterados": [],
@@ -128,6 +135,7 @@
     }
   },
   "inventario": {
+    "noticias": {},
     "pautas": {
       "eb91c21f8891101467cb": "35be0fad2e14a7ab7a8c25e3e7dd844a2121f367cba12268f0999b847329f027",
       "384e2886541bcb7cdad8": "ac300d8fa74340fcddd879b981d8acb889643b9800496f0df005453f2e88b919",
