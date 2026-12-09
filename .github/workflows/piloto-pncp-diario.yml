@@ -42,6 +42,7 @@ jobs:
           PYTHONPATH=codigo python -m scripts.coletar_pncp --dias 14 \
             --saida historico/dados/pncp/pregoes_eletronicos.json
       - name: Verificar acesso ao Diário Oficial
+        if: always()
         working-directory: codigo
         run: python -m scripts.diagnostico_diario
       - name: Salvar apenas registros validados na branch de dados
