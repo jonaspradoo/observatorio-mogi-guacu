@@ -4,6 +4,24 @@
   "fonte": "https://camaramogiguacu.sp.gov.br/feed/",
   "registros": [
     {
+      "id": "498311bb5a25e2a552435fa6",
+      "titulo": "Oito Projetos e quatro Moções são aprovados na Sessão Ordinária",
+      "url": "https://camaramogiguacu.sp.gov.br/oito-projetos-e-quatro-mocoes-sao-aprovados-na-sessao-ordinaria/",
+      "publicado_em": "2026-12-10T20:28:03+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "93f5b5acc7e08242b4fdd8af",
+      "titulo": "Empresário Tiago César Ramos recebe título de “Cidadão Guaçuano”",
+      "url": "https://camaramogiguacu.sp.gov.br/empresario-tiago-cesar-ramos-recebe-titulo-de-cidadao-guacuano/",
+      "publicado_em": "2026-12-10T18:52:37+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
       "id": "66fc9de55b936ec8d86ad72f",
       "titulo": "Ordem do dia – Sessão Ordinária de 09/12/2026",
       "url": "https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-09-12-2026/",
