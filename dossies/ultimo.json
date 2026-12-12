@@ -1,20 +1,27 @@
 {
   "schema": 1,
-  "id": "2026-12-08T22-43-44-0300",
-  "gerado_em": "2026-12-08T22:43:44.981689-03:00",
+  "id": "2026-12-12T03-11-24-0300",
+  "gerado_em": "2026-12-12T03:11:24.876791-03:00",
   "janela_datas_sessao": {
-    "inicio": "2026-11-25",
-    "fim": "2026-12-08"
+    "inicio": "2026-11-29",
+    "fim": "2026-12-12"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-08T22-41-53-0300",
+  "comparado_a": "2026-12-08T22-43-44-0300",
   "totais": {
-    "pautas": 482,
-    "itens": 12,
-    "noticias_institucionais": 10
+    "pautas": 483,
+    "itens": 14,
+    "noticias_institucionais": 14
   },
   "recorte": {
     "pautas_periodo": [
+      {
+        "id": "eb91c21f8891101467cb",
+        "data_sessao": "2026-12-09",
+        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf",
+        "tipo": "pauta_publicada",
+        "fonte_url": "https://camaramogiguacu.sp.gov.br/pautas-das-sessoes/"
+      },
       {
         "id": "384e2886541bcb7cdad8",
         "data_sessao": "2026-11-30",
@@ -23,17 +30,7 @@
         "fonte_url": "https://camaramogiguacu.sp.gov.br/pautas-das-sessoes/"
       }
     ],
-    "itens_periodo": [],
-    "pautas_futuras": [
-      {
-        "id": "eb91c21f8891101467cb",
-        "data_sessao": "2026-12-09",
-        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf",
-        "tipo": "pauta_publicada",
-        "fonte_url": "https://camaramogiguacu.sp.gov.br/pautas-das-sessoes/"
-      }
-    ],
-    "itens_futuros": [
+    "itens_periodo": [
       {
         "id": "1caf4867c2aaf82e82e5e719",
         "data_sessao": "2026-12-09",
@@ -114,9 +111,88 @@
         "documento_sha256": "62b9cf878dc6816e5c7951867274e9c1efd9ee2f923ce5d4f9624f86736d40bc",
         "pagina_evidencia": 1
       }
+    ],
+    "pautas_futuras": [
+      {
+        "id": "7523cefbcc1c8fab2107",
+        "data_sessao": "2026-12-14",
+        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
+        "tipo": "pauta_publicada",
+        "fonte_url": "https://camaramogiguacu.sp.gov.br/pautas-das-sessoes/"
+      }
+    ],
+    "itens_futuros": [
+      {
+        "id": "784dd2dc5a233bf432e46820",
+        "data_sessao": "2026-12-14",
+        "ordem": 1,
+        "tipo_materia": "Projeto de Lei",
+        "numero": 122,
+        "ano": 2026,
+        "autor_informado": "Paulo Henrique Pereira",
+        "partido_informado": "PP",
+        "ementa": "Dispõe sobre a obrigatoriedade de instalação de placas informativas contendo os dias e horários da coleta de lixo no município de Mogi Guaçu e dá outras providências.",
+        "situacao": "incluido_na_pauta",
+        "pauta_id": "7523cefbcc1c8fab2107",
+        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
+        "documento_sha256": "428711f5396c6043dbedbf1639de051dc01be084b516ceaf5075b4b2b6eadbf3",
+        "pagina_evidencia": 1
+      },
+      {
+        "id": "77b1546d796cff177b248403",
+        "data_sessao": "2026-12-14",
+        "ordem": 2,
+        "tipo_materia": "Projeto de Decreto Legislativo",
+        "numero": 20,
+        "ano": 2026,
+        "autor_informado": "Elias dos Santos",
+        "partido_informado": "REPUB",
+        "ementa": "Institui a homenagem \"Empresários do Ano\", no âmbito da Câmara Municipal de Mogi Guaçu, e dá outras providências.",
+        "situacao": "incluido_na_pauta",
+        "pauta_id": "7523cefbcc1c8fab2107",
+        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
+        "documento_sha256": "428711f5396c6043dbedbf1639de051dc01be084b516ceaf5075b4b2b6eadbf3",
+        "pagina_evidencia": 1
+      }
     ]
   },
   "noticias_periodo": [
+    {
+      "id": "b10cdcd55850b4a4c2066dc4",
+      "titulo": "Ordem do dia – Sessão Ordinária de 14/12/2026",
+      "url": "https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-14-12-2026-2/",
+      "publicado_em": "2026-12-11T14:44:00+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "2f8dbee9d0037131856b0aef",
+      "titulo": "Diploma “Professor Paulo Freire” é entregue aos educadores",
+      "url": "https://camaramogiguacu.sp.gov.br/diploma-professor-paulo-freire-e-entregue-aos-educadores/",
+      "publicado_em": "2026-12-11T12:30:24+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "498311bb5a25e2a552435fa6",
+      "titulo": "Oito Projetos e quatro Moções são aprovados na Sessão Ordinária",
+      "url": "https://camaramogiguacu.sp.gov.br/oito-projetos-e-quatro-mocoes-sao-aprovados-na-sessao-ordinaria/",
+      "publicado_em": "2026-12-10T20:28:03+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
+    {
+      "id": "93f5b5acc7e08242b4fdd8af",
+      "titulo": "Empresário Tiago César Ramos recebe título de “Cidadão Guaçuano”",
+      "url": "https://camaramogiguacu.sp.gov.br/empresario-tiago-cesar-ramos-recebe-titulo-de-cidadao-guacuano/",
+      "publicado_em": "2026-12-10T18:52:37+00:00",
+      "tipo": "noticia_institucional",
+      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
+      "aviso": "Notícia institucional; não comprova resultado formal de votação."
+    },
     {
       "id": "66fc9de55b936ec8d86ad72f",
       "titulo": "Ordem do dia – Sessão Ordinária de 09/12/2026",
@@ -134,41 +210,50 @@
       "tipo": "noticia_institucional",
       "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
       "aviso": "Notícia institucional; não comprova resultado formal de votação."
-    },
-    {
-      "id": "46f5e883dd1ba7e6b9b3c3d5",
-      "titulo": "Ordem do dia – Sessão Ordinária de 30/11/2026",
-      "url": "https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-30-11-2026-2/",
-      "publicado_em": "2026-11-27T16:06:49+00:00",
-      "tipo": "noticia_institucional",
-      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
-      "aviso": "Notícia institucional; não comprova resultado formal de votação."
     }
   ],
   "mudancas": {
     "pautas": {
-      "novos": [],
+      "novos": [
+        "7523cefbcc1c8fab2107"
+      ],
       "alterados": [],
       "ausentes": []
     },
     "itens": {
-      "novos": [],
+      "novos": [
+        "77b1546d796cff177b248403",
+        "784dd2dc5a233bf432e46820"
+      ],
       "alterados": [],
       "ausentes": []
     },
     "noticias": {
-      "novos": [],
+      "novos": [
+        "2f8dbee9d0037131856b0aef",
+        "498311bb5a25e2a552435fa6",
+        "93f5b5acc7e08242b4fdd8af",
+        "b10cdcd55850b4a4c2066dc4"
+      ],
       "alterados": [],
       "ausentes": []
     },
     "pncp": {
-      "novos": [],
-      "alterados": [],
+      "novos": [
+        "46255196000166-1-000042/2026"
+      ],
+      "alterados": [
+        "59015438000196-1-000168/2026",
+        "59015438000196-1-000169/2026",
+        "59015438000196-1-000170/2026",
+        "59015438000196-1-000171/2026"
+      ],
       "ausentes": []
     }
   },
   "inventario": {
     "pautas": {
+      "7523cefbcc1c8fab2107": "c12404ef9079e4faab47986b86a9b5e479460a7f5b6a044ca12eab22b9e4804f",
       "eb91c21f8891101467cb": "35be0fad2e14a7ab7a8c25e3e7dd844a2121f367cba12268f0999b847329f027",
       "384e2886541bcb7cdad8": "ac300d8fa74340fcddd879b981d8acb889643b9800496f0df005453f2e88b919",
       "ffdb807066caffac7e6d": "f1935cbcca90af1a8296b4fd5778178e68d33fb8ea26f503837a80eba712d7bc",
@@ -653,6 +738,8 @@
       "e382505088a961af6243": "c85153c082974cdaa50b3e0d7edb5dc61066ad16f245cd9235ca18bcdd30baed"
     },
     "itens": {
+      "784dd2dc5a233bf432e46820": "fb1a11621a7f0fc814848b04f5c16ec9c4bd5cda6facb386dbcc9e5317a3bc1e",
+      "77b1546d796cff177b248403": "e0149efce55ea081f098a795d221c391967df439475801bbf898f200b9a2b111",
       "1caf4867c2aaf82e82e5e719": "cd4f3cda4ce5987c0082314a70191244daa20010b3f2b4d28ea6ffa616d3e611",
       "342aee60e751830801694b92": "49901cc3d3fd42c5650d8ded18adcf886f647bf3934ab8859bdeddec762ae18f",
       "20ff003c7768f205e57efb27": "a1b9e1e123780ae64fcd18a8e03f8666e4dc43abc51e9078e62b66650dec931c",
@@ -667,6 +754,10 @@
       "2d3029cb78c0c81dd7b49031": "1227f344f6f50225cfd47d8d6a2e510f64eb7d02dabec95713fa86ff65ae5271"
     },
     "noticias": {
+      "b10cdcd55850b4a4c2066dc4": "8874ebb472bee3ae45363570ba36cf033bd9ea41efe992fc304a58298ccbad7a",
+      "2f8dbee9d0037131856b0aef": "fd0c67c586c03820fa2bb7e68da19ec696f3d8b6b9f0a4152e614bff385c2876",
+      "498311bb5a25e2a552435fa6": "8bb534fb0170606964f32241308ccf6184a41cfe60b66c136e1f95ea7feba306",
+      "93f5b5acc7e08242b4fdd8af": "af15f349c72f4a72b768b45803526d0a7452c5b4065698389760af6090e01c14",
       "66fc9de55b936ec8d86ad72f": "e29c1a79ee3209b501849a71f08bb5e8ea93df526dd45c335f013d8c818e4fe7",
       "3f741030ae4eabec7f49ea49": "22761a5aa2ca576b038e4709807b9b7d35d6dcb9d551540e6170991dbff4a3ec",
       "46f5e883dd1ba7e6b9b3c3d5": "b3b58385966bf91d5edfcc6ea652f5e934a60c2245621ebe174f6a668a8db01d",
@@ -679,10 +770,11 @@
       "b16f308c586bb5f74104713a": "07249b69868ed7054a840eb7e99c102cc3bd3283d165bce6a94e3c571a287f81"
     },
     "pncp": {
-      "59015438000196-1-000171/2026": "c42c12b71fe91b3e2238247d738246193204da09238eff632026b29dbbe9f3e7",
-      "59015438000196-1-000170/2026": "b95ef07420373d42c378102cd69f2aa949a14cbeebf0c55e538959de98dd1326",
-      "59015438000196-1-000169/2026": "51b6446633c6dad90f52e6ea485392106da2673d3acf6fa5f24aa249d5482e28",
-      "59015438000196-1-000168/2026": "9a44b505d1b2c9517fe20510d9c9ceb91812a451dab41421af760d727f3800a6"
+      "46255196000166-1-000042/2026": "8a880957366ca516bd543d826d370e8a25e380b805a2eac97fdd2304dc108ecb",
+      "59015438000196-1-000171/2026": "4a576c19494f2691707a4c193f509b572356e75e730fcbb634a100b0681e48e7",
+      "59015438000196-1-000170/2026": "0e2311b5c57db734bb7f68d7676f204bbe7c5e76fdf0572047cdf85deac11afc",
+      "59015438000196-1-000169/2026": "f1598123f7c2c5acbe90519a2b088b1af2b3d4ade9ff3d0da59853e475233273",
+      "59015438000196-1-000168/2026": "3a510a4816d611d75b754d96811be04dc476fc0788f5211ca30e17832e6eaea2"
     }
   },
   "aviso": "Pautado não significa aprovado. Dados parciais; sem análise de irregularidade. Publicação exige aprovação editorial.",
@@ -794,7 +886,7 @@
     "schema": 1,
     "tipo": "monitor_atualizacao_fontes",
     "ultima_consulta": {
-      "consultado_em": "2026-12-08T22:31:21.062504-03:00",
+      "consultado_em": "2026-12-12T02:45:33.650113-03:00",
       "arquivo_tce": {
         "exercicio": 2026,
         "ultimo_mes_com_registros": 10,
@@ -865,6 +957,42 @@
           "observacao": "A consulta automatizada foi recusada pelo servidor municipal. Não representa ausência de dados."
         },
         "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
+      },
+      {
+        "consultado_em": "2026-12-12T02:45:33.650113-03:00",
+        "arquivo_tce": {
+          "exercicio": 2026,
+          "ultimo_mes_com_registros": 10,
+          "meses_com_registros": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "sha256": "1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4",
+          "mudou_desde_ultima_consulta": false,
+          "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
+        },
+        "pagina_tce": {
+          "data_atualizacao_exibida": "2026-11-26",
+          "url": "https://transparencia.tce.sp.gov.br/municipio/mogi-guacu/2026",
+          "observacao": null
+        },
+        "pagina_prefeitura": {
+          "url": "https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1",
+          "datas_atualizacao_exibidas": null,
+          "ultima_competencia_despesa": null,
+          "status_acesso": "acesso_negado",
+          "codigo_http": 401,
+          "observacao": "A consulta automatizada foi recusada pelo servidor municipal. Não representa ausência de dados."
+        },
+        "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
       }
     ],
     "alerta_metodologico": "Não atribuir atraso à Prefeitura com base apenas em dados publicados pelo TCE-SP."
@@ -876,12 +1004,34 @@
     "status": "piloto_modalidade_6_nao_publicar",
     "modalidade_id": 6,
     "ultima_janela_consultada": {
-      "inicio": "2026-11-25",
-      "fim": "2026-12-08"
+      "inicio": "2026-11-29",
+      "fim": "2026-12-12"
     },
-    "registros_na_ultima_consulta": 4,
+    "registros_na_ultima_consulta": 1,
     "registros_outras_esferas_descartados": 3,
     "registros": [
+      {
+        "id": "46255196000166-1-000042/2026",
+        "tipo": "contratacao_publicada_pncp",
+        "municipio_ibge_unidade": 3530706,
+        "poder": "E",
+        "cnpj_orgao": "46255196000166",
+        "orgao": "SERV AUTONOMO MUNICIPAL DE AGUA E ESGOTO DE MOGI GUACU",
+        "unidade": "SECRETARIA AUTÁRQUICA DE SERVIÇOS E TRATAMENTO-A.E",
+        "modalidade": "Pregão - Eletrônico",
+        "modalidade_id": 6,
+        "numero_compra": "000015",
+        "ano_compra": 2026,
+        "processo": "2026/001421",
+        "objeto": "Aquisição de veículos 0 km em 3 lotes (2 picapes, 1 hatch e 1 caminhão com caçamba basculante 6 m³) para atender às equipes de campo, ao transporte de materiais de obras de rede e à administração.",
+        "situacao_informada": "Divulgada no PNCP",
+        "publicado_em": "2026-12-10",
+        "atualizado_em": "2026-12-10T10:30:11",
+        "valor_estimado": "800319.8",
+        "valor_homologado": null,
+        "url_documental": "https://pncp.gov.br/app/editais/46255196000166/2026/42",
+        "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+      },
       {
         "id": "59015438000196-1-000171/2026",
         "tipo": "contratacao_publicada_pncp",
@@ -891,6 +1041,7 @@
         "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
         "unidade": "DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS",
         "modalidade": "Pregão - Eletrônico",
+        "modalidade_id": 6,
         "numero_compra": "043",
         "ano_compra": 2026,
         "processo": "175/2026",
@@ -912,6 +1063,7 @@
         "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
         "unidade": "DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS",
         "modalidade": "Pregão - Eletrônico",
+        "modalidade_id": 6,
         "numero_compra": "042",
         "ano_compra": 2026,
         "processo": "171/2026",
@@ -933,6 +1085,7 @@
         "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
         "unidade": "DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS",
         "modalidade": "Pregão - Eletrônico",
+        "modalidade_id": 6,
         "numero_compra": "041",
         "ano_compra": 2026,
         "processo": "170/2026",
@@ -954,6 +1107,7 @@
         "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
         "unidade": "DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS",
         "modalidade": "Pregão - Eletrônico",
+        "modalidade_id": 6,
         "numero_compra": "040",
         "ano_compra": 2026,
         "processo": "161/2026",

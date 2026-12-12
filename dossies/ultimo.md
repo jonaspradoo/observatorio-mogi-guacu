@@ -2,36 +2,35 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 08/12/2026 22:43 (Brasília)
-ID: 2026-12-08T22-43-44-0300
-Janela por data da sessão: 2026-11-25 a 2026-12-08
+Gerado: 12/12/2026 03:11 (Brasília)
+ID: 2026-12-12T03-11-24-0300
+Janela por data da sessão: 2026-11-29 a 2026-12-12
 
 ## Visão do acervo
 
-- Pautas: 482
-- Itens legislativos extraídos: 12
-- Manchetes institucionais armazenadas: 10
-- Pautas na janela: 1
-- Itens na janela: 0
+- Pautas: 483
+- Itens legislativos extraídos: 14
+- Manchetes institucionais armazenadas: 14
+- Pautas na janela: 2
+- Itens na janela: 5
 
 ## Mudanças desde o dossiê anterior
 
-- pautas: 0 novos IDs, 0 alterados, 0 ausentes.
-- itens: 0 novos IDs, 0 alterados, 0 ausentes.
-- noticias: 0 novos IDs, 0 alterados, 0 ausentes.
-- pncp: 0 novos IDs, 0 alterados, 0 ausentes.
+- pautas: 1 novos IDs, 0 alterados, 0 ausentes.
+- itens: 2 novos IDs, 0 alterados, 0 ausentes.
+- noticias: 4 novos IDs, 0 alterados, 0 ausentes.
+- pncp: 1 novos IDs, 4 alterados, 0 ausentes.
 
 ## Publicações institucionais do período (não equivalem a votação)
 
+- 2026-12-11 — Ordem do dia – Sessão Ordinária de 14/12/2026 | [Notícia oficial](https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-14-12-2026-2/)
+- 2026-12-11 — Diploma “Professor Paulo Freire” é entregue aos educadores | [Notícia oficial](https://camaramogiguacu.sp.gov.br/diploma-professor-paulo-freire-e-entregue-aos-educadores/)
+- 2026-12-10 — Oito Projetos e quatro Moções são aprovados na Sessão Ordinária | [Notícia oficial](https://camaramogiguacu.sp.gov.br/oito-projetos-e-quatro-mocoes-sao-aprovados-na-sessao-ordinaria/)
+- 2026-12-10 — Empresário Tiago César Ramos recebe título de “Cidadão Guaçuano” | [Notícia oficial](https://camaramogiguacu.sp.gov.br/empresario-tiago-cesar-ramos-recebe-titulo-de-cidadao-guacuano/)
 - 2026-12-04 — Ordem do dia – Sessão Ordinária de 09/12/2026 | [Notícia oficial](https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-09-12-2026/)
 - 2026-12-01 — Seis Projetos são aprovados na Sessão Ordinária desta semana | [Notícia oficial](https://camaramogiguacu.sp.gov.br/seis-projetos-sao-aprovados-na-sessao-ordinaria-desta-semana-2/)
-- 2026-11-27 — Ordem do dia – Sessão Ordinária de 30/11/2026 | [Notícia oficial](https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-30-11-2026-2/)
 
 ## Itens com sessão na janela
-
-_Nenhum registro no recorte; não significa ausência de atividade._
-
-## Itens de sessões futuras
 
 - 2026-12-09 — Projeto de Lei 53/2026 | Autor informado: Eliete de Souza Borges | Partido: PSD | Ementa: Institui medidas de prevenção à exploração sexual e ao abuso sexual no serviço de transporte individual remunerado de passageiros por meio de aplicativo no município de Mogi Guaçu. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
 - 2026-12-09 — Projeto de Lei 102/2026 | Autor informado: Paulo Henrique Pereira | Partido: PP | Ementa: Dispõe sobre a implantação do Programa Municipal "José Carlos Ferreira" voltado à promoção da saúde mental, desenvolvimento de habilidades sociais, orientação vocacional e preparação para a vida adulta no ambiente escolar no município de Mogi Guaçu. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
@@ -39,13 +38,19 @@ _Nenhum registro no recorte; não significa ausência de atividade._
 - 2026-12-09 — Projeto de Lei 180/2026 | Autor informado: Alexandro de Araújo | Partido: PL | Ementa: Institui diretrizes para a modernização da zeladoria urbana no Município de Mogi Guaçu, com incentivo ao uso de tecnologias mecanizadas e robóticas e estímulo à participação de pequenos prestadores, observados os princípios da legalidade, competitividade e eficiência administrativa. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
 - 2026-12-09 — Projeto de Resolução 8/2026 | Autor informado: Marçal Georges Damião | Partido: PSDB | Ementa: Altera a Resolução n° 12, de 23 de outubro de 1973, que institui a Galeria dos Ex-Presidentes da Câmara Municipal de Mogi Guaçu. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
 
+## Itens de sessões futuras
+
+- 2026-12-14 — Projeto de Lei 122/2026 | Autor informado: Paulo Henrique Pereira | Partido: PP | Ementa: Dispõe sobre a obrigatoriedade de instalação de placas informativas contendo os dias e horários da coleta de lixo no município de Mogi Guaçu e dá outras providências. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf)
+- 2026-12-14 — Projeto de Decreto Legislativo 20/2026 | Autor informado: Elias dos Santos | Partido: REPUB | Ementa: Institui a homenagem "Empresários do Ano", no âmbito da Câmara Municipal de Mogi Guaçu, e dá outras providências. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf)
+
 ## Pautas com sessão na janela
 
+- Pauta 2026-12-09 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
 - Pauta 2026-11-30 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/11/Ordem-do-Dia-30-11.pdf)
 
 ## Pautas futuras
 
-- Pauta 2026-12-09 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
+- Pauta 2026-12-14 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf)
 
 ## Painel financeiro experimental — TCE-SP
 
@@ -65,13 +70,10 @@ _Não há interpretação automática sobre fornecedores, culpabilidade ou gasto
 
 ## PNCP — pregões eletrônicos municipais publicados
 
-Registros encontrados com publicação entre 2026-11-25 e 2026-12-08: **4**.
+Registros encontrados com publicação entre 2026-11-29 e 2026-12-12: **1**.
 _Somente modalidade 6 e órgãos municipais; não representa todas as licitações._
 
-- 2026-11-25 · **HOSPITAL MUNICIPAL DR. TABAJARA RAMOS** · Contratação de empresa especializada para o fornecimento, em parcela única, e instalação de aparelhos de ar condicionados para os setores assistenciais do Hospital Municipal Dr. Tabajara Ramos, de acordo com a Emenda Impositiva nº 85 do vereador Amaraí de Oliveira (Pezão) e 233 do vereador Jeferson Luís da Silva. · [Fonte PNCP](https://pncp.gov.br/app/editais/59015438000196/2026/171)
-- 2026-11-25 · **HOSPITAL MUNICIPAL DR. TABAJARA RAMOS** · Registro de preços para o fornecimento parcelado de medicamentos oncológicos para uso no Setor de Oncologia do Hospital Municipal Dr. Tabajara Ramos, por um período de 12(doze)meses. · [Fonte PNCP](https://pncp.gov.br/app/editais/59015438000196/2026/170)
-- 2026-11-25 · **HOSPITAL MUNICIPAL DR. TABAJARA RAMOS** · Registro de preços para aquisição parcelada de materiais oncológicos destinado ao setor de oncologia do Hospital Municipal Dr. Tabajara Ramos, por um período de 12(doze) meses. · [Fonte PNCP](https://pncp.gov.br/app/editais/59015438000196/2026/169)
-- 2026-11-25 · **HOSPITAL MUNICIPAL DR. TABAJARA RAMOS** · Contratação de empresa especializada no fornecimento de internet, telefonia fixa e móvel e locação de PABX, por um período de 60 (sessenta) meses. · [Fonte PNCP](https://pncp.gov.br/app/editais/59015438000196/2026/168)
+- 2026-12-10 · **SERV AUTONOMO MUNICIPAL DE AGUA E ESGOTO DE MOGI GUACU** · Aquisição de veículos 0 km em 3 lotes (2 picapes, 1 hatch e 1 caminhão com caçamba basculante 6 m³) para atender às equipes de campo, ao transporte de materiais de obras de rede e à administração. · [Fonte PNCP](https://pncp.gov.br/app/editais/46255196000166/2026/42)
 
 _Valores estimados zerados ou ausentes no PNCP não representam custo zero; confirmação documental necessária._
 _Contratação divulgada não significa assinatura contratual ou pagamento._
@@ -104,7 +106,7 @@ _Não somar tipos e não inferir irregularidade; datas e classificações exigem
 
 ## Monitor de atualização das fontes — observação, não acusação
 
-- Data da consulta: 2026-12-08T22:31:21.062504-03:00.
+- Data da consulta: 2026-12-12T02:45:33.650113-03:00.
 - Último mês identificado no ZIP TCE-SP de 2026: **10**.
 - Data de atualização exibida no painel TCE-SP: **2026-11-26**.
 - Alteração do arquivo desde a consulta anterior: **não**.
