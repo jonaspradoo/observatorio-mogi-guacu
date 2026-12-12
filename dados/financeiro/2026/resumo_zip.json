@@ -1404,7 +1404,7 @@
   "advertencias": [
     "Tipos ainda não mapeados para fases do gasto; não chamar valores de pagamentos.",
     "Agregados não representam valor de contrato nem irregularidade.",
-    "Arquivo de 2026 pode ser parcial, atrasado ou atualizado pelo órgão de origem.",
+    "O arquivo do exercício pode ser parcial, atrasado ou atualizado pelo órgão de origem.",
     "Não somar tipos distintos entre si como se fossem total de despesa.",
     "Nenhum dado de fornecedor, CPF ou registro individual foi persistido."
   ]
