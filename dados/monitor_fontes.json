@@ -2,7 +2,7 @@
   "schema": 1,
   "tipo": "monitor_atualizacao_fontes",
   "ultima_consulta": {
-    "consultado_em": "2026-12-08T22:31:21.062504-03:00",
+    "consultado_em": "2026-12-12T02:45:33.650113-03:00",
     "arquivo_tce": {
       "exercicio": 2026,
       "ultimo_mes_com_registros": 10,
@@ -40,6 +40,42 @@
   "observacoes": [
     {
       "consultado_em": "2026-12-08T22:31:21.062504-03:00",
+      "arquivo_tce": {
+        "exercicio": 2026,
+        "ultimo_mes_com_registros": 10,
+        "meses_com_registros": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "sha256": "1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4",
+        "mudou_desde_ultima_consulta": false,
+        "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
+      },
+      "pagina_tce": {
+        "data_atualizacao_exibida": "2026-11-26",
+        "url": "https://transparencia.tce.sp.gov.br/municipio/mogi-guacu/2026",
+        "observacao": null
+      },
+      "pagina_prefeitura": {
+        "url": "https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1",
+        "datas_atualizacao_exibidas": null,
+        "ultima_competencia_despesa": null,
+        "status_acesso": "acesso_negado",
+        "codigo_http": 401,
+        "observacao": "A consulta automatizada foi recusada pelo servidor municipal. Não representa ausência de dados."
+      },
+      "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
+    },
+    {
+      "consultado_em": "2026-12-12T02:45:33.650113-03:00",
       "arquivo_tce": {
         "exercicio": 2026,
         "ultimo_mes_com_registros": 10,
