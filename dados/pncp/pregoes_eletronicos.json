@@ -5,12 +5,34 @@
   "status": "piloto_modalidade_6_nao_publicar",
   "modalidade_id": 6,
   "ultima_janela_consultada": {
-    "inicio": "2026-11-25",
-    "fim": "2026-12-08"
+    "inicio": "2026-11-29",
+    "fim": "2026-12-12"
   },
-  "registros_na_ultima_consulta": 4,
+  "registros_na_ultima_consulta": 1,
   "registros_outras_esferas_descartados": 3,
   "registros": [
+    {
+      "id": "46255196000166-1-000042/2026",
+      "tipo": "contratacao_publicada_pncp",
+      "municipio_ibge_unidade": 3530706,
+      "poder": "E",
+      "cnpj_orgao": "46255196000166",
+      "orgao": "SERV AUTONOMO MUNICIPAL DE AGUA E ESGOTO DE MOGI GUACU",
+      "unidade": "SECRETARIA AUTÁRQUICA DE SERVIÇOS E TRATAMENTO-A.E",
+      "modalidade": "Pregão - Eletrônico",
+      "modalidade_id": 6,
+      "numero_compra": "000015",
+      "ano_compra": 2026,
+      "processo": "2026/001421",
+      "objeto": "Aquisição de veículos 0 km em 3 lotes (2 picapes, 1 hatch e 1 caminhão com caçamba basculante 6 m³) para atender às equipes de campo, ao transporte de materiais de obras de rede e à administração.",
+      "situacao_informada": "Divulgada no PNCP",
+      "publicado_em": "2026-12-10",
+      "atualizado_em": "2026-12-10T10:30:11",
+      "valor_estimado": "800319.8",
+      "valor_homologado": null,
+      "url_documental": "https://pncp.gov.br/app/editais/46255196000166/2026/42",
+      "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+    },
     {
       "id": "59015438000196-1-000171/2026",
       "tipo": "contratacao_publicada_pncp",
