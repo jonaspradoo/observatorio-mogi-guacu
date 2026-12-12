@@ -5,6 +5,38 @@
   "aviso": "Inclusão em pauta NÃO comprova aprovação, rejeição, votação nem vigência.",
   "registros": [
     {
+      "id": "784dd2dc5a233bf432e46820",
+      "data_sessao": "2026-12-14",
+      "ordem": 1,
+      "tipo_materia": "Projeto de Lei",
+      "numero": 122,
+      "ano": 2026,
+      "autor_informado": "Paulo Henrique Pereira",
+      "partido_informado": "PP",
+      "ementa": "Dispõe sobre a obrigatoriedade de instalação de placas informativas contendo os dias e horários da coleta de lixo no município de Mogi Guaçu e dá outras providências.",
+      "situacao": "incluido_na_pauta",
+      "pauta_id": "7523cefbcc1c8fab2107",
+      "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
+      "documento_sha256": "428711f5396c6043dbedbf1639de051dc01be084b516ceaf5075b4b2b6eadbf3",
+      "pagina_evidencia": 1
+    },
+    {
+      "id": "77b1546d796cff177b248403",
+      "data_sessao": "2026-12-14",
+      "ordem": 2,
+      "tipo_materia": "Projeto de Decreto Legislativo",
+      "numero": 20,
+      "ano": 2026,
+      "autor_informado": "Elias dos Santos",
+      "partido_informado": "REPUB",
+      "ementa": "Institui a homenagem \"Empresários do Ano\", no âmbito da Câmara Municipal de Mogi Guaçu, e dá outras providências.",
+      "situacao": "incluido_na_pauta",
+      "pauta_id": "7523cefbcc1c8fab2107",
+      "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
+      "documento_sha256": "428711f5396c6043dbedbf1639de051dc01be084b516ceaf5075b4b2b6eadbf3",
+      "pagina_evidencia": 1
+    },
+    {
       "id": "1caf4867c2aaf82e82e5e719",
       "data_sessao": "2026-12-09",
       "ordem": 1,
