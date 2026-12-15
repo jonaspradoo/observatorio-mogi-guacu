@@ -31,7 +31,7 @@ export function validarContratacoes(dados: unknown, slug: string): ResumoContrat
   if (dados.schema !== 1 || dados.status !== "catalogo_documental_validado_automaticamente" ||
       dados.ano !== 2026 || dados.municipio_ibge !== 3530706 || dados.fonte !== BASE ||
       !objeto(dados.orgaos) || Object.keys(dados.orgaos).length !== 2 ||
-      !Object.keys(CNPJS).every((id) => Array.isArray(dados.orgaos[id])) ||
+      !Object.keys(CNPJS).every((id) => Array.isArray((dados.orgaos as Record<string, unknown>)[id])) ||
       !objeto(dados.ultima_janela)) return null;
 
   const inicio = dados.ultima_janela.inicio;
