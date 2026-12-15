@@ -1,0 +1,30 @@
+name: Validar coletor e publicação PNCP
+
+on:
+  pull_request:
+    paths:
+      - "scripts/coletar_pncp.py"
+      - "scripts/coletar_pncp_amplo.py"
+      - "scripts/publicar_contratacoes_pncp.py"
+      - "tests/test_coletar_pncp.py"
+      - "tests/test_coletar_pncp_amplo.py"
+      - "tests/test_publicar_contratacoes_pncp.py"
+      - ".github/workflows/validar-contratacoes-pncp.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar classificação por órgão e integridade
+        run: |
+          python -m unittest discover -s tests -p 'test_coletar_pncp.py' -v
+          python -m unittest discover -s tests -p 'test_coletar_pncp_amplo.py' -v
+          python -m unittest discover -s tests -p 'test_publicar_contratacoes_pncp.py' -v
