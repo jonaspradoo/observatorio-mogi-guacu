@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "validado_automaticamente_com_ressalvas",
+  "ano": 2026,
+  "ultimo_mes": 10,
+  "municipio": "Mogi Guaçu",
+  "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip",
+  "sha256_zip": "1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4",
+  "registros_fonte": 61805,
+  "gerado_em": "2026-12-15T07:50:52.425285-03:00",
+  "orgaos": {
+    "prefeitura": {
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI GUAÇU",
+      "eventos": {
+        "Empenhado": {
+          "valor_reais": "754809962.41",
+          "quantidade_linhas": 10838
+        },
+        "Valor Liquidado": {
+          "valor_reais": "607577843.84",
+          "quantidade_linhas": 14391
+        },
+        "Valor Pago": {
+          "valor_reais": "518104091.68",
+          "quantidade_linhas": 12668
+        }
+      }
+    },
+    "hospital-municipal": {
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "eventos": {
+        "Empenhado": {
+          "valor_reais": "113379261.85",
+          "quantidade_linhas": 1421
+        },
+        "Valor Liquidado": {
+          "valor_reais": "96309144.26",
+          "quantidade_linhas": 1890
+        },
+        "Valor Pago": {
+          "valor_reais": "82833569.06",
+          "quantidade_linhas": 1418
+        }
+      }
+    }
+  },
+  "metodologia": "Somas de eventos por tipo e por órgão; tipos não cumulativos entre si.",
+  "aviso": "Validação automática estrutural; dados experimentais, sem aprovação editorial e sem inferir irregularidades."
+}
