@@ -55,7 +55,7 @@ export function resumoFinanceiroValidado(dados: unknown, slug: string): Financei
       !Number.isInteger(d.ultimo_mes) || d.ultimo_mes < 1 || d.ultimo_mes > 12 ||
       typeof d.gerado_em !== "string" || !Number.isFinite(Date.parse(d.gerado_em)) ||
       !objeto(d.orgaos) || Object.keys(d.orgaos).length !== 2 ||
-      Object.keys(ORGANIZATIONS).some((key) => !Object.hasOwn(d.orgaos, key))) return null;
+      Object.keys(ORGANIZATIONS).some((key) => !Object.prototype.hasOwnProperty.call(d.orgaos, key))) return null;
   const mes = d.ultimo_mes;
   const nomesMeses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho",
     "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -63,7 +63,7 @@ export function resumoFinanceiroValidado(dados: unknown, slug: string): Financei
     const org = d.orgaos[id];
     if (!objeto(org) || org.orgao !== name || !objeto(org.eventos) ||
         Object.keys(org.eventos).length !== 3 ||
-        FASES.some((tipo) => !Object.hasOwn(org.eventos, tipo))) return null;
+        FASES.some((tipo) => !Object.prototype.hasOwnProperty.call(org.eventos, tipo))) return null;
     for (const tipo of FASES) {
       const evt = org.eventos[tipo];
       if (!objeto(evt) || typeof evt.valor_reais !== "string" ||
