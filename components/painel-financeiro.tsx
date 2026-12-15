@@ -1,15 +1,20 @@
-import { PAINEL_TCE, ZIP_OFICIAL, resumoFinanceiroValidado } from "@/lib/financeiro";
+import { createHash } from "node:crypto";
+import { BLOB_APROVADO, URL_DADOS_FINANCEIROS, PAINEL_TCE, ZIP_OFICIAL, resumoFinanceiroValidado } from "@/lib/financeiro";
 
 type Props = { slug: string };
 
 async function carregarDados() {
   try {
     const resposta = await fetch(
-      "https://raw.githubusercontent.com/jonaspradoo/observatorio-mogi-guacu/dados-coletados/dados/financeiro/2026/resumo_zip.json",
+      URL_DADOS_FINANCEIROS,
       { next: { revalidate: 3600 } },
     );
     if (!resposta.ok) return null;
-    return await resposta.json() as unknown;
+    const texto = await resposta.text();
+    const prefixo = Buffer.from("blob " + Buffer.byteLength(texto) + "\0", "utf8");
+    const hash = createHash("sha1").update(prefixo).update(texto).digest("hex");
+    if (hash !== BLOB_APROVADO) return null;
+    return JSON.parse(texto) as unknown;
   } catch {
     return null;
   }
