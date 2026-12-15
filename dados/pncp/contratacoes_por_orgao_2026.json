@@ -5,8 +5,8 @@
   "municipio_ibge": 3530706,
   "fonte": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
   "ultima_janela": {
-    "inicio": "2026-12-02",
-    "fim": "2026-12-15"
+    "inicio": "2026-11-01",
+    "fim": "2026-11-30"
   },
   "limites": "Lista parcial de publicações PNCP registradas nas janelas coletadas. Não é lista exaustiva, contrato assinado ou pagamento.",
   "orgaos": {
@@ -44,6 +44,215 @@
         "cnpj_orgao": "59015438000196",
         "valor_estimado": "1080.0",
         "url": "https://pncp.gov.br/app/editais/59015438000196/2026/173"
+      },
+      {
+        "id": "59015438000196-1-000172/2026",
+        "publicado_em": "2026-11-30",
+        "objeto": "Manutenção preventiva e corretiva, com cobertura total de peças, tubo de raios-x e detector em 01 (um) aparelho de Tomografia Computadorizada, Marca CANON, Modelo AQUILLON LIGHTINING, SÉRIE 7UA20Y2047, pelo período de 12 (doze) meses.",
+        "modalidade": "Inexigibilidade",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "440412.36",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/172"
+      },
+      {
+        "id": "59015438000196-1-000171/2026",
+        "publicado_em": "2026-11-25",
+        "objeto": "Contratação de empresa especializada para o fornecimento, em parcela única, e instalação de aparelhos de ar condicionados para os setores assistenciais do Hospital Municipal Dr. Tabajara Ramos, de acordo com a Emenda Impositiva nº 85 do vereador Amaraí de Oliveira (Pezão) e 233 do vereador Jeferson Luís da Silva.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "0.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/171"
+      },
+      {
+        "id": "59015438000196-1-000170/2026",
+        "publicado_em": "2026-11-25",
+        "objeto": "Registro de preços para o fornecimento parcelado de medicamentos oncológicos para uso no Setor de Oncologia do Hospital Municipal Dr. Tabajara Ramos, por um período de 12(doze)meses.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "0.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/170"
+      },
+      {
+        "id": "59015438000196-1-000169/2026",
+        "publicado_em": "2026-11-25",
+        "objeto": "Registro de preços para aquisição parcelada de materiais oncológicos destinado ao setor de oncologia do Hospital Municipal Dr. Tabajara Ramos,  por um período de 12(doze) meses.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "0.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/169"
+      },
+      {
+        "id": "59015438000196-1-000168/2026",
+        "publicado_em": "2026-11-25",
+        "objeto": "Contratação de empresa especializada no fornecimento de internet, telefonia fixa e móvel e locação de PABX, por um período de 60 (sessenta) meses.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "0.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/168"
+      },
+      {
+        "id": "59015438000196-1-000167/2026",
+        "publicado_em": "2026-11-19",
+        "objeto": "aquisição de seringas para compra por dispensa para abastecimento do HMTR.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "128100.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/167"
+      },
+      {
+        "id": "59015438000196-1-000166/2026",
+        "publicado_em": "2026-11-18",
+        "objeto": "AQUISIÇÃO E IMPLANTAÇÃO DE SISTEMA ELETRÔNICO DE CHAMADA DE ENFERMAGEM PARA O HOSPITAL MUNICIPAL TABAJARA RAMOS.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "8000.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/166"
+      },
+      {
+        "id": "59015438000196-1-000165/2026",
+        "publicado_em": "2026-11-18",
+        "objeto": "AQUISIÇÃO DE AGULHA DESCARTAVEL PARA A FARMÁCIA DO HMTR.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "32500.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/165"
+      },
+      {
+        "id": "59015438000196-1-000164/2026",
+        "publicado_em": "2026-11-18",
+        "objeto": "AQUISIÇÃO DE CATETER PARA A FARMÁCIA DA ONCOLOGIA",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "39000.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/164"
+      },
+      {
+        "id": "59015438000196-1-000163/2026",
+        "publicado_em": "2026-11-13",
+        "objeto": "Aquisição de pulseira de identificação para pacientes internados nos setores clínicos do Hospital Municipal Dr Tabajara Ramos.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "2296.8",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/163"
+      },
+      {
+        "id": "59015438000196-1-000162/2026",
+        "publicado_em": "2026-11-12",
+        "objeto": "Aquisição de materiais para Kit de de sutura para atender os diversos setores do Hospital Municipal Dr. Tabajara Ramos e UPA Santa Marta.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "7657.03",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/162"
+      },
+      {
+        "id": "59015438000196-1-000161/2026",
+        "publicado_em": "2026-11-10",
+        "objeto": "AQUISIÇÃO DE EQUIPO LINHA DE SANGUE ARTERIAL",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "3600.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/161"
+      },
+      {
+        "id": "59015438000196-1-000160/2026",
+        "publicado_em": "2026-11-10",
+        "objeto": "Contratação de empresa para prestaçao de visita técnica visando o diagnóstico referente à manutenção do aparelho de tomografia marca CANON do HOspital Municipal Dr. Tabajara Ramos.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "6400.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/160"
+      },
+      {
+        "id": "59015438000196-1-000159/2026",
+        "publicado_em": "2026-11-09",
+        "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM MANUTENÇÃO CORRETIVA E PREVENTIVA EM COMPRESSOR DE AR MEDICINAL, COM FORNECIMENTO DE PEÇAS, PARA O HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "37710.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/159"
+      },
+      {
+        "id": "59015438000196-1-000158/2026",
+        "publicado_em": "2026-11-06",
+        "objeto": "AQUISIÇÃO DE CABO E LÂMPADA PARA LARINGOSCÓPIO",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "5633.2",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/158"
+      },
+      {
+        "id": "59015438000196-1-000157/2026",
+        "publicado_em": "2026-11-06",
+        "objeto": "Aquisição de materiais de expediente diversos visando a reposição de estoque do almoxarifado durante o andamento do processo licitatório 2026/119 que se encontra atualmente em fase de análise de amostras.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "2440.65",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/157"
+      },
+      {
+        "id": "59015438000196-1-000156/2026",
+        "publicado_em": "2026-11-06",
+        "objeto": "AQUISIÇÃO DE BRAÇADEIRA",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "2516.5",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/156"
+      },
+      {
+        "id": "59015438000196-1-000155/2026",
+        "publicado_em": "2026-11-06",
+        "objeto": "AQUISIÇÃO DE TERMÔMETRO DIGITAL",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "900.4",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/155"
+      },
+      {
+        "id": "59015438000196-1-000154/2026",
+        "publicado_em": "2026-11-04",
+        "objeto": "Aquisição de impressos farmacêuticos por meio de dispensa de licitação devido ao baixo valor dos itens confrome o art. 75, inciso II, da Lei nº 14.133/2021, onde a quantidade solicitada no valor solicitado abastece a farmacia do Hospital Municipal Dr. Tabajara Ramos por um período minimo de 12 meses e devido ao baixo valor não é financeiramente viável a realização de processo licitatório.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "3270.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/154"
       }
     ]
   }
