@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Ilustração da Câmara Municipal de Mogi Guaçu">
+<rect width="480" height="270" fill="#f2f3f1"/><path d="M243 64 Q292 29 346 65 V206 H243Z" fill="#69818d"/><path d="M254 65 V199 M270 57 V199 M286 52 V199 M303 52 V199 M320 57 V199 M337 65 V199" stroke="#d0d6d5" stroke-width="3"/>
+<rect x="345" y="38" width="38" height="171" fill="#727a7e"/><path d="M39 123 L242 108 L440 123 V223 H39Z" fill="#d8ddda" stroke="#8e9c9a" stroke-width="3"/><path d="M39 126 H440" stroke="#aeb8b6" stroke-width="5"/>
+<rect x="173" y="172" width="130" height="51" rx="1" fill="#59717b"/><path d="M164 175 Q238 145 312 175 L316 190 H160Z" fill="#575f64" stroke="#4e5d63" stroke-width="2"/><path d="M235 184 V223" stroke="#b7cecf" stroke-width="4"/>
+<rect x="73" y="155" width="48" height="16" rx="2" fill="#abb8b7"/><rect x="347" y="155" width="48" height="16" rx="2" fill="#abb8b7"/>
+<path d="M69 198 H141 M340 198 H414" stroke="#a5b1b0" stroke-width="2"/>
+<rect x="105" y="205" width="22" height="26" fill="#bcbeb7"/><path d="M115 204 L100 185 L114 194 L122 179 L129 197 L141 189 L123 205Z" fill="#75907c"/>
+<rect x="349" y="205" width="22" height="26" fill="#bcbeb7"/><path d="M360 204 L345 185 L359 194 L367 179 L374 197 L386 189 L368 205Z" fill="#75907c"/>
+<path d="M0 228 H480 V270 H0Z" fill="#c7cbc6"/><path d="M169 229 H308 L335 270 H144Z" fill="#e1d7c8"/><path d="M183 230 L170 270 M292 230 L309 270" stroke="#c2b4a3" stroke-width="3"/>
+<path d="M103 131 V77 M238 126 V72 M386 128 V77" stroke="#6d7779" stroke-width="3"/><path d="M103 81 L132 85 L132 100 L103 94Z" fill="#30393c"/><path d="M103 85 L132 88 M103 92 L132 96" stroke="#ece9e3" stroke-width="2"/><path d="M238 76 L269 81 L269 100 L238 94Z" fill="#54846b"/><path d="M386 80 L416 84 L416 102 L386 95Z" fill="#b88e62"/>
+</svg>

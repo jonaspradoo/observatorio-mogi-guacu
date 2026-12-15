@@ -26,12 +26,16 @@ export default function Home() {
             <div className="agency-grid">
               {orgaos.map((orgao, index) => (
                 <Link className="agency-card" href={`/orgaos/${orgao.slug}`} key={orgao.slug}>
-                  <span className="agency-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="agency-content">
-                    <span className="agency-title">{orgao.nome}</span>
-                    <span className="agency-description">{orgao.resumo}</span>
+                  <span className="agency-art">
+                    <img src={orgao.ilustracao} alt="" loading={index === 0 ? "eager" : "lazy"} width="480" height="270" />
                   </span>
-                  <span className="agency-arrow" aria-hidden="true">↗</span>
+                  <span className="agency-bottom">
+                    <span className="agency-content">
+                      <span className="agency-title">{orgao.nome}</span>
+                      <span className="agency-description">{orgao.resumo}</span>
+                    </span>
+                    <span className="agency-arrow" aria-hidden="true">↗</span>
+                  </span>
                 </Link>
               ))}
             </div>

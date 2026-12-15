@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Ilustração do Hospital Municipal Dr. Tabajara Ramos">
+<rect width="480" height="270" fill="#f2f3f1"/><rect x="42" y="69" width="104" height="156" fill="#d9e0df" stroke="#89999f" stroke-width="2"/><rect x="146" y="87" width="292" height="136" fill="#e4e8e5" stroke="#98a8a9" stroke-width="2"/>
+<rect x="188" y="38" width="58" height="55" fill="#d9e2e1"/><rect x="246" y="48" width="60" height="45" fill="#e8ecea"/>
+<path d="M51 86 H134 M51 116 H134 M51 146 H134 M51 176 H134" stroke="#718d9b" stroke-width="14"/><path d="M65 77 V186 M104 77 V186" stroke="#dce6e6" stroke-width="4"/>
+<rect x="146" y="100" width="292" height="45" fill="#a43c38"/><path d="M146 149 H438 V192 H146Z" fill="#5d8697"/>
+<path d="M169 150 V192 M203 150 V192 M237 150 V192 M271 150 V192 M305 150 V192 M339 150 V192 M373 150 V192 M407 150 V192" stroke="#d3dfdf" stroke-width="3"/>
+<rect x="160" y="163" width="264" height="58" fill="#e5e9e5" opacity=".35"/><rect x="160" y="196" width="264" height="28" fill="#f1f2ef"/>
+<path d="M172 226 V193 H415 V226" fill="none" stroke="#adb9b7" stroke-width="5"/>
+<rect x="255" y="197" width="70" height="40" fill="#7899a2" stroke="#4f6b77" stroke-width="3"/><path d="M290 197 V237" stroke="#e7ebec" stroke-width="3"/>
+<path d="M211 121 H228 V112 H237 V121 H253 V131 H237 V140 H228 V131 H211Z" fill="#f9f5f1"/>
+<path d="M268 124 H407" stroke="#f6e6e2" stroke-width="5" stroke-linecap="round"/>
+<path d="M0 232 H480 V270 H0Z" fill="#d2d1ca"/><path d="M0 251 H480" stroke="#f9f8f4" stroke-width="7"/>
+<path d="M75 234 V200" stroke="#7c735d" stroke-width="4"/><path d="M75 199 Q48 181 40 207 Q67 198 74 215 Q76 184 99 188 Q85 199 77 215 Q102 203 109 222 Q93 214 75 215Z" fill="#72917b"/>
+<path d="M411 232 Q420 204 436 229Z M405 232 Q391 212 380 233Z" fill="#819b7d"/>
+</svg>
