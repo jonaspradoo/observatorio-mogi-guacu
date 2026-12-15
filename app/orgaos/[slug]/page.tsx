@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { buscarOrgao, orgaos } from "@/lib/orgaos";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import PainelFinanceiro from "@/components/painel-financeiro";
+import PainelContratacoes from "@/components/painel-contratacoes";
 
 export function generateStaticParams() {
   return orgaos.map((orgao) => ({ slug: orgao.slug }));
@@ -43,6 +44,11 @@ export default async function PaginaOrgao({ params }: { params: Promise<{ slug: 
             <PainelFinanceiro slug={slug} />
           </Suspense>
         )}
+        {(slug === "prefeitura" || slug === "hospital-municipal") && (
+          <Suspense fallback={<section className="agency-detail-section" aria-live="polite"><p>Consultando contratações oficiais…</p></section>}>
+            <PainelContratacoes slug={slug} />
+          </Suspense>
+        )}
         <section aria-labelledby="assuntos" className="agency-detail-section">
           <p className="eyebrow">Assuntos</p>
           <h2 id="assuntos">O que acompanhamos</h2>
@@ -52,7 +58,7 @@ export default async function PaginaOrgao({ params }: { params: Promise<{ slug: 
           <p className="inline-notice">
             {slug === "camara-municipal"
               ? "Os dados legislativos estão em organização para apresentação pública."
-              : "Licitações, contratos e documentos individuais estão em organização para apresentação nesta página."}
+              : "As publicações do PNCP aparecem acima quando disponíveis. Contratos assinados e aditivos ainda estão em levantamento."}
           </p>
         </section>
         <section aria-labelledby="fonte" className="agency-detail-section source-section">

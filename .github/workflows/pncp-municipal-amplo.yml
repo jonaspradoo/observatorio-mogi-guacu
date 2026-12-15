@@ -1,10 +1,22 @@
-name: PNCP completo — modalidades e órgãos municipais (piloto)
+name: Coletar contratações municipais PNCP — 2026
 
 on:
+  schedule:
+    # Terças e sextas 08h35 Brasília, antes do dossiê editorial
+    - cron: "35 11 * * 2,5"
   push:
     paths:
       - ".github/workflows/pncp-municipal-amplo.yml"
   workflow_dispatch:
+    inputs:
+      inicio:
+        description: "Data inicial histórica (AAAA-MM-DD), somente 2026"
+        required: false
+        type: string
+      fim:
+        description: "Data final histórica (AAAA-MM-DD), somente 2026"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -16,7 +28,7 @@ concurrency:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 17
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,23 +42,46 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validar coletor sem rede
+      - name: Testar classificação e publicação documental
         working-directory: codigo
-        run: python -m unittest discover -s tests -p 'test_coletar_pncp_amplo.py' -v
-      - name: Consultar modalidades 1-13 e órgãos de esfera municipal
+        run: |
+          python -m unittest discover -s tests -p 'test_coletar_pncp.py' -v
+          python -m unittest discover -s tests -p 'test_coletar_pncp_amplo.py' -v
+          python -m unittest discover -s tests -p 'test_publicar_contratacoes_pncp.py' -v
+      - name: Coletar modalidades e órgãos municipais
+        shell: bash
+        env:
+          HIST_INICIO: ${{ inputs.inicio }}
+          HIST_FIM: ${{ inputs.fim }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${HIST_INICIO}" || -n "${HIST_FIM}" ]]; then
+            if [[ -z "${HIST_INICIO}" || -z "${HIST_FIM}" ]]; then
+              echo "Ambas as datas são necessárias." >&2
+              exit 1
+            fi
+            PYTHONPATH=codigo python -m scripts.coletar_pncp_amplo \
+              --inicio "${HIST_INICIO}" --fim "${HIST_FIM}" \
+              --saida historico/dados/pncp/contratacoes_municipais.json
+          else
+            PYTHONPATH=codigo python -m scripts.coletar_pncp_amplo --dias 14 \
+              --saida historico/dados/pncp/contratacoes_municipais.json
+          fi
+      - name: Validar e separar registros de Prefeitura e Hospital
         shell: bash
         run: |
           set -euo pipefail
-          PYTHONPATH=codigo python -m scripts.coletar_pncp_amplo --dias 14 \
-            --saida historico/dados/pncp/contratacoes_municipais.json
-      - name: Persistir catálogo validado
+          PYTHONPATH=codigo python -m scripts.publicar_contratacoes_pncp \
+            --entrada historico/dados/pncp/contratacoes_municipais.json \
+            --saida historico/dados/pncp/contratacoes_por_orgao_2026.json
+      - name: Gravar somente catálogo completo e verificado
         shell: bash
         run: |
           set -euo pipefail
           git -C historico config user.name "observatorio-mg-bot"
           git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C historico add dados/pncp/contratacoes_municipais.json
+          git -C historico add dados/pncp/contratacoes_municipais.json dados/pncp/contratacoes_por_orgao_2026.json
           if ! git -C historico diff --cached --quiet; then
-            git -C historico commit -m "data: PNCP modalidades e orgaos municipais"
+            git -C historico commit -m "data: catalogo de contratações municipais PNCP 2026"
             git -C historico push origin HEAD:dados-coletados
           fi

@@ -44,6 +44,11 @@ class PncpTests(unittest.TestCase):
         wrong["orgaoEntidade"]["esferaId"] = "F"
         self.assertIsNone(normalize(wrong))
 
+    def test_poder_municipal_nao_reconhecido_e_isolado(self):
+        row = item()
+        row["orgaoEntidade"]["poderId"] = "X"
+        self.assertIsNone(normalize(row))
+
     def test_paginas_consultadas_e_arquivo_gerado(self):
         with TemporaryDirectory() as tmp:
             response = {"data":[item()],"totalPaginas":1}

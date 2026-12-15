@@ -148,3 +148,19 @@ h1, h2, h3, p { margin-top: 0; }
   .financial-metric .financial-value { font-size: 26px; margin-bottom: 8px; }
   .financial-links { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Contratações: lista de documentos, sem cartões decorativos ou gráficos. */
+.procurement-section h2 { margin-bottom: 14px; }
+.procurement-intro { font-size: 13px !important; max-width: 760px; line-height: 1.7 !important; }
+.procurement-list { padding: 0; margin: 24px 0; list-style: none; }
+.procurement-item { border-top: 1px solid var(--border); padding: 20px 0 23px; }
+.procurement-item:last-child { border-bottom: 1px solid var(--border); }
+.procurement-meta { display: flex; gap: 8px 16px; flex-wrap: wrap; color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+.procurement-item h3 { font-size: 16px; line-height: 1.6; font-weight: 600; overflow-wrap: anywhere; max-width: 830px; margin-bottom: 8px; }
+.procurement-item p { font-size: 13px !important; line-height: 1.6 !important; margin-bottom: 5px; }
+.procurement-item .text-link { padding-top: 9px; }
+@media (max-width: 680px) {
+  .procurement-item { padding-block: 18px; }
+  .procurement-item h3 { font-size: 15px; }
+}
