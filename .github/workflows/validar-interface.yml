@@ -1,0 +1,32 @@
+name: Validar interface Next.js
+
+on:
+  pull_request:
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/validar-interface.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Instalar dependências do lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Validar tipos
+        run: npx tsc --noEmit
+      - name: Construir páginas e rotas
+        run: npm run build
