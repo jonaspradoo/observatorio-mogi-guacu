@@ -1,4 +1,4 @@
-name: Coletar ZIP financeiro TCE-SP (agregados experimentais)
+name: Coletar e validar indicadores TCE-SP de 2026
 
 on:
   schedule:
@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - ".github/workflows/coleta-financeiro-zip.yml"
+      - "scripts/validar_painel_financeiro.py"
   workflow_dispatch:
 
 permissions:
@@ -39,21 +40,31 @@ jobs:
       - name: Validar importador sem acesso a rede
         working-directory: codigo
         run: python -m unittest discover -s tests -p 'test_financeiro_zip.py' -v
+      - name: Testar regras de validação dos indicadores
+        working-directory: codigo
+        run: python -m unittest discover -s tests -p 'test_validar_painel_financeiro.py' -v
       - name: Baixar ZIP oficial e salvar apenas valores agregados
         shell: bash
         run: |
           set -euo pipefail
           PYTHONPATH=codigo python -m scripts.collect_financeiro_zip --saida historico/dados/financeiro/2026/resumo_zip.json
+      - name: Gerar apenas indicadores com conferência automática
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=codigo python -m scripts.validar_painel_financeiro \
+            --entrada historico/dados/financeiro/2026/resumo_zip.json \
+            --saida historico/dados/financeiro/2026/painel_validado.json
       - name: Persistir dados na branch separada
         shell: bash
         run: |
           set -euo pipefail
           git -C historico config user.name "observatorio-mg-bot"
           git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C historico add dados/financeiro/2026/resumo_zip.json
+          git -C historico add dados/financeiro/2026/resumo_zip.json dados/financeiro/2026/painel_validado.json
           if git -C historico diff --cached --quiet; then
             echo "Agregados sem alteração."
           else
-            git -C historico commit -m "data: agregados experimentais despesas TCE-SP"
+            git -C historico commit -m "data: agregados e painel financeiro validado 2026"
             git -C historico push origin HEAD:dados-coletados
           fi

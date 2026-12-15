@@ -1,25 +1,27 @@
-# Indicadores financeiros publicados — Prefeitura e Hospital (2026)
+# Painéis financeiros de 2026 — validação automática
 
-## Escopo e origem
+Os indicadores nas páginas **Prefeitura** e **Hospital Municipal Dr. Tabajara Ramos** continuam documentais, com os tipos originais `Empenhado`, `Valor Liquidado` e `Valor Pago` exibidos separadamente. Não são somados entre si. Não representam contratos individualizados, custo final nem irregularidades.
 
-As páginas de `/orgaos/prefeitura` e `/orgaos/hospital-municipal` apresentam exclusivamente as somas dos eventos oficiais de despesa do **órgão correspondente**. A fonte é o arquivo anual de despesas do TCE-SP, disponível em https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip . A coleta original armazena apenas valores agregados por mês, órgão e tipo de evento. Nenhum fornecedor, documento individual ou dado pessoal é publicado.
+## Origem e processo
 
-No arquivo conferido nesta rodada, a cobertura vai de **janeiro a outubro de 2026**, com cinco órgãos identificados. Os painéis exibem somente Prefeitura e Hospital. Não são apresentados valores para SAMAE, FEG ou Câmara nestas páginas.
+1. O GitHub Actions `.github/workflows/coleta-financeiro-zip.yml` coleta o ZIP anual de 2026 do TCE-SP e mantém o resumo original classificado como **experimental** em `dados-coletados/dados/financeiro/2026/resumo_zip.json`.
+2. A rotina `scripts/validar_painel_financeiro.py` confere deterministamente origem, ano, município, checksum SHA256 do ZIP, total de registros, contagem por categoria, cinco órgãos conhecidos, duplicidade de agregados e continuidade de competências.
+3. Para Prefeitura e Hospital, todos os meses devem conter as três categorias usadas no painel. Uma competência ausente não é confundida com valor zero.
+4. O validador gera somente as somas consolidadas e metadados de auditoria em `dados-coletados/dados/financeiro/2026/painel_validado.json`.
+5. O site consome **somente o painel validado**, revalidando a requisição a cada hora. Novas versões do ZIP não precisam de novo deploy da Vercel. O frontend confere esquema, categoria, identificação de cada órgão, valores e fonte oficial antes de apresentar os indicadores.
 
-**Importante:** os valores ainda são experimentais, tal como classificados no importador. A liberação se restringe aos três tipos literais `Empenhado`, `Valor Liquidado`, `Valor Pago`. Não se somam os três totais, não se deduz obrigação quitada, contratação efetivada, dívida, desperdício ou irregularidade.
+A coleta e a validação executam no mesmo workflow às **terças e sextas-feiras, 08h13 (Brasília)** e também podem ser disparadas manualmente pelo GitHub Actions.
 
-## Política de integridade
+**Falha fechada:** se a importação ou a validação falhar, o workflow não publica a revisão do resumo nem substitui o último painel válido. O histórico anterior permanece armazenado. Caso o último painel existente seja inconsistente, o site mostra indisponibilidade. As atualizações do painel dependem da execução válida do pipeline, não de aprovação de artigo.
 
-A aplicação lê o JSON do histórico público em `dados-coletados/dados/financeiro/2026/resumo_zip.json`. A versão exibida só é aceita quando:
+## Limitações e auditoria
 
-- o **hash de conteúdo Git** coincide com a versão revisada (blob `740a344219d0f79a28bd364de0c473555ad5c73e`);
-- o SHA256 do ZIP original corresponde ao snapshot conferido (`1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4`);
-- esquema, município, exercício, fonte, cinco órgãos, categorias, soma de registros e meses consecutivos correspondem ao formato validado.
+- A validação é **estrutural**; não certifica a adequação contábil, a veracidade do órgão de origem ou cumprimento de prazos legais.
+- Alterações de nomenclatura dos órgãos, novas categorias, falta de registros, queda na competência ou somas negativas inesperadas interrompem a atualização e precisam de investigação técnica.
+- Correções oficiais em meses anteriores são aceitas quando todo o arquivo é consistente e a competência não retrocede.
+- O validador mantém o SHA256 informado pelo ZIP oficial, o período, total de eventos originais e data de geração.
+- O site **não publica editoriais automaticamente** nem interpreta dados como corrupção comprovada.
+- Novos exercícios, a partir de 2027, precisarão de configuração explícita; 2024/2025 não são ampliados.
+- Os arquivos estão na branch pública `dados-coletados`, enquanto código e layout ficam em `main`.
 
-Se qualquer campo mudar, o painel **não publica valores novos sem revisão**, mostrando aviso de indisponibilidade. O backend reconsulta a fonte com cache de uma hora. A atualização não é inteiramente automática até existir uma etapa adicional de verificação dos novos snapshots.
-
-A publicação destes indicadores documentais não autoriza publicação automática de artigos ou investigações editoriais. Dados financeiros não equivalem a condenações ou acusações.
-
-## Próxima etapa
-
-Criar um fluxo automatizado e auditável de aprovação dos novos snapshots para que os painéis acompanhem atualizações sem interromper a leitura de dados já aprovados; depois aprofundar despesas e licitações por órgão.
+Fonte: https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip
