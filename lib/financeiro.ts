@@ -69,7 +69,7 @@ export function resumoFinanceiroValidado(dados: unknown, slug: string): Financei
     totalLinhas += l.quantidade_linhas;
     if (l.orgao !== nomeOrgao) continue;
     const centavos = BigInt(l.valor_somado_reais.replace(".", ""));
-    valores.set(l.tipo_original, (valores.get(l.tipo_original) ?? 0n) + centavos);
+    valores.set(l.tipo_original, (valores.get(l.tipo_original) ?? BigInt(0)) + centavos);
     registros.set(l.tipo_original, (registros.get(l.tipo_original) ?? 0) + l.quantidade_linhas);
   }
   if (totalLinhas !== d.quantidade_registros || orgaos.size !== TODAS_UNIDADES.size ||
@@ -84,7 +84,7 @@ export function resumoFinanceiroValidado(dados: unknown, slug: string): Financei
       .format(Number(centavos) / 100);
   const eventos = (["Empenhado", "Valor Liquidado", "Valor Pago"] as const).map((tipo) => ({
     tipo,
-    valor: formatar(valores.get(tipo) ?? 0n),
+    valor: formatar(valores.get(tipo) ?? BigInt(0)),
     linhas: registros.get(tipo) ?? 0,
   }));
   return {
