@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buscarOrgao, orgaos } from "@/lib/orgaos";
@@ -37,7 +38,11 @@ export default async function PaginaOrgao({ params }: { params: Promise<{ slug: 
           <h1>{orgao.nome}</h1>
           <p className="lead">{orgao.resumo}</p>
         </div>
-        {(slug === "prefeitura" || slug === "hospital-municipal") && <PainelFinanceiro slug={slug} />}
+        {(slug === "prefeitura" || slug === "hospital-municipal") && (
+          <Suspense fallback={<section className="agency-detail-section" aria-live="polite"><p>Consultando indicadores financeiros oficiais…</p></section>}>
+            <PainelFinanceiro slug={slug} />
+          </Suspense>
+        )}
         <section aria-labelledby="assuntos" className="agency-detail-section">
           <p className="eyebrow">Assuntos</p>
           <h2 id="assuntos">O que acompanhamos</h2>
