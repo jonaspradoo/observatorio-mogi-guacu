@@ -1,0 +1,66 @@
+name: Retrocoletar contratações de 2026 — um mês por execução
+
+on:
+  schedule:
+    # 07h05 Brasília, diariamente; deixa de consultar ao concluir 2026
+    - cron: "5 10 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/retrocoleta-pncp-2026.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-coletados-escrita
+  cancel-in-progress: false
+
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testar controle de retrocoleta
+        working-directory: codigo
+        run: |
+          python -m unittest discover -s tests -p 'test_retrocoleta_pncp_2026.py' -v
+          python -m unittest discover -s tests -p 'test_publicar_contratacoes_pncp.py' -v
+      - name: Recuperar um mês completo do exercício 2026
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=codigo python -m scripts.retrocoleta_pncp_2026 \
+            --catalogo historico/dados/pncp/contratacoes_municipais.json \
+            --progresso historico/dados/pncp/retrocoleta_2026.json
+      - name: Atualizar catálogo público validado
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=codigo python -m scripts.publicar_contratacoes_pncp \
+            --entrada historico/dados/pncp/contratacoes_municipais.json \
+            --saida historico/dados/pncp/contratacoes_por_orgao_2026.json
+      - name: Publicar somente dados íntegros e progresso consistente
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C historico config user.name "observatorio-mg-bot"
+          git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C historico add dados/pncp/contratacoes_municipais.json \
+            dados/pncp/contratacoes_por_orgao_2026.json dados/pncp/retrocoleta_2026.json
+          if ! git -C historico diff --cached --quiet; then
+            git -C historico commit -m "data: retrocoleta mensal de publicações PNCP de 2026"
+            git -C historico push origin HEAD:dados-coletados
+          fi
