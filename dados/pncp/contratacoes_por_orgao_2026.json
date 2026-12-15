@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "catalogo_documental_validado_automaticamente",
+  "ano": 2026,
+  "municipio_ibge": 3530706,
+  "fonte": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
+  "ultima_janela": {
+    "inicio": "2026-12-02",
+    "fim": "2026-12-15"
+  },
+  "limites": "Lista parcial de publicações PNCP registradas nas janelas coletadas. Não é lista exaustiva, contrato assinado ou pagamento.",
+  "orgaos": {
+    "prefeitura": [],
+    "hospital-municipal": [
+      {
+        "id": "59015438000196-1-000175/2026",
+        "publicado_em": "2026-12-09",
+        "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA EXECUÇÃO DE SERVIÇOS DE REPARO E INSTALAÇÃO DE TUBULAÇÃO DE OXIGÊNIO NO HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "2720.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/175"
+      },
+      {
+        "id": "59015438000196-1-000174/2026",
+        "publicado_em": "2026-12-09",
+        "objeto": "AQUISIÇÃO DE 02 (DOIS) APARELHOS DE AR CONDICIONADO SPLIT DE 24.000 BTUs E À CONTRATAÇÃO DOS SERVIÇOS DE DESINSTALAÇÃO E INSTALAÇÃO, DESTINADOS AO CENTRO CIRÚRGICO DO HOSPITAL MUNICIPAL \"Dr. TABAJARA RAMOS\"",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "11784.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/174"
+      },
+      {
+        "id": "59015438000196-1-000173/2026",
+        "publicado_em": "2026-12-09",
+        "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA EXECUÇÃO DE SERVIÇOS DE DESENTUPIMENTO NO UPA STA MARTA.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "1080.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/173"
+      }
+    ]
+  }
+}
