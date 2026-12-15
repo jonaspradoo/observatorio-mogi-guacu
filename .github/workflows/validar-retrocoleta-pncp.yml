@@ -1,0 +1,23 @@
+name: Validar retrocoleta PNCP 2026
+
+on:
+  pull_request:
+    paths:
+      - "scripts/retrocoleta_pncp_2026.py"
+      - "tests/test_retrocoleta_pncp_2026.py"
+      - ".github/workflows/validar-retrocoleta-pncp.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir meses, exclusões e consistência do progresso
+        run: python -m unittest discover -s tests -p 'test_retrocoleta_pncp_2026.py' -v
