@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buscarOrgao, orgaos } from "@/lib/orgaos";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
+import PainelFinanceiro from "@/components/painel-financeiro";
 
 export function generateStaticParams() {
   return orgaos.map((orgao) => ({ slug: orgao.slug }));
@@ -36,13 +37,18 @@ export default async function PaginaOrgao({ params }: { params: Promise<{ slug: 
           <h1>{orgao.nome}</h1>
           <p className="lead">{orgao.resumo}</p>
         </div>
+        {(slug === "prefeitura" || slug === "hospital-municipal") && <PainelFinanceiro slug={slug} />}
         <section aria-labelledby="assuntos" className="agency-detail-section">
           <p className="eyebrow">Assuntos</p>
           <h2 id="assuntos">O que acompanhamos</h2>
           <ul className="topic-list">
             {orgao.assuntos.map((assunto) => <li key={assunto}>{assunto}</li>)}
           </ul>
-          <p className="inline-notice">Os dados deste órgão estão em organização e conferência. Ainda não há indicadores individuais validados para exibição nesta página.</p>
+          <p className="inline-notice">
+            {slug === "camara-municipal"
+              ? "Os dados legislativos estão em organização para apresentação pública."
+              : "Licitações, contratos e documentos individuais estão em organização para apresentação nesta página."}
+          </p>
         </section>
         <section aria-labelledby="fonte" className="agency-detail-section source-section">
           <p className="eyebrow">Consulta documental</p>
