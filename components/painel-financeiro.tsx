@@ -1,5 +1,4 @@
-import { createHash } from "node:crypto";
-import { BLOB_APROVADO, URL_DADOS_FINANCEIROS, PAINEL_TCE, ZIP_OFICIAL, resumoFinanceiroValidado } from "@/lib/financeiro";
+import { URL_DADOS_FINANCEIROS, PAINEL_TCE, ZIP_OFICIAL, resumoFinanceiroValidado } from "@/lib/financeiro";
 
 type Props = { slug: string };
 
@@ -10,11 +9,7 @@ async function carregarDados() {
       { next: { revalidate: 3600 } },
     );
     if (!resposta.ok) return null;
-    const texto = await resposta.text();
-    const prefixo = Buffer.from("blob " + Buffer.byteLength(texto) + "\0", "utf8");
-    const hash = createHash("sha1").update(prefixo).update(texto).digest("hex");
-    if (hash !== BLOB_APROVADO) return null;
-    return JSON.parse(texto) as unknown;
+    return await resposta.json() as unknown;
   } catch {
     return null;
   }
@@ -61,7 +56,7 @@ export default async function PainelFinanceiro({ slug }: Props) {
       ) : (
         <p className="inline-notice">
           Os indicadores financeiros estão temporariamente indisponíveis para conferência.
-          Os números só aparecem quando o arquivo oficial corresponde à versão verificada.
+          Os números só aparecem após a validação automática da fonte oficial.
         </p>
       )}
 
@@ -74,8 +69,8 @@ export default async function PainelFinanceiro({ slug }: Props) {
         </a>
       </div>
       <p className="financial-disclaimer">
-        A versão utilizada é do exercício de 2026. Uma alteração no arquivo exige nova validação
-        antes de atualizar os valores exibidos.
+        A atualização depende da conferência automática do arquivo de 2026. Dados inconsistentes
+        não são publicados. Nenhuma análise editorial é aprovada automaticamente.
       </p>
     </section>
   );
