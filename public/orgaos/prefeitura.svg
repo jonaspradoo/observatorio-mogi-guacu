@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Ilustração do edifício da Prefeitura de Mogi Guaçu">
+<defs><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6c8794"/><stop offset="1" stop-color="#344b57"/></linearGradient></defs>
+<rect width="480" height="270" fill="#f2f3f1"/><circle cx="397" cy="55" r="43" fill="#e4e9e7"/>
+<path d="M117 96 L158 54 L186 52 L186 221 L116 221Z" fill="#6d7478"/>
+<path d="M163 59 Q249 13 335 64 L335 222 L163 222Z" fill="url(#glass)" stroke="#3c535b" stroke-width="3"/>
+<path d="M335 65 L369 85 L369 222 L335 222Z" fill="#66727a"/>
+<path d="M170 76 Q247 33 330 76 M170 101 Q247 63 330 101 M170 128 Q247 93 330 128 M170 155 Q247 120 330 155 M170 181 Q247 151 330 181 M170 206 Q247 179 330 206" fill="none" stroke="#a3b5b8" stroke-width="3" opacity=".8"/>
+<path d="M183 58 V223 M207 49 V223 M231 45 V223 M255 45 V223 M279 49 V223 M303 57 V223 M327 68 V223" stroke="#ced6d4" stroke-width="3" fill="none"/>
+<rect x="74" y="200" width="328" height="36" rx="3" fill="#d3d7d4" stroke="#89928d" stroke-width="2"/>
+<path d="M86 217 H391" stroke="#879d9d" stroke-width="2"/><path d="M112 201 V234 M148 201 V234 M360 201 V234" stroke="#a6b7b4" stroke-width="3"/>
+<path d="M0 232 Q180 218 480 232 V270 H0Z" fill="#b7c5ad"/><path d="M0 245 Q180 226 480 245 V270 H0Z" fill="#8fa58b"/>
+<path d="M93 225 V109 M93 139 L72 120 M93 157 L116 137" stroke="#685f47" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M93 96 L78 130 L91 123 L79 151 L93 141 L105 151 L96 121 L110 130Z" fill="#677c67"/>
+<path d="M392 229 V132" stroke="#745a44" stroke-width="5"/><path d="M392 126 Q353 108 343 129 Q369 124 389 145 Q405 117 435 117 Q414 125 396 148 Q423 138 449 151 Q419 149 392 154 Q369 144 355 158 Q365 135 392 126Z" fill="#678a74"/>
+<path d="M35 234 Q64 207 90 236Z M353 239 Q383 211 418 239Z" fill="#6d8e69"/>
+<rect x="137" y="239" width="210" height="5" rx="2" fill="#667d70" opacity=".3"/>
+</svg>
