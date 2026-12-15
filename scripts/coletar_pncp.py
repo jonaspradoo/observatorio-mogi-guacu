@@ -46,7 +46,7 @@ def normalize(row, modalidade=MODALIDADE):
     if str(unidade.get("codigoIbge")) != str(MUNICIPIO) or unidade.get("ufSigla") != "SP":
         raise ValueError("Município retornado pelo PNCP diverge do filtro")
     if orgao.get("esferaId") not in ("M", "E", "F", "D"):
-        raise ValueError("Esfera de governo inesperada")
+        return None  # Esfera não verificável: excluir e contabilizar, sem atribuir à Prefeitura
     if orgao.get("esferaId") != "M":
         return None  # filtro do IBGE também abrange unidades federais/estaduais na cidade
     if orgao.get("poderId") not in ("E", "L"):
