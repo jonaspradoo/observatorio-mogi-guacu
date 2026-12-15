@@ -50,7 +50,7 @@ def normalize(row, modalidade=MODALIDADE):
     if orgao.get("esferaId") != "M":
         return None  # filtro do IBGE também abrange unidades federais/estaduais na cidade
     if orgao.get("poderId") not in ("E", "L"):
-        raise ValueError("Poder municipal inesperado")
+        return None  # poder nao classificado como Executivo/Legislativo
     if row.get("modalidadeId") != modalidade:
         raise ValueError("Modalidade retornada não corresponde ao filtro")
     pncp_id = row.get("numeroControlePNCP")
