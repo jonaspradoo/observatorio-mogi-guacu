@@ -21,7 +21,7 @@ DEFAULT = Path(__file__).resolve().parents[1] / "dados/pncp/contratacoes_municip
 
 
 def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODALIDADES):
-    if end < start or (end - start).days > 30:
+    if end < start or (end - start).days > 30 or start.year != 2026 or end.year != 2026:
         raise ValueError("Janela inválida: até 31 dias")
     if end > datetime.now(ZoneInfo("America/Sao_Paulo")).date():
         raise ValueError("Janela inclui data futura")
@@ -111,9 +111,16 @@ def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODAL
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--dias", type=int, default=14)
+    ap.add_argument("--inicio", type=date.fromisoformat)
+    ap.add_argument("--fim", type=date.fromisoformat)
     ap.add_argument("--saida", type=Path, default=DEFAULT)
     options = ap.parse_args()
     if not 1 <= options.dias <= 30:
         raise ValueError("Janela deve conter 1-30 dias")
     today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
-    collect_all(today - timedelta(days=options.dias-1), today, options.saida)
+    if (options.inicio is None) != (options.fim is None):
+        raise ValueError("Informe --inicio e --fim em conjunto")
+    if options.inicio:
+        collect_all(options.inicio, options.fim, options.saida)
+    else:
+        collect_all(today - timedelta(days=options.dias-1), today, options.saida)
