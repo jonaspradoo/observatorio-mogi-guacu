@@ -1,4 +1,5 @@
 import unittest
+from urllib.error import HTTPError
 from unittest.mock import patch
 from datetime import date
 from pathlib import Path
@@ -48,6 +49,30 @@ class PncpTests(unittest.TestCase):
         row = item()
         row["orgaoEntidade"]["esferaId"] = "N"
         self.assertIsNone(normalize(row))
+
+    def test_limite_http_429_aguarda_e_tenta_novamente(self):
+        from scripts.coletar_pncp import request_page
+        from unittest.mock import patch
+        from datetime import date
+        import json
+        import io
+
+        class Response:
+            status = 200
+            headers = {"content-type": "application/json"}
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return None
+            def read(self, length):
+                return json.dumps({"data": [], "totalPaginas": 0}).encode()
+
+        limited = HTTPError("https://pncp.gov.br", 429, "Too Many Requests", {"Retry-After": "11"}, None)
+        with patch("scripts.coletar_pncp.time.sleep") as sleep:
+            with patch("scripts.coletar_pncp.urlopen", side_effect=[limited, Response()]):
+                result = request_page(date(2026, 12, 1), date(2026, 12, 2), 1)
+        self.assertEqual(result["totalPaginas"], 0)
+        self.assertIn(11, [call.args[0] for call in sleep.call_args_list])
 
     def test_poder_municipal_nao_reconhecido_e_isolado(self):
         row = item()

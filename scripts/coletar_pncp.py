@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import time
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from decimal import Decimal, InvalidOperation
@@ -106,22 +107,33 @@ def request_page(start: date, end: date, page: int, modalidade: int = MODALIDADE
     url = BASE + "?" + urlencode(params)
     req = Request(url, headers={"Accept": "application/json",
                                 "User-Agent": "ObservatorioMogiGuacu/1.0 (consulta de dados publicos PNCP)"})
-    try:
-        with urlopen(req, timeout=35) as resp:
-            if resp.status == 204:
+    # Ritmo baixo e explícito: não insistir se o portal limitar a coleta.
+    for attempt in range(3):
+        time.sleep(3)
+        try:
+            with urlopen(req, timeout=35) as resp:
+                if resp.status == 204:
+                    return {"data": [], "totalPaginas": 0}
+                if resp.status != 200:
+                    raise ValueError(f"HTTP {resp.status} PNCP")
+                raw = resp.read(MAX_BYTES + 1)
+                if len(raw) > MAX_BYTES:
+                    raise ValueError("Resposta PNCP acima de 2 MB")
+                if "json" not in resp.headers.get("content-type", "").lower():
+                    raise ValueError("PNCP retornou formato diferente de JSON")
+            return json.loads(raw.decode("utf-8-sig"))
+        except HTTPError as exc:
+            if exc.code == 204:
                 return {"data": [], "totalPaginas": 0}
-            if resp.status != 200:
-                raise ValueError(f"HTTP {resp.status} PNCP")
-            raw = resp.read(MAX_BYTES + 1)
-            if len(raw) > MAX_BYTES:
-                raise ValueError("Resposta PNCP acima de 2 MB")
-            if "json" not in resp.headers.get("content-type", "").lower():
-                raise ValueError("PNCP retornou formato diferente de JSON")
-    except HTTPError as exc:
-        if exc.code == 204:
-            return {"data": [], "totalPaginas": 0}
-        raise RuntimeError(f"PNCP HTTP {exc.code}, sem contornar controle de acesso") from None
-    return json.loads(raw.decode("utf-8-sig"))
+            if exc.code != 429 or attempt == 2:
+                raise RuntimeError(f"PNCP HTTP {exc.code}, sem contornar controle de acesso") from None
+            header = exc.headers.get("Retry-After") if exc.headers else None
+            wait = int(header) if header and header.isdigit() else (30 * (attempt + 1))
+            if wait > 120:
+                raise RuntimeError("PNCP limitou acesso por mais de 120 segundos; abortando") from None
+            print(f"PNCP HTTP 429: respeitando espera de {wait}s", flush=True)
+            time.sleep(max(10, wait))
+    raise RuntimeError("PNCP indisponível após tentativas limitadas")
 
 
 def collect(start: date, end: date, destination: Path = DATA):
