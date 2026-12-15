@@ -44,6 +44,11 @@ class PncpTests(unittest.TestCase):
         wrong["orgaoEntidade"]["esferaId"] = "F"
         self.assertIsNone(normalize(wrong))
 
+    def test_esfera_nao_reconhecida_e_isolada(self):
+        row = item()
+        row["orgaoEntidade"]["esferaId"] = "N"
+        self.assertIsNone(normalize(row))
+
     def test_poder_municipal_nao_reconhecido_e_isolado(self):
         row = item()
         row["orgaoEntidade"]["poderId"] = "X"
