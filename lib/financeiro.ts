@@ -6,7 +6,9 @@
  * validações adicionais de município, fonte, órgãos, meses e eventos.
  * Se houver revisão do arquivo, suspende os valores até nova conferência.
  */
-const URL = "https://raw.githubusercontent.com/jonaspradoo/observatorio-mogi-guacu/dados-coletados/dados/financeiro/2026/resumo_zip.json";
+export const URL_DADOS_FINANCEIROS = "https://raw.githubusercontent.com/jonaspradoo/observatorio-mogi-guacu/dados-coletados/dados/financeiro/2026/resumo_zip.json";
+// Hash de objeto Git validado para este snapshot, evita exibir alterações não revisadas.
+export const BLOB_APROVADO = "740a344219d0f79a28bd364de0c473555ad5c73e";
 export const ZIP_OFICIAL = "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip";
 export const PAINEL_TCE = "https://transparencia.tce.sp.gov.br/municipio/mogi-guacu/2026";
 const HASH_CONFERIDO = "1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4";
