@@ -2,9 +2,9 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 12/12/2026 03:11 (Brasília)
-ID: 2026-12-12T03-11-24-0300
-Janela por data da sessão: 2026-11-29 a 2026-12-12
+Gerado: 16/12/2026 03:08 (Brasília)
+ID: 2026-12-16T03-08-12-0300
+Janela por data da sessão: 2026-12-03 a 2026-12-16
 
 ## Visão do acervo
 
@@ -12,14 +12,14 @@ Janela por data da sessão: 2026-11-29 a 2026-12-12
 - Itens legislativos extraídos: 14
 - Manchetes institucionais armazenadas: 14
 - Pautas na janela: 2
-- Itens na janela: 5
+- Itens na janela: 7
 
 ## Mudanças desde o dossiê anterior
 
-- pautas: 1 novos IDs, 0 alterados, 0 ausentes.
-- itens: 2 novos IDs, 0 alterados, 0 ausentes.
-- noticias: 4 novos IDs, 0 alterados, 0 ausentes.
-- pncp: 1 novos IDs, 4 alterados, 0 ausentes.
+- pautas: 0 novos IDs, 0 alterados, 0 ausentes.
+- itens: 0 novos IDs, 0 alterados, 0 ausentes.
+- noticias: 0 novos IDs, 0 alterados, 0 ausentes.
+- pncp: 0 novos IDs, 0 alterados, 0 ausentes.
 
 ## Publicações institucionais do período (não equivalem a votação)
 
@@ -28,10 +28,11 @@ Janela por data da sessão: 2026-11-29 a 2026-12-12
 - 2026-12-10 — Oito Projetos e quatro Moções são aprovados na Sessão Ordinária | [Notícia oficial](https://camaramogiguacu.sp.gov.br/oito-projetos-e-quatro-mocoes-sao-aprovados-na-sessao-ordinaria/)
 - 2026-12-10 — Empresário Tiago César Ramos recebe título de “Cidadão Guaçuano” | [Notícia oficial](https://camaramogiguacu.sp.gov.br/empresario-tiago-cesar-ramos-recebe-titulo-de-cidadao-guacuano/)
 - 2026-12-04 — Ordem do dia – Sessão Ordinária de 09/12/2026 | [Notícia oficial](https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-09-12-2026/)
-- 2026-12-01 — Seis Projetos são aprovados na Sessão Ordinária desta semana | [Notícia oficial](https://camaramogiguacu.sp.gov.br/seis-projetos-sao-aprovados-na-sessao-ordinaria-desta-semana-2/)
 
 ## Itens com sessão na janela
 
+- 2026-12-14 — Projeto de Lei 122/2026 | Autor informado: Paulo Henrique Pereira | Partido: PP | Ementa: Dispõe sobre a obrigatoriedade de instalação de placas informativas contendo os dias e horários da coleta de lixo no município de Mogi Guaçu e dá outras providências. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf)
+- 2026-12-14 — Projeto de Decreto Legislativo 20/2026 | Autor informado: Elias dos Santos | Partido: REPUB | Ementa: Institui a homenagem "Empresários do Ano", no âmbito da Câmara Municipal de Mogi Guaçu, e dá outras providências. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf)
 - 2026-12-09 — Projeto de Lei 53/2026 | Autor informado: Eliete de Souza Borges | Partido: PSD | Ementa: Institui medidas de prevenção à exploração sexual e ao abuso sexual no serviço de transporte individual remunerado de passageiros por meio de aplicativo no município de Mogi Guaçu. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
 - 2026-12-09 — Projeto de Lei 102/2026 | Autor informado: Paulo Henrique Pereira | Partido: PP | Ementa: Dispõe sobre a implantação do Programa Municipal "José Carlos Ferreira" voltado à promoção da saúde mental, desenvolvimento de habilidades sociais, orientação vocacional e preparação para a vida adulta no ambiente escolar no município de Mogi Guaçu. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
 - 2026-12-09 — Projeto de Lei 144/2026 | Autor informado: Paulo Henrique Pereira | Partido: PP | Ementa: Inclui o evento 'Mogi Guaçu Extreme Skate" no Calendário Oficial do Município de Mogi Guaçu e dá outras providências. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
@@ -40,17 +41,16 @@ Janela por data da sessão: 2026-11-29 a 2026-12-12
 
 ## Itens de sessões futuras
 
-- 2026-12-14 — Projeto de Lei 122/2026 | Autor informado: Paulo Henrique Pereira | Partido: PP | Ementa: Dispõe sobre a obrigatoriedade de instalação de placas informativas contendo os dias e horários da coleta de lixo no município de Mogi Guaçu e dá outras providências. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf)
-- 2026-12-14 — Projeto de Decreto Legislativo 20/2026 | Autor informado: Elias dos Santos | Partido: REPUB | Ementa: Institui a homenagem "Empresários do Ano", no âmbito da Câmara Municipal de Mogi Guaçu, e dá outras providências. | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf)
+_Nenhum registro no recorte; não significa ausência de atividade._
 
 ## Pautas com sessão na janela
 
+- Pauta 2026-12-14 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf)
 - Pauta 2026-12-09 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
-- Pauta 2026-11-30 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/11/Ordem-do-Dia-30-11.pdf)
 
 ## Pautas futuras
 
-- Pauta 2026-12-14 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf)
+_Nenhum registro no recorte; não significa ausência de atividade._
 
 ## Painel financeiro experimental — TCE-SP
 
@@ -70,7 +70,7 @@ _Não há interpretação automática sobre fornecedores, culpabilidade ou gasto
 
 ## PNCP — pregões eletrônicos municipais publicados
 
-Registros encontrados com publicação entre 2026-11-29 e 2026-12-12: **1**.
+Registros encontrados com publicação entre 2026-12-03 e 2026-12-16: **1**.
 _Somente modalidade 6 e órgãos municipais; não representa todas as licitações._
 
 - 2026-12-10 · **SERV AUTONOMO MUNICIPAL DE AGUA E ESGOTO DE MOGI GUACU** · Aquisição de veículos 0 km em 3 lotes (2 picapes, 1 hatch e 1 caminhão com caçamba basculante 6 m³) para atender às equipes de campo, ao transporte de materiais de obras de rede e à administração. · [Fonte PNCP](https://pncp.gov.br/app/editais/46255196000166/2026/42)
@@ -106,7 +106,7 @@ _Não somar tipos e não inferir irregularidade; datas e classificações exigem
 
 ## Monitor de atualização das fontes — observação, não acusação
 
-- Data da consulta: 2026-12-12T02:45:33.650113-03:00.
+- Data da consulta: 2026-12-16T02:51:59.312654-03:00.
 - Último mês identificado no ZIP TCE-SP de 2026: **10**.
 - Data de atualização exibida no painel TCE-SP: **2026-11-26**.
 - Alteração do arquivo desde a consulta anterior: **não**.

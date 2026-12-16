@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "id": "2026-12-12T03-11-24-0300",
-  "gerado_em": "2026-12-12T03:11:24.876791-03:00",
+  "id": "2026-12-16T03-08-12-0300",
+  "gerado_em": "2026-12-16T03:08:12.325815-03:00",
   "janela_datas_sessao": {
-    "inicio": "2026-11-29",
-    "fim": "2026-12-12"
+    "inicio": "2026-12-03",
+    "fim": "2026-12-16"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-08T22-43-44-0300",
+  "comparado_a": "2026-12-12T03-11-24-0300",
   "totais": {
     "pautas": 483,
     "itens": 14,
@@ -16,21 +16,53 @@
   "recorte": {
     "pautas_periodo": [
       {
+        "id": "7523cefbcc1c8fab2107",
+        "data_sessao": "2026-12-14",
+        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
+        "tipo": "pauta_publicada",
+        "fonte_url": "https://camaramogiguacu.sp.gov.br/pautas-das-sessoes/"
+      },
+      {
         "id": "eb91c21f8891101467cb",
         "data_sessao": "2026-12-09",
         "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf",
         "tipo": "pauta_publicada",
         "fonte_url": "https://camaramogiguacu.sp.gov.br/pautas-das-sessoes/"
-      },
-      {
-        "id": "384e2886541bcb7cdad8",
-        "data_sessao": "2026-11-30",
-        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/11/Ordem-do-Dia-30-11.pdf",
-        "tipo": "pauta_publicada",
-        "fonte_url": "https://camaramogiguacu.sp.gov.br/pautas-das-sessoes/"
       }
     ],
     "itens_periodo": [
+      {
+        "id": "784dd2dc5a233bf432e46820",
+        "data_sessao": "2026-12-14",
+        "ordem": 1,
+        "tipo_materia": "Projeto de Lei",
+        "numero": 122,
+        "ano": 2026,
+        "autor_informado": "Paulo Henrique Pereira",
+        "partido_informado": "PP",
+        "ementa": "Dispõe sobre a obrigatoriedade de instalação de placas informativas contendo os dias e horários da coleta de lixo no município de Mogi Guaçu e dá outras providências.",
+        "situacao": "incluido_na_pauta",
+        "pauta_id": "7523cefbcc1c8fab2107",
+        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
+        "documento_sha256": "428711f5396c6043dbedbf1639de051dc01be084b516ceaf5075b4b2b6eadbf3",
+        "pagina_evidencia": 1
+      },
+      {
+        "id": "77b1546d796cff177b248403",
+        "data_sessao": "2026-12-14",
+        "ordem": 2,
+        "tipo_materia": "Projeto de Decreto Legislativo",
+        "numero": 20,
+        "ano": 2026,
+        "autor_informado": "Elias dos Santos",
+        "partido_informado": "REPUB",
+        "ementa": "Institui a homenagem \"Empresários do Ano\", no âmbito da Câmara Municipal de Mogi Guaçu, e dá outras providências.",
+        "situacao": "incluido_na_pauta",
+        "pauta_id": "7523cefbcc1c8fab2107",
+        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
+        "documento_sha256": "428711f5396c6043dbedbf1639de051dc01be084b516ceaf5075b4b2b6eadbf3",
+        "pagina_evidencia": 1
+      },
       {
         "id": "1caf4867c2aaf82e82e5e719",
         "data_sessao": "2026-12-09",
@@ -112,49 +144,8 @@
         "pagina_evidencia": 1
       }
     ],
-    "pautas_futuras": [
-      {
-        "id": "7523cefbcc1c8fab2107",
-        "data_sessao": "2026-12-14",
-        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
-        "tipo": "pauta_publicada",
-        "fonte_url": "https://camaramogiguacu.sp.gov.br/pautas-das-sessoes/"
-      }
-    ],
-    "itens_futuros": [
-      {
-        "id": "784dd2dc5a233bf432e46820",
-        "data_sessao": "2026-12-14",
-        "ordem": 1,
-        "tipo_materia": "Projeto de Lei",
-        "numero": 122,
-        "ano": 2026,
-        "autor_informado": "Paulo Henrique Pereira",
-        "partido_informado": "PP",
-        "ementa": "Dispõe sobre a obrigatoriedade de instalação de placas informativas contendo os dias e horários da coleta de lixo no município de Mogi Guaçu e dá outras providências.",
-        "situacao": "incluido_na_pauta",
-        "pauta_id": "7523cefbcc1c8fab2107",
-        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
-        "documento_sha256": "428711f5396c6043dbedbf1639de051dc01be084b516ceaf5075b4b2b6eadbf3",
-        "pagina_evidencia": 1
-      },
-      {
-        "id": "77b1546d796cff177b248403",
-        "data_sessao": "2026-12-14",
-        "ordem": 2,
-        "tipo_materia": "Projeto de Decreto Legislativo",
-        "numero": 20,
-        "ano": 2026,
-        "autor_informado": "Elias dos Santos",
-        "partido_informado": "REPUB",
-        "ementa": "Institui a homenagem \"Empresários do Ano\", no âmbito da Câmara Municipal de Mogi Guaçu, e dá outras providências.",
-        "situacao": "incluido_na_pauta",
-        "pauta_id": "7523cefbcc1c8fab2107",
-        "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
-        "documento_sha256": "428711f5396c6043dbedbf1639de051dc01be084b516ceaf5075b4b2b6eadbf3",
-        "pagina_evidencia": 1
-      }
-    ]
+    "pautas_futuras": [],
+    "itens_futuros": []
   },
   "noticias_periodo": [
     {
@@ -201,53 +192,27 @@
       "tipo": "noticia_institucional",
       "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
       "aviso": "Notícia institucional; não comprova resultado formal de votação."
-    },
-    {
-      "id": "3f741030ae4eabec7f49ea49",
-      "titulo": "Seis Projetos são aprovados na Sessão Ordinária desta semana",
-      "url": "https://camaramogiguacu.sp.gov.br/seis-projetos-sao-aprovados-na-sessao-ordinaria-desta-semana-2/",
-      "publicado_em": "2026-12-01T18:24:26+00:00",
-      "tipo": "noticia_institucional",
-      "fonte_feed": "https://camaramogiguacu.sp.gov.br/feed/",
-      "aviso": "Notícia institucional; não comprova resultado formal de votação."
     }
   ],
   "mudancas": {
     "pautas": {
-      "novos": [
-        "7523cefbcc1c8fab2107"
-      ],
+      "novos": [],
       "alterados": [],
       "ausentes": []
     },
     "itens": {
-      "novos": [
-        "77b1546d796cff177b248403",
-        "784dd2dc5a233bf432e46820"
-      ],
+      "novos": [],
       "alterados": [],
       "ausentes": []
     },
     "noticias": {
-      "novos": [
-        "2f8dbee9d0037131856b0aef",
-        "498311bb5a25e2a552435fa6",
-        "93f5b5acc7e08242b4fdd8af",
-        "b10cdcd55850b4a4c2066dc4"
-      ],
+      "novos": [],
       "alterados": [],
       "ausentes": []
     },
     "pncp": {
-      "novos": [
-        "46255196000166-1-000042/2026"
-      ],
-      "alterados": [
-        "59015438000196-1-000168/2026",
-        "59015438000196-1-000169/2026",
-        "59015438000196-1-000170/2026",
-        "59015438000196-1-000171/2026"
-      ],
+      "novos": [],
+      "alterados": [],
       "ausentes": []
     }
   },
@@ -886,7 +851,7 @@
     "schema": 1,
     "tipo": "monitor_atualizacao_fontes",
     "ultima_consulta": {
-      "consultado_em": "2026-12-12T02:45:33.650113-03:00",
+      "consultado_em": "2026-12-16T02:51:59.312654-03:00",
       "arquivo_tce": {
         "exercicio": 2026,
         "ultimo_mes_com_registros": 10,
@@ -993,6 +958,42 @@
           "observacao": "A consulta automatizada foi recusada pelo servidor municipal. Não representa ausência de dados."
         },
         "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
+      },
+      {
+        "consultado_em": "2026-12-16T02:51:59.312654-03:00",
+        "arquivo_tce": {
+          "exercicio": 2026,
+          "ultimo_mes_com_registros": 10,
+          "meses_com_registros": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "sha256": "1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4",
+          "mudou_desde_ultima_consulta": false,
+          "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
+        },
+        "pagina_tce": {
+          "data_atualizacao_exibida": "2026-11-26",
+          "url": "https://transparencia.tce.sp.gov.br/municipio/mogi-guacu/2026",
+          "observacao": null
+        },
+        "pagina_prefeitura": {
+          "url": "https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1",
+          "datas_atualizacao_exibidas": null,
+          "ultima_competencia_despesa": null,
+          "status_acesso": "acesso_negado",
+          "codigo_http": 401,
+          "observacao": "A consulta automatizada foi recusada pelo servidor municipal. Não representa ausência de dados."
+        },
+        "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
       }
     ],
     "alerta_metodologico": "Não atribuir atraso à Prefeitura com base apenas em dados publicados pelo TCE-SP."
@@ -1004,11 +1005,11 @@
     "status": "piloto_modalidade_6_nao_publicar",
     "modalidade_id": 6,
     "ultima_janela_consultada": {
-      "inicio": "2026-11-29",
-      "fim": "2026-12-12"
+      "inicio": "2026-12-03",
+      "fim": "2026-12-16"
     },
     "registros_na_ultima_consulta": 1,
-    "registros_outras_esferas_descartados": 3,
+    "registros_outras_esferas_descartados": 2,
     "registros": [
       {
         "id": "46255196000166-1-000042/2026",
