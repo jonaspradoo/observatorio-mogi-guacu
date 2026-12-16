@@ -4,6 +4,13 @@
   "nota": "A presença de uma pauta não comprova aprovação, votação ou execução.",
   "registros": [
     {
+      "id": "821843aab3fa49a64e62",
+      "data_sessao": "2026-12-16",
+      "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Convocacao-Sessao-Extraordinaria.pdf",
+      "tipo": "pauta_publicada",
+      "fonte_url": "https://camaramogiguacu.sp.gov.br/pautas-das-sessoes/"
+    },
+    {
       "id": "7523cefbcc1c8fab2107",
       "data_sessao": "2026-12-14",
       "documento_url": "https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf",
