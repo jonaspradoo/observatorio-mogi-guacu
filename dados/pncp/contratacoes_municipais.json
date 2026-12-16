@@ -19,10 +19,10 @@
     13
   ],
   "janela_ultima_consulta": {
-    "inicio": "2026-10-01",
-    "fim": "2026-10-31"
+    "inicio": "2026-12-03",
+    "fim": "2026-12-16"
   },
-  "registros_ultima_consulta": 48,
+  "registros_ultima_consulta": 15,
   "consulta_por_modalidade": [
     {
       "codigo": 1,
@@ -44,9 +44,9 @@
     },
     {
       "codigo": 4,
-      "paginas": 1,
+      "paginas": 0,
       "registros_municipais": 0,
-      "registros_outras_esferas": 3
+      "registros_outras_esferas": 0
     },
     {
       "codigo": 5,
@@ -57,8 +57,8 @@
     {
       "codigo": 6,
       "paginas": 1,
-      "registros_municipais": 6,
-      "registros_outras_esferas": 14
+      "registros_municipais": 1,
+      "registros_outras_esferas": 2
     },
     {
       "codigo": 7,
@@ -68,15 +68,15 @@
     },
     {
       "codigo": 8,
-      "paginas": 2,
-      "registros_municipais": 37,
-      "registros_outras_esferas": 23
+      "paginas": 1,
+      "registros_municipais": 12,
+      "registros_outras_esferas": 15
     },
     {
       "codigo": 9,
       "paginas": 1,
-      "registros_municipais": 5,
-      "registros_outras_esferas": 6
+      "registros_municipais": 2,
+      "registros_outras_esferas": 1
     },
     {
       "codigo": 10,
@@ -92,9 +92,9 @@
     },
     {
       "codigo": 12,
-      "paginas": 0,
+      "paginas": 1,
       "registros_municipais": 0,
-      "registros_outras_esferas": 0
+      "registros_outras_esferas": 1
     },
     {
       "codigo": 13,
@@ -103,7 +103,7 @@
       "registros_outras_esferas": 0
     }
   ],
-  "total_registros_historico": 98,
+  "total_registros_historico": 99,
   "orgaos_encontrados": [
     {
       "cnpj": "46255196000166",
@@ -127,10 +127,32 @@
       "cnpj": "59015438000196",
       "nome": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
       "poder": "E",
-      "registros": 38
+      "registros": 39
     }
   ],
   "registros": [
+    {
+      "id": "59015438000196-1-000176/2026",
+      "tipo": "contratacao_publicada_pncp",
+      "municipio_ibge_unidade": 3530706,
+      "poder": "E",
+      "cnpj_orgao": "59015438000196",
+      "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+      "unidade": "DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS",
+      "modalidade": "Dispensa",
+      "modalidade_id": 8,
+      "numero_compra": "000125",
+      "ano_compra": 2026,
+      "processo": "2026/000168",
+      "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM ASSESSORIA TÉCNICA PARA INFRAESTRUTURA HOSPITALAR E TECNOLOGIAS MÉDICAS, VISANDO A GESTÃO DA ENGENHARIA CLÍNICA E O SUPORTE TÉCNICO ESPECIALIZADO AO HOSPITAL MUNICIPAL DR TABAJARA RAMOS, UPA STA MARTA E UPA UPA JD NOVO.",
+      "situacao_informada": "Divulgada no PNCP",
+      "publicado_em": "2026-12-15",
+      "atualizado_em": "2026-12-15T09:03:22",
+      "valor_estimado": "62400.0",
+      "valor_homologado": "62400.0",
+      "url_documental": "https://pncp.gov.br/app/editais/59015438000196/2026/176",
+      "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+    },
     {
       "id": "52742236000105-1-000227/2026",
       "tipo": "contratacao_publicada_pncp",

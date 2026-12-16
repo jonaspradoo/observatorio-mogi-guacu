@@ -5,13 +5,24 @@
   "municipio_ibge": 3530706,
   "fonte": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
   "ultima_janela": {
-    "inicio": "2026-10-01",
-    "fim": "2026-10-31"
+    "inicio": "2026-12-03",
+    "fim": "2026-12-16"
   },
   "limites": "Lista parcial de publicações PNCP registradas nas janelas coletadas. Não é lista exaustiva, contrato assinado ou pagamento.",
   "orgaos": {
     "prefeitura": [],
     "hospital-municipal": [
+      {
+        "id": "59015438000196-1-000176/2026",
+        "publicado_em": "2026-12-15",
+        "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM ASSESSORIA TÉCNICA PARA INFRAESTRUTURA HOSPITALAR E TECNOLOGIAS MÉDICAS, VISANDO A GESTÃO DA ENGENHARIA CLÍNICA E O SUPORTE TÉCNICO ESPECIALIZADO AO HOSPITAL MUNICIPAL DR TABAJARA RAMOS, UPA STA MARTA E UPA UPA JD NOVO.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "62400.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/176"
+      },
       {
         "id": "59015438000196-1-000175/2026",
         "publicado_em": "2026-12-09",
