@@ -5,11 +5,11 @@
   "status": "piloto_modalidade_6_nao_publicar",
   "modalidade_id": 6,
   "ultima_janela_consultada": {
-    "inicio": "2026-12-02",
-    "fim": "2026-12-15"
+    "inicio": "2026-12-03",
+    "fim": "2026-12-16"
   },
   "registros_na_ultima_consulta": 1,
-  "registros_outras_esferas_descartados": 3,
+  "registros_outras_esferas_descartados": 2,
   "registros": [
     {
       "id": "46255196000166-1-000042/2026",
