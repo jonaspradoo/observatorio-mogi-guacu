@@ -19,10 +19,10 @@
     13
   ],
   "janela_ultima_consulta": {
-    "inicio": "2026-08-01",
-    "fim": "2026-08-31"
+    "inicio": "2026-12-05",
+    "fim": "2026-12-18"
   },
-  "registros_ultima_consulta": 58,
+  "registros_ultima_consulta": 18,
   "consulta_por_modalidade": [
     {
       "codigo": 1,
@@ -44,9 +44,9 @@
     },
     {
       "codigo": 4,
-      "paginas": 0,
+      "paginas": 1,
       "registros_municipais": 0,
-      "registros_outras_esferas": 0
+      "registros_outras_esferas": 1
     },
     {
       "codigo": 5,
@@ -57,26 +57,26 @@
     {
       "codigo": 6,
       "paginas": 1,
-      "registros_municipais": 9,
-      "registros_outras_esferas": 8
+      "registros_municipais": 2,
+      "registros_outras_esferas": 0
     },
     {
       "codigo": 7,
-      "paginas": 1,
-      "registros_municipais": 1,
+      "paginas": 0,
+      "registros_municipais": 0,
       "registros_outras_esferas": 0
     },
     {
       "codigo": 8,
-      "paginas": 2,
-      "registros_municipais": 39,
-      "registros_outras_esferas": 16
+      "paginas": 1,
+      "registros_municipais": 14,
+      "registros_outras_esferas": 13
     },
     {
       "codigo": 9,
       "paginas": 1,
-      "registros_municipais": 8,
-      "registros_outras_esferas": 3
+      "registros_municipais": 2,
+      "registros_outras_esferas": 0
     },
     {
       "codigo": 10,
@@ -93,7 +93,7 @@
     {
       "codigo": 12,
       "paginas": 1,
-      "registros_municipais": 1,
+      "registros_municipais": 0,
       "registros_outras_esferas": 1
     },
     {
@@ -103,7 +103,7 @@
       "registros_outras_esferas": 0
     }
   ],
-  "total_registros_historico": 204,
+  "total_registros_historico": 207,
   "orgaos_encontrados": [
     {
       "cnpj": "46255196000166",
@@ -115,13 +115,13 @@
       "cnpj": "48198725000162",
       "nome": "CAMARA MUNICIPAL DE MOGI GUACU",
       "poder": "L",
-      "registros": 29
+      "registros": 30
     },
     {
       "cnpj": "52742236000105",
       "nome": "FUNDACAO EDUCACIONAL GUACUANA",
       "poder": "E",
-      "registros": 92
+      "registros": 94
     },
     {
       "cnpj": "59015438000196",
@@ -131,6 +131,72 @@
     }
   ],
   "registros": [
+    {
+      "id": "52742236000105-1-000229/2026",
+      "tipo": "contratacao_publicada_pncp",
+      "municipio_ibge_unidade": 3530706,
+      "poder": "E",
+      "cnpj_orgao": "52742236000105",
+      "orgao": "FUNDACAO EDUCACIONAL GUACUANA",
+      "unidade": "Fundação Educacional Guaçuana FEG",
+      "modalidade": "Pregão - Eletrônico",
+      "modalidade_id": 6,
+      "numero_compra": "6",
+      "ano_compra": 2026,
+      "processo": "13843/2026",
+      "objeto": "AQUISIÇÃO DE MOBILIÁRIO INSTITUCIONAL, COMPREENDENDO CADEIRAS ERGONÔMICAS DESTINADAS AO SETOR ADMINISTRATIVO, CADEIRAS FIXAS PARA UTILIZAÇÃO EM AMBIENTES INSTITUCIONAIS, ESPECIALMENTE SALA DOS PROFESSORES, E CONJUNTOS ESCOLARES COMPOSTOS POR MESAS E CADEIRAS DESTINADOS ÀS TURMAS DE EDUCAÇÃO INFANTIL",
+      "situacao_informada": "Divulgada no PNCP",
+      "publicado_em": "2026-12-18",
+      "atualizado_em": "2026-12-18T08:19:15",
+      "valor_estimado": "85465.2",
+      "valor_homologado": "8836.48",
+      "url_documental": "https://pncp.gov.br/app/editais/52742236000105/2026/229",
+      "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+    },
+    {
+      "id": "52742236000105-1-000228/2026",
+      "tipo": "contratacao_publicada_pncp",
+      "municipio_ibge_unidade": 3530706,
+      "poder": "E",
+      "cnpj_orgao": "52742236000105",
+      "orgao": "FUNDACAO EDUCACIONAL GUACUANA",
+      "unidade": "Fundação Educacional Guaçuana FEG",
+      "modalidade": "Dispensa",
+      "modalidade_id": 8,
+      "numero_compra": "161",
+      "ano_compra": 2026,
+      "processo": "13844/2026",
+      "objeto": "CONTRATAÇÃO DE SERVIÇO ESPECIALIZADO DE HIDROJATEAMENTO PARA DESOBSTRUÇÃO DE 02 (DUAS) CAIXAS DE AGUAS PLUVIAIS",
+      "situacao_informada": "Divulgada no PNCP",
+      "publicado_em": "2026-12-17",
+      "atualizado_em": "2026-12-17T15:40:55",
+      "valor_estimado": "2800.0",
+      "valor_homologado": "2800.0",
+      "url_documental": "https://pncp.gov.br/app/editais/52742236000105/2026/228",
+      "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+    },
+    {
+      "id": "48198725000162-1-000107/2026",
+      "tipo": "contratacao_publicada_pncp",
+      "municipio_ibge_unidade": 3530706,
+      "poder": "L",
+      "cnpj_orgao": "48198725000162",
+      "orgao": "CAMARA MUNICIPAL DE MOGI GUACU",
+      "unidade": "Câmara Municipal de Mogi Guaçu",
+      "modalidade": "Dispensa",
+      "modalidade_id": 8,
+      "numero_compra": "113",
+      "ano_compra": 2026,
+      "processo": "124/2026",
+      "objeto": "Aquisição de serviços de serralheria e toldo utilizado para proteção de águas de chuvas em janela.",
+      "situacao_informada": "Divulgada no PNCP",
+      "publicado_em": "2026-12-17",
+      "atualizado_em": "2026-12-17T10:05:55",
+      "valor_estimado": "961.0",
+      "valor_homologado": "900.0",
+      "url_documental": "https://pncp.gov.br/app/editais/48198725000162/2026/107",
+      "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+    },
     {
       "id": "59015438000196-1-000176/2026",
       "tipo": "contratacao_publicada_pncp",
@@ -235,9 +301,9 @@
       "objeto": "CONTRATAÇÃO DE LICENÇA DE USO DE PLATAFORMA INFORMATIZADA EM AMBIENTE WEB, COM IMPLANTAÇÃO, CONFIGURAÇÃO, TREINAMENTO, HOSPEDAGEM, SUPORTE TÉCNICO, MANUTENÇÃO E ATUALIZAÇÕES, PARA GESTÃO DE ATÉ SEIS TERMOS DE COLABORAÇÃO DE OSCS VINCULADOS À FEG, PELO PERÍODO INICIAL DE DOZE MESES",
       "situacao_informada": "Divulgada no PNCP",
       "publicado_em": "2026-12-11",
-      "atualizado_em": "2026-12-11T08:44:34",
-      "valor_estimado": "0.0",
-      "valor_homologado": null,
+      "atualizado_em": "2026-12-16T10:10:32",
+      "valor_estimado": "18000.0",
+      "valor_homologado": "18000.0",
       "url_documental": "https://pncp.gov.br/app/editais/52742236000105/2026/224",
       "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
     },
@@ -276,12 +342,12 @@
       "numero_compra": "157",
       "ano_compra": 2026,
       "processo": "13837/2026",
-      "objeto": "AQUISIÇÃO DE BANDEIRAS OFICIAIS E DE CONJUNTO DE MASTRO COM BASE DESTINADOS À FACULDADE MUNICIPAL PROFESSOR FRANCO MONTORO / FUNDAÇÃO EDUCACIONAL GUAÇUANA, COMPREENDENDO:  • 01 (UMA) BANDEIRA OFICIAL DO BRASIL, EM TECIDO DUPLA FACE;  • 01 (UMA) BANDEIRA OFICIAL DO ESTADO DE SÃO PAULO, EM TECIDO DUPLA FACE;  • 01 (UMA) BANDEIRA OFICIAL DO MUNICÍPIO DE MOGI GUAÇU, EM TECIDO DUPLA FACE;  • 01 (UM) CONJUNTO COMPOSTO POR BASE DE MADEIRA PARA 03 (TRÊS) MASTROS E 03 (TRÊS) MASTROS SECCIONADOS COM PONTEIRA TIPO LANÇA;",
+      "objeto": "AQUISIÇÃO DE BANDEIRAS OFICIAIS E DE CONJUNTO DE MASTRO COM BASE DESTINADOS À FACULDADE MUNICIPAL PROFESSOR FRANCO MONTORO / FUNDAÇÃO EDUCACIONAL GUAÇUANA, COMPREENDENDO:\r\n•\t01 (UMA) BANDEIRA OFICIAL DO BRASIL, EM TECIDO DUPLA FACE;\r\n•\t01 (UMA) BANDEIRA OFICIAL DO ESTADO DE SÃO PAULO, EM TECIDO DUPLA FACE;\r\n•\t01 (UMA) BANDEIRA OFICIAL DO MUNICÍPIO DE MOGI GUAÇU, EM TECIDO DUPLA FACE;\r\n•\t01 (UM) CONJUNTO COMPOSTO POR BASE DE MADEIRA PARA 03 (TRÊS) MASTROS E 03 (TRÊS) MASTROS SECCIONADOS COM PONTEIRA TIPO LANÇA;",
       "situacao_informada": "Divulgada no PNCP",
       "publicado_em": "2026-12-10",
-      "atualizado_em": "2026-12-10T13:51:00",
-      "valor_estimado": "0.0",
-      "valor_homologado": null,
+      "atualizado_em": "2026-12-16T08:11:33",
+      "valor_estimado": "1579.33",
+      "valor_homologado": "1216.0",
       "url_documental": "https://pncp.gov.br/app/editais/52742236000105/2026/223",
       "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
     },
