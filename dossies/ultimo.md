@@ -2,32 +2,34 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 16/12/2026 03:08 (Brasília)
-ID: 2026-12-16T03-08-12-0300
-Janela por data da sessão: 2026-12-03 a 2026-12-16
+Gerado: 18/12/2026 14:54 (Brasília)
+ID: 2026-12-18T14-54-32-0300
+Janela por data da sessão: 2026-12-05 a 2026-12-18
 
 ## Visão do acervo
 
-- Pautas: 483
+- Pautas: 484
 - Itens legislativos extraídos: 14
-- Manchetes institucionais armazenadas: 14
-- Pautas na janela: 2
+- Manchetes institucionais armazenadas: 17
+- Pautas na janela: 3
 - Itens na janela: 7
 
 ## Mudanças desde o dossiê anterior
 
-- pautas: 0 novos IDs, 0 alterados, 0 ausentes.
+- pautas: 1 novos IDs, 0 alterados, 0 ausentes.
 - itens: 0 novos IDs, 0 alterados, 0 ausentes.
-- noticias: 0 novos IDs, 0 alterados, 0 ausentes.
-- pncp: 0 novos IDs, 0 alterados, 0 ausentes.
+- noticias: 3 novos IDs, 0 alterados, 0 ausentes.
+- pncp: 1 novos IDs, 0 alterados, 0 ausentes.
 
 ## Publicações institucionais do período (não equivalem a votação)
 
+- 2026-12-16 — Natalino Tony Silva é eleito presidente da Câmara para o biênio 2027/2028 | [Notícia oficial](https://camaramogiguacu.sp.gov.br/natalino-tony-silva-e-eleito-presidente-da-camara-para-o-bienio-2027-2028/)
+- 2026-12-15 — Vereadores aprovam seis Projetos na Sessão desta semana | [Notícia oficial](https://camaramogiguacu.sp.gov.br/vereadores-aprovam-seis-projetos-na-sessao-desta-semana/)
+- 2026-12-15 — Sessão Extraordinária será realizada nesta quarta-feira, às 15h | [Notícia oficial](https://camaramogiguacu.sp.gov.br/sessao-extraordinaria-sera-realizada-nesta-quarta-feira-as-15h/)
 - 2026-12-11 — Ordem do dia – Sessão Ordinária de 14/12/2026 | [Notícia oficial](https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-14-12-2026-2/)
 - 2026-12-11 — Diploma “Professor Paulo Freire” é entregue aos educadores | [Notícia oficial](https://camaramogiguacu.sp.gov.br/diploma-professor-paulo-freire-e-entregue-aos-educadores/)
 - 2026-12-10 — Oito Projetos e quatro Moções são aprovados na Sessão Ordinária | [Notícia oficial](https://camaramogiguacu.sp.gov.br/oito-projetos-e-quatro-mocoes-sao-aprovados-na-sessao-ordinaria/)
 - 2026-12-10 — Empresário Tiago César Ramos recebe título de “Cidadão Guaçuano” | [Notícia oficial](https://camaramogiguacu.sp.gov.br/empresario-tiago-cesar-ramos-recebe-titulo-de-cidadao-guacuano/)
-- 2026-12-04 — Ordem do dia – Sessão Ordinária de 09/12/2026 | [Notícia oficial](https://camaramogiguacu.sp.gov.br/ordem-do-dia-sessao-ordinaria-de-09-12-2026/)
 
 ## Itens com sessão na janela
 
@@ -45,6 +47,7 @@ _Nenhum registro no recorte; não significa ausência de atividade._
 
 ## Pautas com sessão na janela
 
+- Pauta 2026-12-16 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Convocacao-Sessao-Extraordinaria.pdf)
 - Pauta 2026-12-14 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-Dia-14-12.pdf)
 - Pauta 2026-12-09 | [Fonte oficial](https://camaramogiguacu.sp.gov.br/wp-content/uploads/2026/12/Ordem-do-dia-09-12.pdf)
 
@@ -70,9 +73,10 @@ _Não há interpretação automática sobre fornecedores, culpabilidade ou gasto
 
 ## PNCP — pregões eletrônicos municipais publicados
 
-Registros encontrados com publicação entre 2026-12-03 e 2026-12-16: **1**.
+Registros encontrados com publicação entre 2026-12-05 e 2026-12-18: **2**.
 _Somente modalidade 6 e órgãos municipais; não representa todas as licitações._
 
+- 2026-12-18 · **FUNDACAO EDUCACIONAL GUACUANA** · AQUISIÇÃO DE MOBILIÁRIO INSTITUCIONAL, COMPREENDENDO CADEIRAS ERGONÔMICAS DESTINADAS AO SETOR ADMINISTRATIVO, CADEIRAS FIXAS PARA UTILIZAÇÃO EM AMBIENTES INSTITUCIONAIS, ESPECIALMENTE SALA DOS PROFESSORES, E CONJUNTOS ESCOLARES COMPOSTOS POR MESAS E CADEIRAS DESTINADOS ÀS TURMAS DE EDUCAÇÃO INFANTIL · [Fonte PNCP](https://pncp.gov.br/app/editais/52742236000105/2026/229)
 - 2026-12-10 · **SERV AUTONOMO MUNICIPAL DE AGUA E ESGOTO DE MOGI GUACU** · Aquisição de veículos 0 km em 3 lotes (2 picapes, 1 hatch e 1 caminhão com caçamba basculante 6 m³) para atender às equipes de campo, ao transporte de materiais de obras de rede e à administração. · [Fonte PNCP](https://pncp.gov.br/app/editais/46255196000166/2026/42)
 
 _Valores estimados zerados ou ausentes no PNCP não representam custo zero; confirmação documental necessária._
@@ -106,7 +110,7 @@ _Não somar tipos e não inferir irregularidade; datas e classificações exigem
 
 ## Monitor de atualização das fontes — observação, não acusação
 
-- Data da consulta: 2026-12-16T02:51:59.312654-03:00.
+- Data da consulta: 2026-12-18T14:38:59.670964-03:00.
 - Último mês identificado no ZIP TCE-SP de 2026: **10**.
 - Data de atualização exibida no painel TCE-SP: **2026-11-26**.
 - Alteração do arquivo desde a consulta anterior: **não**.
