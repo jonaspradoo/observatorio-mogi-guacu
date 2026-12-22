@@ -5,12 +5,34 @@
   "status": "piloto_modalidade_6_nao_publicar",
   "modalidade_id": 6,
   "ultima_janela_consultada": {
-    "inicio": "2026-12-05",
-    "fim": "2026-12-18"
+    "inicio": "2026-12-09",
+    "fim": "2026-12-22"
   },
-  "registros_na_ultima_consulta": 2,
-  "registros_outras_esferas_descartados": 0,
+  "registros_na_ultima_consulta": 3,
+  "registros_outras_esferas_descartados": 1,
   "registros": [
+    {
+      "id": "52742236000105-1-000232/2026",
+      "tipo": "contratacao_publicada_pncp",
+      "municipio_ibge_unidade": 3530706,
+      "poder": "E",
+      "cnpj_orgao": "52742236000105",
+      "orgao": "FUNDACAO EDUCACIONAL GUACUANA",
+      "unidade": "Fundação Educacional Guaçuana FEG",
+      "modalidade": "Pregão - Eletrônico",
+      "modalidade_id": 6,
+      "numero_compra": "7",
+      "ano_compra": 2026,
+      "processo": "13846/2026",
+      "objeto": "CONTRATAÇÃO DE SOLUÇÃO TECNOLÓGICA INTEGRADA PARA SISTEMA DE GESTÃO ACADÊMICA, DESTINADA AO ATENDIMENTO DAS NECESSIDADES ADMINISTRATIVAS, ACADÊMICAS E PEDAGÓGICAS DA ESCOLA PROFESSOR CID CHIARELLI E DA FACULADDE MUNICIPAL PROFESSOR FRANCO MONTORO, MANTIDAS PELA FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "situacao_informada": "Divulgada no PNCP",
+      "publicado_em": "2026-12-22",
+      "atualizado_em": "2026-12-22T14:23:02",
+      "valor_estimado": "733930.37",
+      "valor_homologado": "416850.0",
+      "url_documental": "https://pncp.gov.br/app/editais/52742236000105/2026/232",
+      "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+    },
     {
       "id": "52742236000105-1-000229/2026",
       "tipo": "contratacao_publicada_pncp",
