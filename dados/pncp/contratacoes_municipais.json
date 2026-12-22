@@ -19,10 +19,10 @@
     13
   ],
   "janela_ultima_consulta": {
-    "inicio": "2026-12-05",
-    "fim": "2026-12-18"
+    "inicio": "2026-12-09",
+    "fim": "2026-12-22"
   },
-  "registros_ultima_consulta": 18,
+  "registros_ultima_consulta": 22,
   "consulta_por_modalidade": [
     {
       "codigo": 1,
@@ -45,7 +45,7 @@
     {
       "codigo": 4,
       "paginas": 1,
-      "registros_municipais": 0,
+      "registros_municipais": 1,
       "registros_outras_esferas": 1
     },
     {
@@ -57,8 +57,8 @@
     {
       "codigo": 6,
       "paginas": 1,
-      "registros_municipais": 2,
-      "registros_outras_esferas": 0
+      "registros_municipais": 3,
+      "registros_outras_esferas": 1
     },
     {
       "codigo": 7,
@@ -69,8 +69,8 @@
     {
       "codigo": 8,
       "paginas": 1,
-      "registros_municipais": 14,
-      "registros_outras_esferas": 13
+      "registros_municipais": 16,
+      "registros_outras_esferas": 15
     },
     {
       "codigo": 9,
@@ -103,7 +103,7 @@
       "registros_outras_esferas": 0
     }
   ],
-  "total_registros_historico": 207,
+  "total_registros_historico": 211,
   "orgaos_encontrados": [
     {
       "cnpj": "46255196000166",
@@ -115,13 +115,13 @@
       "cnpj": "48198725000162",
       "nome": "CAMARA MUNICIPAL DE MOGI GUACU",
       "poder": "L",
-      "registros": 30
+      "registros": 32
     },
     {
       "cnpj": "52742236000105",
       "nome": "FUNDACAO EDUCACIONAL GUACUANA",
       "poder": "E",
-      "registros": 94
+      "registros": 96
     },
     {
       "cnpj": "59015438000196",
@@ -131,6 +131,50 @@
     }
   ],
   "registros": [
+    {
+      "id": "52742236000105-1-000232/2026",
+      "tipo": "contratacao_publicada_pncp",
+      "municipio_ibge_unidade": 3530706,
+      "poder": "E",
+      "cnpj_orgao": "52742236000105",
+      "orgao": "FUNDACAO EDUCACIONAL GUACUANA",
+      "unidade": "Fundação Educacional Guaçuana FEG",
+      "modalidade": "Pregão - Eletrônico",
+      "modalidade_id": 6,
+      "numero_compra": "7",
+      "ano_compra": 2026,
+      "processo": "13846/2026",
+      "objeto": "CONTRATAÇÃO DE SOLUÇÃO TECNOLÓGICA INTEGRADA PARA SISTEMA DE GESTÃO ACADÊMICA, DESTINADA AO ATENDIMENTO DAS NECESSIDADES ADMINISTRATIVAS, ACADÊMICAS E PEDAGÓGICAS DA ESCOLA PROFESSOR CID CHIARELLI E DA FACULADDE MUNICIPAL PROFESSOR FRANCO MONTORO, MANTIDAS PELA FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+      "situacao_informada": "Divulgada no PNCP",
+      "publicado_em": "2026-12-22",
+      "atualizado_em": "2026-12-22T14:23:02",
+      "valor_estimado": "733930.37",
+      "valor_homologado": "416850.0",
+      "url_documental": "https://pncp.gov.br/app/editais/52742236000105/2026/232",
+      "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+    },
+    {
+      "id": "52742236000105-1-000230/2026",
+      "tipo": "contratacao_publicada_pncp",
+      "municipio_ibge_unidade": 3530706,
+      "poder": "E",
+      "cnpj_orgao": "52742236000105",
+      "orgao": "FUNDACAO EDUCACIONAL GUACUANA",
+      "unidade": "Fundação Educacional Guaçuana FEG",
+      "modalidade": "Concorrência - Eletrônica",
+      "modalidade_id": 4,
+      "numero_compra": "2",
+      "ano_compra": 2026,
+      "processo": "13845/2026",
+      "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM SERVIÇOS DE ENGENHARIA PARA EXECUÇÃO DE FORRO DE GESSO ACARTONADO, REPAROS E ADEQUAÇÕES NO NOVO PRÉDIO DO CURSO DE MEDICINA",
+      "situacao_informada": "Divulgada no PNCP",
+      "publicado_em": "2026-12-21",
+      "atualizado_em": "2026-12-21T12:47:11",
+      "valor_estimado": "541408.8",
+      "valor_homologado": null,
+      "url_documental": "https://pncp.gov.br/app/editais/52742236000105/2026/230",
+      "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+    },
     {
       "id": "52742236000105-1-000229/2026",
       "tipo": "contratacao_publicada_pncp",
@@ -151,6 +195,50 @@
       "valor_estimado": "85465.2",
       "valor_homologado": "8836.48",
       "url_documental": "https://pncp.gov.br/app/editais/52742236000105/2026/229",
+      "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+    },
+    {
+      "id": "48198725000162-1-000109/2026",
+      "tipo": "contratacao_publicada_pncp",
+      "municipio_ibge_unidade": 3530706,
+      "poder": "L",
+      "cnpj_orgao": "48198725000162",
+      "orgao": "CAMARA MUNICIPAL DE MOGI GUACU",
+      "unidade": "Câmara Municipal de Mogi Guaçu",
+      "modalidade": "Dispensa",
+      "modalidade_id": 8,
+      "numero_compra": "117",
+      "ano_compra": 2026,
+      "processo": "128/2026",
+      "objeto": "Contratação de empresa para prestação de serviços ou pessoa jurídica para execução de serviços de instalação de piso laminado no Prédio do Poder Legislativo, contemplando materiais e instalação.",
+      "situacao_informada": "Divulgada no PNCP",
+      "publicado_em": "2026-12-18",
+      "atualizado_em": "2026-12-18T15:48:09",
+      "valor_estimado": "9906.6",
+      "valor_homologado": "9629.95",
+      "url_documental": "https://pncp.gov.br/app/editais/48198725000162/2026/109",
+      "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+    },
+    {
+      "id": "48198725000162-1-000108/2026",
+      "tipo": "contratacao_publicada_pncp",
+      "municipio_ibge_unidade": 3530706,
+      "poder": "L",
+      "cnpj_orgao": "48198725000162",
+      "orgao": "CAMARA MUNICIPAL DE MOGI GUACU",
+      "unidade": "Câmara Municipal de Mogi Guaçu",
+      "modalidade": "Dispensa",
+      "modalidade_id": 8,
+      "numero_compra": "116",
+      "ano_compra": 2026,
+      "processo": "127/2026",
+      "objeto": "Contratação de empresa para prestação de serviços de pintura e manutenções em paredes do Prédio da Câmara Municipal de Mogi Guaçu",
+      "situacao_informada": "Divulgada no PNCP",
+      "publicado_em": "2026-12-18",
+      "atualizado_em": "2026-12-18T15:42:15",
+      "valor_estimado": "11544.66",
+      "valor_homologado": "10985.0",
+      "url_documental": "https://pncp.gov.br/app/editais/48198725000162/2026/108",
       "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
     },
     {
