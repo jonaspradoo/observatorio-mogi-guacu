@@ -2,9 +2,9 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 18/12/2026 14:54 (Brasília)
-ID: 2026-12-18T14-54-32-0300
-Janela por data da sessão: 2026-12-05 a 2026-12-18
+Gerado: 22/12/2026 16:39 (Brasília)
+ID: 2026-12-22T16-39-58-0300
+Janela por data da sessão: 2026-12-09 a 2026-12-22
 
 ## Visão do acervo
 
@@ -16,9 +16,9 @@ Janela por data da sessão: 2026-12-05 a 2026-12-18
 
 ## Mudanças desde o dossiê anterior
 
-- pautas: 1 novos IDs, 0 alterados, 0 ausentes.
+- pautas: 0 novos IDs, 0 alterados, 0 ausentes.
 - itens: 0 novos IDs, 0 alterados, 0 ausentes.
-- noticias: 3 novos IDs, 0 alterados, 0 ausentes.
+- noticias: 0 novos IDs, 0 alterados, 0 ausentes.
 - pncp: 1 novos IDs, 0 alterados, 0 ausentes.
 
 ## Publicações institucionais do período (não equivalem a votação)
@@ -73,9 +73,10 @@ _Não há interpretação automática sobre fornecedores, culpabilidade ou gasto
 
 ## PNCP — pregões eletrônicos municipais publicados
 
-Registros encontrados com publicação entre 2026-12-05 e 2026-12-18: **2**.
+Registros encontrados com publicação entre 2026-12-09 e 2026-12-22: **3**.
 _Somente modalidade 6 e órgãos municipais; não representa todas as licitações._
 
+- 2026-12-22 · **FUNDACAO EDUCACIONAL GUACUANA** · CONTRATAÇÃO DE SOLUÇÃO TECNOLÓGICA INTEGRADA PARA SISTEMA DE GESTÃO ACADÊMICA, DESTINADA AO ATENDIMENTO DAS NECESSIDADES ADMINISTRATIVAS, ACADÊMICAS E PEDAGÓGICAS DA ESCOLA PROFESSOR CID CHIARELLI E DA FACULADDE MUNICIPAL PROFESSOR FRANCO MONTORO, MANTIDAS PELA FUNDAÇÃO EDUCACIONAL GUAÇUANA · [Fonte PNCP](https://pncp.gov.br/app/editais/52742236000105/2026/232)
 - 2026-12-18 · **FUNDACAO EDUCACIONAL GUACUANA** · AQUISIÇÃO DE MOBILIÁRIO INSTITUCIONAL, COMPREENDENDO CADEIRAS ERGONÔMICAS DESTINADAS AO SETOR ADMINISTRATIVO, CADEIRAS FIXAS PARA UTILIZAÇÃO EM AMBIENTES INSTITUCIONAIS, ESPECIALMENTE SALA DOS PROFESSORES, E CONJUNTOS ESCOLARES COMPOSTOS POR MESAS E CADEIRAS DESTINADOS ÀS TURMAS DE EDUCAÇÃO INFANTIL · [Fonte PNCP](https://pncp.gov.br/app/editais/52742236000105/2026/229)
 - 2026-12-10 · **SERV AUTONOMO MUNICIPAL DE AGUA E ESGOTO DE MOGI GUACU** · Aquisição de veículos 0 km em 3 lotes (2 picapes, 1 hatch e 1 caminhão com caçamba basculante 6 m³) para atender às equipes de campo, ao transporte de materiais de obras de rede e à administração. · [Fonte PNCP](https://pncp.gov.br/app/editais/46255196000166/2026/42)
 
@@ -110,7 +111,7 @@ _Não somar tipos e não inferir irregularidade; datas e classificações exigem
 
 ## Monitor de atualização das fontes — observação, não acusação
 
-- Data da consulta: 2026-12-18T14:38:59.670964-03:00.
+- Data da consulta: 2026-12-22T16:09:18.713847-03:00.
 - Último mês identificado no ZIP TCE-SP de 2026: **10**.
 - Data de atualização exibida no painel TCE-SP: **2026-11-26**.
 - Alteração do arquivo desde a consulta anterior: **não**.

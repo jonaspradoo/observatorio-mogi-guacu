@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "id": "2026-12-18T14-54-32-0300",
-  "gerado_em": "2026-12-18T14:54:32.353454-03:00",
+  "id": "2026-12-22T16-39-58-0300",
+  "gerado_em": "2026-12-22T16:39:58.090798-03:00",
   "janela_datas_sessao": {
-    "inicio": "2026-12-05",
-    "fim": "2026-12-18"
+    "inicio": "2026-12-09",
+    "fim": "2026-12-22"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-16T03-08-12-0300",
+  "comparado_a": "2026-12-18T14-54-32-0300",
   "totais": {
     "pautas": 484,
     "itens": 14,
@@ -221,9 +221,7 @@
   ],
   "mudancas": {
     "pautas": {
-      "novos": [
-        "821843aab3fa49a64e62"
-      ],
+      "novos": [],
       "alterados": [],
       "ausentes": []
     },
@@ -233,17 +231,13 @@
       "ausentes": []
     },
     "noticias": {
-      "novos": [
-        "9464be2df1d5b7024441ffaf",
-        "d135b3c607404e32f86519a2",
-        "d61d7020fb67ea1c9c970839"
-      ],
+      "novos": [],
       "alterados": [],
       "ausentes": []
     },
     "pncp": {
       "novos": [
-        "52742236000105-1-000229/2026"
+        "52742236000105-1-000232/2026"
       ],
       "alterados": [],
       "ausentes": []
@@ -772,6 +766,7 @@
       "b16f308c586bb5f74104713a": "07249b69868ed7054a840eb7e99c102cc3bd3283d165bce6a94e3c571a287f81"
     },
     "pncp": {
+      "52742236000105-1-000232/2026": "b65455343e240b186ca73fadc480cf0faf625f389b716f403cd65ebb21368a76",
       "52742236000105-1-000229/2026": "6891c1fd17014ca5627e24e6bdf7d178715798d946c3c47917db0353ff9c684f",
       "46255196000166-1-000042/2026": "8a880957366ca516bd543d826d370e8a25e380b805a2eac97fdd2304dc108ecb",
       "59015438000196-1-000171/2026": "4a576c19494f2691707a4c193f509b572356e75e730fcbb634a100b0681e48e7",
@@ -889,7 +884,7 @@
     "schema": 1,
     "tipo": "monitor_atualizacao_fontes",
     "ultima_consulta": {
-      "consultado_em": "2026-12-18T14:38:59.670964-03:00",
+      "consultado_em": "2026-12-22T16:09:18.713847-03:00",
       "arquivo_tce": {
         "exercicio": 2026,
         "ultimo_mes_com_registros": 10,
@@ -1068,6 +1063,42 @@
           "observacao": "A consulta automatizada foi recusada pelo servidor municipal. Não representa ausência de dados."
         },
         "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
+      },
+      {
+        "consultado_em": "2026-12-22T16:09:18.713847-03:00",
+        "arquivo_tce": {
+          "exercicio": 2026,
+          "ultimo_mes_com_registros": 10,
+          "meses_com_registros": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "sha256": "1bf51c6e7b04814320e5f0d68c120719868a95e4e3e430e85c7527a19152c8e4",
+          "mudou_desde_ultima_consulta": false,
+          "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
+        },
+        "pagina_tce": {
+          "data_atualizacao_exibida": "2026-11-26",
+          "url": "https://transparencia.tce.sp.gov.br/municipio/mogi-guacu/2026",
+          "observacao": null
+        },
+        "pagina_prefeitura": {
+          "url": "https://gpmodmogiguacu.intertecsolucoes.com.br/GPMODMGG/f?p=109:1:::::id_entidade:1",
+          "datas_atualizacao_exibidas": null,
+          "ultima_competencia_despesa": null,
+          "status_acesso": "acesso_negado",
+          "codigo_http": 401,
+          "observacao": "A consulta automatizada foi recusada pelo servidor municipal. Não representa ausência de dados."
+        },
+        "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
       }
     ],
     "alerta_metodologico": "Não atribuir atraso à Prefeitura com base apenas em dados publicados pelo TCE-SP."
@@ -1079,12 +1110,34 @@
     "status": "piloto_modalidade_6_nao_publicar",
     "modalidade_id": 6,
     "ultima_janela_consultada": {
-      "inicio": "2026-12-05",
-      "fim": "2026-12-18"
+      "inicio": "2026-12-09",
+      "fim": "2026-12-22"
     },
-    "registros_na_ultima_consulta": 2,
-    "registros_outras_esferas_descartados": 0,
+    "registros_na_ultima_consulta": 3,
+    "registros_outras_esferas_descartados": 1,
     "registros": [
+      {
+        "id": "52742236000105-1-000232/2026",
+        "tipo": "contratacao_publicada_pncp",
+        "municipio_ibge_unidade": 3530706,
+        "poder": "E",
+        "cnpj_orgao": "52742236000105",
+        "orgao": "FUNDACAO EDUCACIONAL GUACUANA",
+        "unidade": "Fundação Educacional Guaçuana FEG",
+        "modalidade": "Pregão - Eletrônico",
+        "modalidade_id": 6,
+        "numero_compra": "7",
+        "ano_compra": 2026,
+        "processo": "13846/2026",
+        "objeto": "CONTRATAÇÃO DE SOLUÇÃO TECNOLÓGICA INTEGRADA PARA SISTEMA DE GESTÃO ACADÊMICA, DESTINADA AO ATENDIMENTO DAS NECESSIDADES ADMINISTRATIVAS, ACADÊMICAS E PEDAGÓGICAS DA ESCOLA PROFESSOR CID CHIARELLI E DA FACULADDE MUNICIPAL PROFESSOR FRANCO MONTORO, MANTIDAS PELA FUNDAÇÃO EDUCACIONAL GUAÇUANA",
+        "situacao_informada": "Divulgada no PNCP",
+        "publicado_em": "2026-12-22",
+        "atualizado_em": "2026-12-22T14:23:02",
+        "valor_estimado": "733930.37",
+        "valor_homologado": "416850.0",
+        "url_documental": "https://pncp.gov.br/app/editais/52742236000105/2026/232",
+        "alerta": "Contratação publicada não comprova contrato firmado, pagamento ou irregularidade."
+      },
       {
         "id": "52742236000105-1-000229/2026",
         "tipo": "contratacao_publicada_pncp",
