@@ -26,6 +26,16 @@ def normalize(catalog: object) -> dict:
             catalog.get("fonte") != SOURCE or catalog.get("municipio_ibge") != 3530706 or
             catalog.get("modalidades_consultadas") != MODALITIES):
         raise ValueError("Catálogo PNCP não validado")
+    window = catalog.get("janela_ultima_consulta")
+    if (not isinstance(window, dict) or not isinstance(window.get("inicio"), str)
+            or not isinstance(window.get("fim"), str)):
+        raise ValueError("Janela PNCP ausente")
+    start, end = date.fromisoformat(window["inicio"]), date.fromisoformat(window["fim"])
+    year = start.year
+    if year < 2026 or end.year != year or start > end:
+        raise ValueError("Janela de exercício incompatível")
+    if catalog.get("ano_publicacao", year) != year:
+        raise ValueError("Exercício PNCP divergente")
     rows = catalog.get("registros")
     if not isinstance(rows, list) or len(rows) > 50000:
         raise ValueError("Lista PNCP incompatível")
@@ -46,7 +56,7 @@ def normalize(catalog: object) -> dict:
             raise ValueError(f"Registro {index} id={ident!r} cnpj={cnpj!r}: identificação PNCP, município ou modalidade inconsistente")
         seen.add(ident)
         published = row.get("publicado_em")
-        if not isinstance(published, str) or not re.fullmatch(r"2026-\d\d-\d\d", published):
+        if not isinstance(published, str) or not re.fullmatch(rf"{year}-\d\d-\d\d", published):
             raise ValueError("Registro fora do exercício 2026")
         date.fromisoformat(published)
         link = row.get("url_documental")
@@ -80,17 +90,10 @@ def normalize(catalog: object) -> dict:
         })
     for rows in selected.values():
         rows.sort(key=lambda r: (r["publicado_em"], r["id"]), reverse=True)
-    window = catalog.get("janela_ultima_consulta")
-    if (not isinstance(window, dict) or not isinstance(window.get("inicio"), str)
-            or not isinstance(window.get("fim"), str)):
-        raise ValueError("Janela PNCP ausente")
-    start, end = date.fromisoformat(window["inicio"]), date.fromisoformat(window["fim"])
-    if start.year != 2026 or end.year != 2026 or start > end:
-        raise ValueError("Janela fora de 2026")
     return {
         "schema": 1,
         "status": "catalogo_documental_validado_automaticamente",
-        "ano": 2026, "municipio_ibge": 3530706, "fonte": SOURCE,
+        "ano": year, "municipio_ibge": 3530706, "fonte": SOURCE,
         "ultima_janela": {"inicio": start.isoformat(), "fim": end.isoformat()},
         "limites": "Lista parcial de publicações PNCP registradas nas janelas coletadas. Não é lista exaustiva, contrato assinado ou pagamento.",
         "orgaos": selected,
