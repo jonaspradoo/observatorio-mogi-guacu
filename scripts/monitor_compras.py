@@ -69,10 +69,13 @@ def main():
     falhas = []
     municipal = antigo.get("municipal")
     consulta = antigo.get("consulta")
-    catalogo = json.loads((PASTA/"contratacoes_municipais.json").read_text())
-    validar(catalogo)
-    for x in catalogo["registros"]:
-        if x["id"] not in compras or (x.get("atualizado_em") or "") > (compras[x["id"]].get("atualizado_em") or ""):
+    registros = []
+    for caminho in [PASTA/"contratacoes_municipais.json", *PASTA.glob("20??/contratacoes_municipais.json")]:
+        catalogo = json.loads(caminho.read_text())
+        validar(catalogo)
+        registros.extend(catalogo["registros"])
+    for x in registros:
+        if x["id"] not in compras or ("fim_propostas" in x and "fim" not in compras[x["id"]]) or (x.get("atualizado_em") or "") > (compras[x["id"]].get("atualizado_em") or ""):
             if "fim_propostas" in x:
                 x.update(inicio=hora(x.get("abertura_propostas")),fim=hora(x.get("fim_propostas")))
             atualizar(compras, x)
