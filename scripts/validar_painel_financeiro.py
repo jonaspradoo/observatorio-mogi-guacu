@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 YEAR = 2026
 SOURCE = "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-2026.zip"
+SOURCE_TEMPLATE = "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-guacu-{year}.zip"
 KINDS = ("Empenhado", "Valor Liquidado", "Valor Pago", "Anulação")
 DISPLAY = KINDS[:3]
 ORGANIZATIONS = (
@@ -47,12 +48,12 @@ def checked_money(raw: object) -> Decimal:
     return amount
 
 
-def validate(source: object, previous: object | None = None, now: datetime | None = None) -> dict:
+def validate(source: object, previous: object | None = None, now: datetime | None = None, year: int = YEAR) -> dict:
     if not isinstance(source, dict):
         raise ValueError("Snapshot TCE não é objeto")
     if (source.get("schema") != 1 or source.get("status") != "experimental_nao_publicar"
-            or source.get("municipio") != "Mogi Guaçu" or source.get("exercicio") != YEAR
-            or source.get("fonte") != SOURCE
+            or source.get("municipio") != "Mogi Guaçu" or source.get("exercicio") != year
+            or source.get("fonte") != SOURCE_TEMPLATE.format(year=year)
             or not isinstance(source.get("sha256_zip"), str)
             or not re.fullmatch(r"[0-9a-f]{64}", source["sha256_zip"])):
         raise ValueError("Origem, exercício ou integridade do ZIP inválidos")
@@ -110,7 +111,7 @@ def validate(source: object, previous: object | None = None, now: datetime | Non
     if observed_months != full_months:
         raise ValueError("Lacuna na cobertura mensal")
     now = now or datetime.now(ZoneInfo("America/Sao_Paulo"))
-    if now.year < YEAR or (now.year == YEAR and max_month > now.month):
+    if now.year < year or (now.year == year and max_month > now.month):
         raise ValueError("Competência futura")
     # Cada uma das três fases exibidas deve estar presente em TODOS os meses do
     # órgão; registros ausentes não são tratados como valor zero.
@@ -122,7 +123,7 @@ def validate(source: object, previous: object | None = None, now: datetime | Non
     if previous is not None:
         if (not isinstance(previous, dict) or previous.get("schema") != 1
                 or previous.get("status") != "validado_automaticamente_com_ressalvas"
-                or previous.get("ano") != YEAR):
+                or previous.get("ano") != year):
             raise ValueError("Painel anterior não confiável")
         prior = previous.get("ultimo_mes")
         if type(prior) is not int or not 1 <= prior <= max_month:
@@ -143,10 +144,10 @@ def validate(source: object, previous: object | None = None, now: datetime | Non
     return {
         "schema": 1,
         "status": "validado_automaticamente_com_ressalvas",
-        "ano": YEAR,
+        "ano": year,
         "ultimo_mes": max_month,
         "municipio": "Mogi Guaçu",
-        "fonte": SOURCE,
+        "fonte": SOURCE_TEMPLATE.format(year=year),
         "sha256_zip": source["sha256_zip"],
         "registros_fonte": row_count,
         "gerado_em": now.isoformat(),
@@ -158,12 +159,13 @@ def validate(source: object, previous: object | None = None, now: datetime | Non
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--ano", type=int, default=2026)
     ap.add_argument("--entrada", type=Path, required=True)
     ap.add_argument("--saida", type=Path, required=True)
     args = ap.parse_args()
     raw = json.loads(args.entrada.read_text(encoding="utf-8"))
     old = json.loads(args.saida.read_text(encoding="utf-8")) if args.saida.exists() else None
-    result = validate(raw, previous=old)
+    result = validate(raw, previous=old, year=args.ano)
     # Atualização idempotente: mantém geração anterior se o ZIP oficial é o mesmo.
     if old and old["sha256_zip"] == result["sha256_zip"]:
         if {k: v for k, v in old.items() if k != "gerado_em"} != {
