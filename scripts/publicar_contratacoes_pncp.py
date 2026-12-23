@@ -50,7 +50,7 @@ def normalize(catalog: object) -> dict:
         if (not isinstance(ident, str) or not re.fullmatch(r"\d{14}-\d-\d{1,10}/\d{4}", ident)
                 or ident in seen or not isinstance(cnpj, str) or not re.fullmatch(r"\d{14}", cnpj)
                 or not ident.startswith(cnpj + "-") or row.get("municipio_ibge_unidade") != 3530706
-                or row.get("poder") not in ("E", "L")
+                or (row.get("poder") not in ("E", "L") and not (cnpj == PREFEITURA and row.get("poder") == "N"))
                 or row.get("tipo") != "contratacao_publicada_pncp"
                 or row.get("modalidade_id") not in MODALITIES):
             raise ValueError(f"Registro {index} id={ident!r} cnpj={cnpj!r}: identificação PNCP, município ou modalidade inconsistente")

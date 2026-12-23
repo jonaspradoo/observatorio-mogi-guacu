@@ -1,27 +1,45 @@
-name: Conferir cobertura de licitações
-on: [pull_request]
+name: Monitor de licitações
+on:
+  schedule:
+    - cron: '17 10,16,22 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/monitor_compras.py','.github/workflows/conferir-licitacoes.yml']
+  pull_request:
+    paths: ['scripts/monitor_compras.py','.github/workflows/conferir-licitacoes.yml']
 permissions:
   contents: read
+concurrency:
+  group: monitor-compras-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   cobertura:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+          persist-credentials: ${{ github.ref == 'refs/heads/main' }}
       - run: pip install playwright
-      - run: |
-          python - <<'PY'
-          from scripts.coletar_pncp import *
-          import re
-          from playwright.sync_api import sync_playwright
-          with sync_playwright() as w:
-              p=w.chromium.launch(channel="chrome").new_page()
-              p.goto("https://mogiguacu.sp.gov.br/editais/",wait_until="domcontentloaded")
-              print(p.locator("body").inner_text()[:1100])
-              print(p.locator("a[href*='/editais/']").evaluate_all("els=>els.slice(0,6).map(e=>[e.href,e.innerText,e.parentElement.parentElement.outerHTML.slice(0,650)])"))
-          for filtro in ["cnpj=45301264000113","codigoMunicipioIbge=3530706"]:
-              url=BASE+"?dataInicial=20261201&dataFinal=20261223&codigoModalidadeContratacao=6&"+filtro+"&pagina=1&tamanhoPagina=50"
-              try:
-                  with urlopen(Request(url,headers={"Accept":"application/json"}),timeout=30) as r:print(r.read()[:2300])
-              except Exception as e:print(str(e))
-              time.sleep(3)
-          PY
+      - run: python -m unittest discover -s tests -p 'test_*pncp*.py'
+      - run: python -m scripts.monitor_compras
+      - if: github.ref == 'refs/heads/main'
+        working-directory: historico
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dados/pncp/monitor.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Atualiza prazos e histórico das compras municipais'
+          for tentativa in 1 2 3; do
+            git pull --rebase origin dados-coletados && git push origin HEAD:dados-coletados && exit 0
+          done
+          exit 1

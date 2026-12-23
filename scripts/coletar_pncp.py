@@ -51,7 +51,9 @@ def normalize(row, modalidade=MODALIDADE):
         return None  # Esfera não verificável: excluir e contabilizar, sem atribuir à Prefeitura
     if orgao.get("esferaId") != "M":
         return None  # filtro do IBGE também abrange unidades federais/estaduais na cidade
-    if orgao.get("poderId") not in ("E", "L"):
+    if orgao.get("poderId") not in ("E", "L") and not (
+        orgao.get("poderId") == "N" and orgao.get("cnpj") == "45301264000113"
+    ):
         return None  # poder nao classificado como Executivo/Legislativo
     if row.get("modalidadeId") != modalidade:
         raise ValueError("Modalidade retornada não corresponde ao filtro")
@@ -88,6 +90,8 @@ def normalize(row, modalidade=MODALIDADE):
         "objeto": obj.strip()[:7000],
         "situacao_informada": str(row.get("situacaoCompraNome") or "")[:150],
         "publicado_em": publication_date.isoformat(),
+        "abertura_propostas": row.get("dataAberturaProposta"),
+        "fim_propostas": row.get("dataEncerramentoProposta"),
         "atualizado_em": row.get("dataAtualizacao"),
         "valor_estimado": parse_money(row.get("valorTotalEstimado")),
         "valor_homologado": parse_money(row.get("valorTotalHomologado")),
