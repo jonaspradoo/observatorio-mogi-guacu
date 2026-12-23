@@ -164,3 +164,32 @@ h1, h2, h3, p { margin-top: 0; }
   .procurement-item { padding-block: 18px; }
   .procurement-item h3 { font-size: 15px; }
 }
+
+/* Contador editorial: foco na leitura, não em efeitos visuais. */
+.salary-section { padding-block: 0 76px; scroll-margin-top: 20px; }
+.salary-topline { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+.salary-topline .eyebrow { margin-bottom: 14px; }
+.salary-year { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.salary-section h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(24px, 3.2vw, 36px); font-weight: 500; line-height: 1.22; letter-spacing: -.025em; max-width: 780px; margin-bottom: 13px; }
+.salary-description { color: var(--muted); font-size: 14px; line-height: 1.65; max-width: 700px; margin-bottom: 24px; }
+.salary-value { font-family: Georgia, "Times New Roman", serif; font-size: clamp(35px, 7.5vw, 75px); line-height: 1.15; letter-spacing: -.045em; font-variant-numeric: tabular-nums; color: var(--accent); overflow-wrap: anywhere; margin: 0 0 21px; }
+.salary-bottomline { display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; padding-block: 13px; border-block: 1px solid var(--border); }
+.salary-disclaimer { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.salary-disclaimer strong { color: var(--foreground); font-weight: 600; }
+.salary-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+.salary-share { border: 1px solid var(--border); background: #fff; color: var(--foreground); border-radius: 6px; padding: 11px 14px; font-weight: 600; font-size: 13px; white-space: nowrap; cursor: pointer; }
+.salary-share:hover { border-color: var(--accent); color: var(--accent); }
+.salary-explanation { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.salary-explanation summary { cursor: pointer; color: var(--foreground); font-weight: 600; padding: 7px 0; width: max-content; max-width: 100%; }
+.salary-explanation-content { padding-block: 13px 6px; max-width: 850px; }
+.salary-explanation-content p { margin-bottom: 10px; line-height: 1.7; }
+.salary-sources { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 15px; }
+.salary-sources a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 680px) {
+  .salary-section { padding-bottom: 52px; }
+  .salary-year { font-size: 11px; }
+  .salary-description { font-size: 13px; }
+  .salary-value { font-size: clamp(33px, 9.1vw, 55px); margin-bottom: 16px; }
+  .salary-bottomline { align-items: flex-start; flex-direction: column; }
+  .salary-share { width: 100%; }
+}
