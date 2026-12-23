@@ -33,17 +33,17 @@ def normalize(catalog: object) -> dict:
         raise ValueError("Contagem de registros PNCP inconsistente")
     seen = set()
     selected = {slug: [] for slug in SELECTED}
-    for row in rows:
+    for index, row in enumerate(rows):
         if not isinstance(row, dict):
             raise ValueError("Registro PNCP inválido")
         ident, cnpj = row.get("id"), row.get("cnpj_orgao")
-        if (not isinstance(ident, str) or not re.fullmatch(r"\d{14}-1-\d{1,10}/2026", ident)
+        if (not isinstance(ident, str) or not re.fullmatch(r"\d{14}-\d-\d{1,10}/\d{4}", ident)
                 or ident in seen or not isinstance(cnpj, str) or not re.fullmatch(r"\d{14}", cnpj)
                 or not ident.startswith(cnpj + "-") or row.get("municipio_ibge_unidade") != 3530706
                 or row.get("poder") not in ("E", "L")
                 or row.get("tipo") != "contratacao_publicada_pncp"
                 or row.get("modalidade_id") not in MODALITIES):
-            raise ValueError("Identificação PNCP ou município inconsistente")
+            raise ValueError(f"Registro {index} id={ident!r} cnpj={cnpj!r}: identificação PNCP, município ou modalidade inconsistente")
         seen.add(ident)
         published = row.get("publicado_em")
         if not isinstance(published, str) or not re.fullmatch(r"2026-\d\d-\d\d", published):
@@ -53,9 +53,10 @@ def normalize(catalog: object) -> dict:
         if not isinstance(link, str):
             raise ValueError("Link documental ausente")
         uri = urlparse(link)
+        control_year = ident.rsplit("/", 1)[-1]
         if (uri.scheme != "https" or uri.netloc != "pncp.gov.br"
-                or not re.fullmatch(r"/app/editais/\d{14}/2026/\d+", uri.path)
-                or uri.query or uri.fragment or not uri.path.startswith("/app/editais/" + cnpj + "/")):
+                or not re.fullmatch(r"/app/editais/\d{14}/\d{4}/\d+", uri.path)
+                or uri.query or uri.fragment or not uri.path.startswith(f"/app/editais/{cnpj}/{control_year}/")):
             raise ValueError("Link documental não pertence ao registro PNCP")
         for field in ("objeto", "orgao", "modalidade", "situacao_informada"):
             if not isinstance(row.get(field), str):
