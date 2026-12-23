@@ -327,3 +327,20 @@ h1, h2, h3, p { margin-top: 0; }
 .mg-all{color:#2347bd;text-decoration:underline;padding:10px 0}
 .mg-topics details{border-top:1px solid #d5dae1;margin-top:12px;padding-top:14px;font-size:15px}
 @media(max-width:760px){.mg-bars{grid-template-columns:1fr}}
+
+#licitacoes{color:#1a2840;padding-block:40px}
+#licitacoes h2{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.05em;font-weight:850}
+#licitacoes p{margin-block:10px;line-height:1.48;overflow-wrap:anywhere}
+#licitacoes a{color:#2347bd;text-decoration:underline}
+#licitacoes summary,#licitacoes button{cursor:pointer;font-weight:bold}
+#licitacoes details{padding-block:12px}
+#licitacoes article{border-top:1px solid #d4d9e1;padding-block:18px}
+#licitacoes h3{font-size:20px;font-weight:750;line-height:1.2}
+#licitacoes .mg-tabs button{flex:1 1 145px;text-align:left}
+#licitacoes .mg-tabs b{display:block;font-size:30px}
+#licitacoes .valores{display:flex;flex-wrap:wrap;gap:14px 32px;margin-block:16px}
+#licitacoes .valores strong{display:block;font-size:19px}
+#licitacoes .alerta{background:#fff0c9;border-radius:10px;padding:12px}
+#licitacoes .mg-item{margin-top:14px}
+.citizen-hero-link+.citizen-hero-link{margin-left:18px}
+@media(max-width:620px){.citizen-hero-link+.citizen-hero-link{margin:12px 0 0;display:flex;width:fit-content}}

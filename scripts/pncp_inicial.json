@@ -1,0 +1,53 @@
+{
+  "numeroControlePNCP": "45301264000113-1-000389/2026",
+  "sequencialCompra": 389,
+  "numeroCompra": "PE37/2026",
+  "anoCompra": 2026,
+  "processo": "25.152/2026",
+  "situacaoCompraId": 1,
+  "situacaoCompraNome": "Divulgada no PNCP",
+  "orgaoEntidade": {
+    "cnpj": "45301264000113",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE MOGI-GUACU"
+  },
+  "unidadeOrgao": {
+    "codigoIbge": "3530706",
+    "codigoUnidade": "1117",
+    "municipioNome": "Mogi Guaçu",
+    "nomeUnidade": "Mogi Guaçu",
+    "ufNome": "São Paulo",
+    "ufSigla": "SP"
+  },
+  "orgaoSubRogado": null,
+  "unidadeSubRogada": null,
+  "tipoInstrumentoConvocatorioCodigo": 1,
+  "tipoInstrumentoConvocatorioNome": "Edital",
+  "modalidadeId": 6,
+  "modalidadeNome": "Pregão - Eletrônico",
+  "justificativaPresencial": "",
+  "modoDisputaId": 1,
+  "modoDisputaNome": "Aberto",
+  "amparoLegal": {
+    "codigo": 1,
+    "descricao": "pregão: modalidade de licitação obrigatória para aquisição de bens e serviços comuns",
+    "nome": "Lei 14.133/2021, Art. 28, I"
+  },
+  "fontesOrcamentarias": [],
+  "objetoCompra": "Aquisição de 11 (onze) notebooks e 18 (dezoito) aparelhos de ar-condicionado, com a finalidade de atender às necessidades da Secretaria de Assistência Social, conforme as especificações, quantitativos, termos e condições estabelecidos no ANEXO I – Termo de Referência.",
+  "informacaoComplementar": "",
+  "srp": false,
+  "dataAberturaProposta": "2026-12-22T08:00:00",
+  "dataEncerramentoProposta": "2027-01-19T09:00:00",
+  "dataPublicacaoPncp": "2026-12-21T16:47:01",
+  "dataInclusao": "2026-12-21T16:47:01",
+  "dataAtualizacao": "2026-12-21T16:47:01",
+  "dataAtualizacaoGlobal": "2026-12-21T16:47:01",
+  "linkSistemaOrigem": "",
+  "linkProcessoEletronico": null,
+  "usuarioNome": "Novo BBMNET Licitações",
+  "valorTotalEstimado": 0,
+  "valorTotalHomologado": null,
+  "emendaParlamentar": null
+}

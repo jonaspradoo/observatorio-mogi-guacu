@@ -39,14 +39,14 @@ def hora(valor):
 
 
 def consultar(filtro, modalidade):
-    inicio = max(HOJE.replace(day=1, month=1), HOJE - timedelta(days=29))
+    inicio = HOJE - timedelta(days=29)
     for pagina in range(1, 21):
         params = dict(dataInicial=inicio.strftime("%Y%m%d"), dataFinal=HOJE.strftime("%Y%m%d"),
                       codigoModalidadeContratacao=modalidade, pagina=pagina, tamanhoPagina=50, **filtro)
         time.sleep(3)
         req = Request(BASE+"?"+urlencode(params), headers={"Accept":"application/json",
                       "User-Agent":"ObservatorioMogiGuacu/1.0 (consulta de dados publicos PNCP)"})
-        with urlopen(req, timeout=18) as resp:
+        with urlopen(req, timeout=35) as resp:
             if resp.status == 204:
                 return
             dados = json.load(resp)
@@ -62,26 +62,10 @@ def consultar(filtro, modalidade):
             return
     raise ValueError("Limite de páginas")
 
-def coletar_avisos(avisos):
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as w:
-        p = w.chromium.launch(channel="chrome").new_page()
-        p.goto("https://mogiguacu.sp.gov.br/editais/",wait_until="domcontentloaded")
-        p.wait_for_timeout(5000)
-        links = p.locator("a[href*='/editais/']").evaluate_all("""els=>els.map(e=>({
-          url:e.href,titulo:e.innerText.trim(),texto:(e.closest('article')?.innerText||'').slice(0,900)
-        }))""")
-        novos = [x for x in links if x["url"].startswith("https://mogiguacu.sp.gov.br/editais/")
-                  and len(x["url"].rstrip('/').split('/'))==5 and len(x["titulo"])>10]
-        if not novos:
-            raise ValueError("Nenhum aviso reconhecido")
-        for x in novos:
-            avisos[x["url"]] = dict(x,data=avisos.get(x["url"],{}).get("data",QUANDO))
-
 def main():
     antigo = json.loads(ARQ.read_text()) if ARQ.exists() else {}
     compras = {x["id"]:x for x in antigo.get("registros", [])}
-    avisos = {x["url"]:x for x in antigo.get("avisos", [])}
+    avisos = {}
     falhas = []
     municipal = antigo.get("municipal")
     consulta = antigo.get("consulta")
@@ -92,25 +76,32 @@ def main():
             if "fim_propostas" in x:
                 x.update(inicio=hora(x.get("abertura_propostas")),fim=hora(x.get("fim_propostas")))
             atualizar(compras, x)
-    try:
-        coletar_avisos(avisos)
-        municipal = QUANDO
-    except Exception as e:
-        print("Avisos:", str(e)[:200])
-        falhas.append("Prefeitura")
+    # Primeira leitura pública conferida antes da ativação da rotina.
+    raw = json.loads(Path("scripts/pncp_inicial.json").read_text())
+    if raw["numeroControlePNCP"] not in compras:
+        item = normalize(raw, 6)
+        assert item and item["cnpj_orgao"] == PREF
+        atualizar(compras, dict(item, inicio=hora(raw["dataAberturaProposta"]),
+                               fim=hora(raw["dataEncerramentoProposta"]),conferido="2026-12-23"))
     import os
     teste = os.getenv("GITHUB_EVENT_NAME")=="pull_request"
-    try:
-        for codigo in [6,4,8,9,1,2,3,5,7,10,11,12,13]:
-            for filtro in [{"cnpj":PREF}]:
-                lote = list(consultar(filtro,codigo))
-                for item in lote:
-                    atualizar(compras,item)
-            if teste: break
-        consulta = QUANDO
-    except Exception as e:
-        print("PNCP:",str(e)[:200])
+    erros = 0
+    for codigo in [6,4,8,9,1,2,3,5,7,10,11,12,13]:
+        try:
+            lote = list(consultar({"cnpj":PREF},codigo))
+            for item in lote:
+                atualizar(compras,item)
+        except Exception as e:
+            print("PNCP:",codigo,str(e)[:200])
+            erros += 1
+            if erros >= 2 or getattr(e,"code",None)==429:
+                break
+        if teste:
+            break
+    if erros:
         falhas.append("PNCP")
+    elif not teste:
+        consulta = QUANDO
     print("Registros",len(compras),"Prefeitura",sum(x["cnpj_orgao"]==PREF for x in compras.values()),
           "avisos",len(avisos),"prazos",sum(bool(x.get("fim")) for x in compras.values()),"falhas",falhas)
     assert compras

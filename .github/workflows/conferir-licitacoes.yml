@@ -28,7 +28,6 @@ jobs:
           ref: dados-coletados
           path: historico
           persist-credentials: ${{ github.ref == 'refs/heads/main' }}
-      - run: pip install playwright
       - run: python -m unittest discover -s tests -p 'test_*pncp*.py'
       - run: python -m scripts.monitor_compras
       - if: github.ref == 'refs/heads/main'
