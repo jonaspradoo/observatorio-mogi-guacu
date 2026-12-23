@@ -1,17 +1,18 @@
 {
   "schema": 1,
   "status": "diagnostico_de_cobertura_nao_de_integridade_externa",
-  "gerado_em": "2026-12-23T06:49:47.011212-03:00",
+  "gerado_em": "2026-12-23T06:52:26.697483-03:00",
   "fontes": {
     "pncp_2026": {
-      "situacao": "verificar_atualizacao",
+      "situacao": "janela_historica_consultada",
       "ultima_janela": {
         "inicio": "2026-07-01",
         "fim": "2026-07-31"
       },
+      "ultima_publicacao_no_acervo": "2026-12-22",
       "registros_armazenados": 260,
       "dias_desde_fim_da_janela": 145,
-      "aviso": "Cobertura parcial das datas consultadas; não indica ausência de licitações."
+      "aviso": "A última operação foi retrocoleta histórica; não inferir que a coleta recente esteja atrasada."
     },
     "retrocoleta_2026": {
       "situacao": "parcial",

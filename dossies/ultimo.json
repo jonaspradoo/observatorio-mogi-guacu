@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "id": "2026-12-23T06-49-46-0300",
-  "gerado_em": "2026-12-23T06:49:46.927169-03:00",
+  "id": "2026-12-23T06-52-26-0300",
+  "gerado_em": "2026-12-23T06:52:26.620640-03:00",
   "janela_datas_sessao": {
     "inicio": "2026-12-10",
     "fim": "2026-12-23"
   },
   "primeira_linha_de_base": false,
-  "comparado_a": "2026-12-23T06-48-46-0300",
+  "comparado_a": "2026-12-23T06-49-46-0300",
   "totais": {
     "pautas": 484,
     "itens": 14,
@@ -1048,7 +1048,7 @@
     "schema": 1,
     "tipo": "monitor_atualizacao_fontes",
     "ultima_consulta": {
-      "consultado_em": "2026-12-23T06:48:33.405162-03:00",
+      "consultado_em": "2026-12-23T06:49:46.461969-03:00",
       "arquivo_tce": {
         "exercicio": 2026,
         "ultimo_mes_com_registros": 10,
@@ -1265,7 +1265,7 @@
         "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
       },
       {
-        "consultado_em": "2026-12-23T06:48:33.405162-03:00",
+        "consultado_em": "2026-12-23T06:49:46.461969-03:00",
         "arquivo_tce": {
           "exercicio": 2026,
           "ultimo_mes_com_registros": 10,
