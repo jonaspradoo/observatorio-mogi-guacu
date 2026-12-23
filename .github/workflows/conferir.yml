@@ -7,5 +7,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install playwright && python -m playwright install chromium --only-shell
+      - run: pip install playwright
       - run: python scripts/conferir.py
