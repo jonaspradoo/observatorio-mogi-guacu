@@ -1,0 +1,48 @@
+name: Mandatos da Câmara
+on:
+  schedule:
+    - cron: '25 9 * * 2,4,6'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/mandatos.py', '.github/workflows/mandatos.yml']
+  pull_request:
+    paths: ['scripts/mandatos.py', '.github/workflows/mandatos.yml']
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python scripts/mandatos.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mandatos
+          path: saida/
+  salvar:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: conferir
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+      - uses: actions/download-artifact@v4
+        with:
+          name: mandatos
+          path: dados/mandatos
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dados/mandatos
+          git diff --cached --quiet && exit 0
+          git commit -m 'Atualiza indicadores públicos da Câmara'
+          for i in 1 2 3; do
+            git pull --rebase origin dados-coletados && git push origin HEAD:dados-coletados && exit 0
+          done
+          exit 1
