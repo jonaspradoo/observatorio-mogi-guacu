@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "diagnostico_de_cobertura_nao_de_integridade_externa",
+  "gerado_em": "2026-12-23T06:46:44.765411-03:00",
+  "fontes": {
+    "pncp_2026": {
+      "situacao": "verificar_atualizacao",
+      "ultima_janela": {
+        "inicio": "2026-07-01",
+        "fim": "2026-07-31"
+      },
+      "registros_armazenados": 260,
+      "dias_desde_fim_da_janela": 145,
+      "aviso": "Cobertura parcial das datas consultadas; não indica ausência de licitações."
+    },
+    "retrocoleta_2026": {
+      "situacao": "parcial",
+      "meses_concluidos": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "meses_pendentes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "financeiro_2026": {
+      "situacao": "snapshot_disponivel",
+      "ultimo_mes": 10,
+      "registros_fonte": 61805,
+      "gerado_em": "2026-12-15T07:50:52.425285-03:00",
+      "nota": "Competência observada no TCE-SP não comprova atraso do órgão municipal."
+    },
+    "camara_pautas": {
+      "situacao": "snapshot_disponivel",
+      "quantidade": 484,
+      "data_mais_recente": "2026-12-16"
+    }
+  },
+  "limite": "Este relatório não substitui logs GitHub Actions e não comprova atualidade ou completude de fontes externas."
+}
