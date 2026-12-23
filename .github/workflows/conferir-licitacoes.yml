@@ -7,12 +7,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: pip install playwright
       - run: |
           python - <<'PY'
           from scripts.coletar_pncp import *
           import re
-          s=urlopen("https://mogiguacu.sp.gov.br/editais/",timeout=30).read().decode()
-          for m in list(re.finditer('href="https://mogiguacu.sp.gov.br/editais/[^"]+/"',s))[:3]:print(s[m.start()-240:m.end()+750])
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as w:
+              p=w.chromium.launch(channel="chrome").new_page()
+              p.goto("https://mogiguacu.sp.gov.br/editais/",wait_until="domcontentloaded")
+              print(p.locator("body").inner_text()[:1100])
+              print(p.locator("a[href*='/editais/']").evaluate_all("els=>els.slice(0,6).map(e=>[e.href,e.innerText,e.parentElement.parentElement.outerHTML.slice(0,650)])"))
           for filtro in ["cnpj=45301264000113","codigoMunicipioIbge=3530706"]:
               url=BASE+"?dataInicial=20261201&dataFinal=20261223&codigoModalidadeContratacao=6&"+filtro+"&pagina=1&tamanhoPagina=50"
               try:
