@@ -5,8 +5,8 @@
   "municipio_ibge": 3530706,
   "fonte": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
   "ultima_janela": {
-    "inicio": "2026-12-09",
-    "fim": "2026-12-22"
+    "inicio": "2026-12-10",
+    "fim": "2026-12-23"
   },
   "limites": "Lista parcial de publicações PNCP registradas nas janelas coletadas. Não é lista exaustiva, contrato assinado ou pagamento.",
   "orgaos": {
