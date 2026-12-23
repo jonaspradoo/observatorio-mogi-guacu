@@ -43,25 +43,35 @@ jobs:
       - name: Testar regras de validação dos indicadores
         working-directory: codigo
         run: python -m unittest discover -s tests -p 'test_validar_painel_financeiro.py' -v
+      - name: Escolher exercício corrente sem alterar arquivos anteriores
+        shell: bash
+        run: |
+          ano="$(TZ=America/Sao_Paulo date +%Y)"
+          if (( ano < 2026 )); then
+            echo "Exercício ainda não habilitado" >&2
+            exit 1
+          fi
+          echo "TCE_ANO=${ano}" >> "${GITHUB_ENV}"
+          echo "TCE_DIRETORIO=dados/financeiro/${ano}" >> "${GITHUB_ENV}"
       - name: Baixar ZIP oficial e salvar apenas valores agregados
         shell: bash
         run: |
           set -euo pipefail
-          PYTHONPATH=codigo python -m scripts.collect_financeiro_zip --saida historico/dados/financeiro/2026/resumo_zip.json
+          PYTHONPATH=codigo python -m scripts.collect_financeiro_zip --ano "${TCE_ANO}" --saida "historico/${TCE_DIRETORIO}/resumo_zip.json"
       - name: Gerar apenas indicadores com conferência automática
         shell: bash
         run: |
           set -euo pipefail
           PYTHONPATH=codigo python -m scripts.validar_painel_financeiro \
-            --entrada historico/dados/financeiro/2026/resumo_zip.json \
-            --saida historico/dados/financeiro/2026/painel_validado.json
+            --ano "${TCE_ANO}" --entrada "historico/${TCE_DIRETORIO}/resumo_zip.json" \
+            --saida "historico/${TCE_DIRETORIO}/painel_validado.json"
       - name: Persistir dados na branch separada
         shell: bash
         run: |
           set -euo pipefail
           git -C historico config user.name "observatorio-mg-bot"
           git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C historico add dados/financeiro/2026/resumo_zip.json dados/financeiro/2026/painel_validado.json
+          git -C historico add "${TCE_DIRETORIO}/resumo_zip.json" "${TCE_DIRETORIO}/painel_validado.json"
           if git -C historico diff --cached --quiet; then
             echo "Agregados sem alteração."
           else
