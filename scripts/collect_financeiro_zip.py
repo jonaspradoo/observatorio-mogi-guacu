@@ -14,11 +14,14 @@ import io
 import json
 import unicodedata
 import zipfile
+import time
+import ssl
 from collections import defaultdict
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 from scripts.collect_financeiro_tce import parse_amount
 
@@ -98,10 +101,24 @@ def collect(output: Path | None = None, year: int = EXPECTED_YEAR) -> Path:
         "User-Agent": "ObservatorioMogiGuacu/0.4 (dados-abertos; leitura semanal)",
         "Accept": "application/zip,application/octet-stream",
     })
-    with urlopen(request, timeout=60) as response:
-        if response.status != 200:
-            raise ValueError("HTTP diferente de 200")
-        raw = response.read(MAX_ZIP + 1)
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=60) as response:
+                if response.status != 200:
+                    raise ValueError("HTTP diferente de 200")
+                raw = response.read(MAX_ZIP + 1)
+            break
+        except HTTPError:
+            raise  # 401/403/404 não são falhas temporárias para repetição cega
+        except (URLError, TimeoutError, ConnectionError) as exc:
+            reason = getattr(exc, "reason", exc)
+            if isinstance(reason, ssl.SSLError):
+                raise RuntimeError("TCE-SP: problema de certificado TLS; conexão não permitida") from exc
+            if attempt == 2:
+                raise RuntimeError("TCE-SP: download indisponível após três tentativas") from exc
+            wait = 10 * (attempt + 1)
+            print(f"TCE-SP: erro de rede; aguardando {wait}s antes de tentar novamente", flush=True)
+            time.sleep(wait)
     if len(raw) > MAX_ZIP:
         raise ValueError("Arquivo comprimido acima do limite")
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
