@@ -2,6 +2,7 @@
   "schema": 1,
   "ano": 2026,
   "meses_concluidos": [
+    6,
     7,
     8,
     9,
@@ -9,8 +10,8 @@
     11
   ],
   "ultima_janela_concluida": {
-    "inicio": "2026-07-01",
-    "fim": "2026-07-31",
-    "registros_municipais": 49
+    "inicio": "2026-06-01",
+    "fim": "2026-06-30",
+    "registros_municipais": 39
   }
 }

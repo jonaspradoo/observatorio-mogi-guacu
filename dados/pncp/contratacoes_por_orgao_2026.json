@@ -5,8 +5,8 @@
   "municipio_ibge": 3530706,
   "fonte": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
   "ultima_janela": {
-    "inicio": "2026-07-01",
-    "fim": "2026-07-31"
+    "inicio": "2026-06-01",
+    "fim": "2026-06-30"
   },
   "limites": "Lista parcial de publicações PNCP registradas nas janelas coletadas. Não é lista exaustiva, contrato assinado ou pagamento.",
   "orgaos": {
@@ -979,6 +979,160 @@
         "cnpj_orgao": "59015438000196",
         "valor_estimado": "580024.65",
         "url": "https://pncp.gov.br/app/editais/59015438000196/2026/89"
+      },
+      {
+        "id": "59015438000196-1-000088/2026",
+        "publicado_em": "2026-06-27",
+        "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA  LOCAÇÃO DE EQUIPAMENTOS MÉDICO-HOSPITALARES DE SUPORTE À VIDA, COM MANUTENÇÃO PREVENTIVA E CORRETIVA INCLUSA, PARA USO NOS SETORES DO HOSPITAL MUNICIPAL DR TABAJARA RAMOS NOS TERMOS DO INCISO II DO ARTIGO 75  DA LEI FEDERAL Nº 14.133/2021",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "60000.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/88"
+      },
+      {
+        "id": "59015438000196-1-000087/2026",
+        "publicado_em": "2026-06-27",
+        "objeto": "Aquisição de eletrocardiógrafo digital para atender a demanda dos setores do Hospital Municipal Dr. Tabajara Ramos.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "20178.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/87"
+      },
+      {
+        "id": "59015438000196-1-000086/2026",
+        "publicado_em": "2026-06-27",
+        "objeto": "Aquisição de instrumentos cirúrgicos para atender a demanda do Centro Cirúrgico do Hospital Municipal Dr. Tabajara Ramos.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "16209.79",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/86"
+      },
+      {
+        "id": "59015438000196-1-000085/2026",
+        "publicado_em": "2026-06-27",
+        "objeto": "Aquisição de materiais, kit anestesia baraka infantil, balões para baraka, máscaras, conectores e válvulas para baraka para atender a demanda do centro cirúrgico do Hospital Municipal Dr. Tabajra Ramos.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "5665.55",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/85"
+      },
+      {
+        "id": "59015438000196-1-000084/2026",
+        "publicado_em": "2026-06-27",
+        "objeto": "Aquisição de vidro temperado e afins para recuperação do Setor de Fisioterapia.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "3240.31",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/84"
+      },
+      {
+        "id": "59015438000196-1-000083/2026",
+        "publicado_em": "2026-06-26",
+        "objeto": "Aquisição, em parcela única, de papeleiros para substituição do material danificado durante o incêndio ocorrido no Setor de Fisioterapia. Referente às emendas impositivas 109 item 2, 149 Item 1, 231 e 305 dos vereadores Angela Maria de Farias, Pastor Elias dos Santos, Jéferson Luis da Silva e Natalino Antônio da Silva",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "1310.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/83"
+      },
+      {
+        "id": "59015438000196-1-000082/2026",
+        "publicado_em": "2026-06-26",
+        "objeto": "Registro de Preços para aquisição de dietas enterais e suplementos nutricionais para o período de 12 (doze) meses.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "920291.62",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/82"
+      },
+      {
+        "id": "59015438000196-1-000080/2026",
+        "publicado_em": "2026-06-23",
+        "objeto": "Registro de preços para aquisição parcelada de soluções antissépticas para abastecimento do Hospital Municipal Dr. Tabajara Ramos e Unidades de Pronto Atendimento por um período de 12(doze) meses.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "360947.8",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/80"
+      },
+      {
+        "id": "59015438000196-1-000079/2026",
+        "publicado_em": "2026-06-23",
+        "objeto": "Registro de Preços para o fornecimento parcelado de medicamentos, para uso no Hospital Municipal Dr. Tabajara Ramos e Unidades de Pronto Atendimento pelo período de 12 (doze) meses.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "2110204.9",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/79"
+      },
+      {
+        "id": "59015438000196-1-000078/2026",
+        "publicado_em": "2026-06-23",
+        "objeto": "Registro de preços para aquisição parcelada de materiais de higiene e limpeza para uso no Hospital Municipal Dr Tabajara Ramos e Unidades de Pronto Atendimento por um período de 12 meses.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "353546.05",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/78"
+      },
+      {
+        "id": "59015438000196-1-000077/2026",
+        "publicado_em": "2026-06-23",
+        "objeto": "Registro de preços para aquisição parcelada de seringas para abastecimento do Hospital Municipal Dr. Tabajara Ramos e Unidades de Pronto Atendimento por um período de 12(doze) meses.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "19650.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/77"
+      },
+      {
+        "id": "59015438000196-1-000076/2026",
+        "publicado_em": "2026-06-23",
+        "objeto": "Registro de preços para o fornecimento parcelado de blocos, impressos e envelopes para uso no Hospital Municipal Dr. Tabajara Ramos e Unidades de Pronto Atendimento por um período de 12 meses.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "147670.83",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/76"
+      },
+      {
+        "id": "59015438000196-1-000075/2026",
+        "publicado_em": "2026-06-03",
+        "objeto": "Contratação de empresa para dedetização, desratização, limpeza das caixas d'água e manutenção no sistema de controle de pombos, pelo período de 12 (doze) meses.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "9687.12",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/75"
+      },
+      {
+        "id": "59015438000196-1-000074/2026",
+        "publicado_em": "2026-06-03",
+        "objeto": "Contratação de empresa especializada no fornecimento parcelado de Desinfetante para máquinas e Solução básica para uso na hemodialise no Hospital Municipal Dr. Tabajara Ramos, por um periodo de 12 (doze) meses.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "55626.4",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/74"
       }
     ]
   }
