@@ -51,5 +51,15 @@ jobs:
           git -C historico add dados/pncp/pregoes_eletronicos.json
           if ! git -C historico diff --cached --quiet; then
             git -C historico commit -m "data: piloto PNCP pregoes Mogi Guacu"
-            git -C historico push origin HEAD:dados-coletados
+            for tentativa in 1 2 3; do
+              if git -C historico push origin HEAD:dados-coletados; then
+                break
+              fi
+              if [[ "${tentativa}" == "3" ]]; then
+                echo "Conflito de branch dados-coletados após três tentativas" >&2
+                exit 1
+              fi
+              git -C historico fetch origin dados-coletados
+              git -C historico rebase origin/dados-coletados
+            done
           fi
