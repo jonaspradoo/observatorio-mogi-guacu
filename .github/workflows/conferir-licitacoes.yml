@@ -10,12 +10,13 @@ jobs:
       - run: |
           python - <<'PY'
           from scripts.coletar_pncp import *
-          for path in ['publicacao','atualizacao']:
-              url=BASE.replace('publicacao',path)+'?dataInicial=20260101&dataFinal=20261223&codigoModalidadeContratacao=6&cnpj=45301264000113&pagina=1&tamanhoPagina=50'
+          import re
+          s=urlopen("https://mogiguacu.sp.gov.br/editais/",timeout=30).read().decode()
+          for m in list(re.finditer('href="https://mogiguacu.sp.gov.br/editais/[^"]+/"',s))[:3]:print(s[m.start()-240:m.end()+750])
+          for filtro in ["cnpj=45301264000113","codigoMunicipioIbge=3530706"]:
+              url=BASE+"?dataInicial=20261201&dataFinal=20261223&codigoModalidadeContratacao=6&"+filtro+"&pagina=1&tamanhoPagina=50"
               try:
-                  with urlopen(Request(url,headers={'Accept':'application/json'}),timeout=45) as r:
-                      d=json.load(r)
-                      print(path,d['totalPaginas'],len(d['data']),d['data'][0])
-              except Exception as e: print(str(e))
+                  with urlopen(Request(url,headers={"Accept":"application/json"}),timeout=30) as r:print(r.read()[:2300])
+              except Exception as e:print(str(e))
               time.sleep(3)
           PY
