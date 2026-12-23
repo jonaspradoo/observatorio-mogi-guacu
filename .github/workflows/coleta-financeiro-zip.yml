@@ -56,9 +56,17 @@ jobs:
       - name: Baixar ZIP oficial e salvar apenas valores agregados
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
           PYTHONPATH=codigo python -m scripts.collect_financeiro_zip --ano "${TCE_ANO}" --saida "historico/${TCE_DIRETORIO}/resumo_zip.json"
+          status=$?
+          if [[ "${status}" == "78" ]]; then
+            echo "TCE_NAO_DISPONIVEL=1" >> "${GITHUB_ENV}"
+            echo "### TCE-SP ${TCE_ANO}: ZIP ainda não publicado na fonte oficial (HTTP 404)" >> "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          fi
+          exit "${status}"
       - name: Gerar apenas indicadores com conferência automática
+        if: env.TCE_NAO_DISPONIVEL != '1'
         shell: bash
         run: |
           set -euo pipefail
@@ -66,6 +74,7 @@ jobs:
             --ano "${TCE_ANO}" --entrada "historico/${TCE_DIRETORIO}/resumo_zip.json" \
             --saida "historico/${TCE_DIRETORIO}/painel_validado.json"
       - name: Persistir dados na branch separada
+        if: env.TCE_NAO_DISPONIVEL != '1'
         shell: bash
         run: |
           set -euo pipefail
