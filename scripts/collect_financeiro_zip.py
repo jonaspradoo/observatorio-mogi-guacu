@@ -15,6 +15,7 @@ import json
 import unicodedata
 import zipfile
 import time
+import sys
 import ssl
 from collections import defaultdict
 from datetime import datetime
@@ -162,4 +163,11 @@ if __name__ == "__main__":
     parser.add_argument("--ano", type=int, default=2026)
     parser.add_argument("--saida", type=Path, default=None)
     args = parser.parse_args()
-    collect(args.saida, year=args.ano)
+    try:
+        collect(args.saida, year=args.ano)
+    except HTTPError as exc:
+        current = datetime.now(ZoneInfo("America/Sao_Paulo"))
+        if exc.code == 404 and args.ano >= 2027 and args.ano == current.year and current.month <= 3:
+            print(f"TCE-SP: arquivo do exercício {args.ano} ainda indisponível na origem (HTTP 404).", flush=True)
+            sys.exit(78)  # situação esperada no começo do novo exercício; não inventar valores
+        raise
