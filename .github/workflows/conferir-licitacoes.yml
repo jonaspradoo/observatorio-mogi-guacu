@@ -1,0 +1,21 @@
+name: Conferir cobertura de licitações
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  cobertura:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          from scripts.coletar_pncp import *
+          for path in ['publicacao','atualizacao']:
+              url=BASE.replace('publicacao',path)+'?dataInicial=20260101&dataFinal=20261223&codigoModalidadeContratacao=6&cnpj=45301264000113&pagina=1&tamanhoPagina=50'
+              try:
+                  with urlopen(Request(url,headers={'Accept':'application/json'}),timeout=45) as r:
+                      d=json.load(r)
+                      print(path,d['totalPaginas'],len(d['data']),d['data'][0])
+              except Exception as e: print(str(e))
+              time.sleep(3)
+          PY
