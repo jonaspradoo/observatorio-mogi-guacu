@@ -235,7 +235,7 @@ def build(pautas, itens, prior, now, financeiro=None, noticias=None, comparativo
             "",
         ])
     if pncp_rows is None:
-        out.extend(["## PNCP — pregões municipais", "", "_Fonte ainda não disponível._", ""])
+        out.extend(["## PNCP — contratações municipais", "", "_Fonte ainda não disponível._", ""])
     else:
         out.append(render_pncp(pncp_rows, start.isoformat(), today.isoformat(), safe_text))
     out.append(render(comparativo))
@@ -319,7 +319,7 @@ def main():
     noticias = read_items(news_path) if news_path.exists() else None
     monitor_path = args.dados / "monitor_fontes.json"
     monitoramento = json.loads(monitor_path.read_text(encoding="utf-8")) if monitor_path.exists() else None
-    pncp_path = args.dados / "pncp" / "pregoes_eletronicos.json"
+    pncp_path = args.dados / "pncp" / "contratacoes_municipais.json"
     pncp = json.loads(pncp_path.read_text(encoding="utf-8")) if pncp_path.exists() else None
     report, markdown = build(read_items(args.dados / "pautas.json"),
                              read_items(args.dados / "itens_pauta.json"), prior, now, financeiro, noticias, comparativo, monitoramento, pncp)
