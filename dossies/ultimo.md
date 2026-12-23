@@ -2,8 +2,8 @@
 
 **Documento interno de triagem, não autorizado para publicação editorial.**
 
-Gerado: 23/12/2026 06:46 (Brasília)
-ID: 2026-12-23T06-46-44-0300
+Gerado: 23/12/2026 06:48 (Brasília)
+ID: 2026-12-23T06-48-46-0300
 Janela por data da sessão: 2026-12-10 a 2026-12-23
 
 ## Visão do acervo
@@ -19,7 +19,7 @@ Janela por data da sessão: 2026-12-10 a 2026-12-23
 - pautas: 0 novos IDs, 0 alterados, 0 ausentes.
 - itens: 0 novos IDs, 0 alterados, 0 ausentes.
 - noticias: 0 novos IDs, 0 alterados, 0 ausentes.
-- pncp: 253 novos IDs, 0 alterados, 0 ausentes.
+- pncp: 0 novos IDs, 0 alterados, 0 ausentes.
 
 ## Publicações institucionais do período (não equivalem a votação)
 
@@ -121,7 +121,7 @@ _Não somar tipos e não inferir irregularidade; datas e classificações exigem
 
 ## Monitor de atualização das fontes — observação, não acusação
 
-- Data da consulta: 2026-12-22T16:09:18.713847-03:00.
+- Data da consulta: 2026-12-23T06:48:33.405162-03:00.
 - Último mês identificado no ZIP TCE-SP de 2026: **10**.
 - Data de atualização exibida no painel TCE-SP: **2026-11-26**.
 - Alteração do arquivo desde a consulta anterior: **não**.

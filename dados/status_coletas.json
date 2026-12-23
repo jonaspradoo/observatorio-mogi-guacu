@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "diagnostico_de_cobertura_nao_de_integridade_externa",
-  "gerado_em": "2026-12-23T06:46:44.765411-03:00",
+  "gerado_em": "2026-12-23T06:48:46.289758-03:00",
   "fontes": {
     "pncp_2026": {
       "situacao": "verificar_atualizacao",
