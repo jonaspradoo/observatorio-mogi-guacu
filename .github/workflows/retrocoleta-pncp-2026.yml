@@ -67,6 +67,7 @@ jobs:
           print("### Retrocoleta PNCP 2026")
           print(f"Meses concluídos: {p['meses_concluidos']}")
           print(f"Publicações acumuladas: {c['total_registros_historico']}")
+          print(f"Último mês recuperado: {p.get('ultima_janela_concluida', {}).get('inicio', 'não informado')}")
           print("A conclusão da coleta não equivale a todas as contratações existentes.")
           PY
       - name: Publicar somente dados íntegros e progresso consistente
