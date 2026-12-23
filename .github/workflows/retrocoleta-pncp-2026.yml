@@ -80,5 +80,15 @@ jobs:
             dados/pncp/contratacoes_por_orgao_2026.json dados/pncp/retrocoleta_2026.json
           if ! git -C historico diff --cached --quiet; then
             git -C historico commit -m "data: retrocoleta mensal de publicações PNCP de 2026"
-            git -C historico push origin HEAD:dados-coletados
+            for tentativa in 1 2 3; do
+              if git -C historico push origin HEAD:dados-coletados; then
+                break
+              fi
+              if [[ "${tentativa}" == "3" ]]; then
+                echo "Conflito de branch dados-coletados após três tentativas" >&2
+                exit 1
+              fi
+              git -C historico fetch origin dados-coletados
+              git -C historico rebase origin/dados-coletados
+            done
           fi
