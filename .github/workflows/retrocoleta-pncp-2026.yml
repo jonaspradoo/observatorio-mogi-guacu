@@ -8,6 +8,9 @@ on:
   push:
     paths:
       - ".github/workflows/retrocoleta-pncp-2026.yml"
+      - "scripts/publicar_contratacoes_pncp.py"
+      - "scripts/coletar_pncp.py"
+      - "scripts/retrocoleta_pncp_2026.py"
 
 permissions:
   contents: write

@@ -37,6 +37,19 @@ class TceZipTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate(row(11, "texto"))
 
+    def test_tce_timeout_tenta_tres_vezes_sem_gravar(self):
+        from unittest.mock import patch
+        from urllib.error import URLError
+        from pathlib import Path
+        from scripts.collect_financeiro_zip import collect
+
+        with patch("scripts.collect_financeiro_zip.time.sleep") as sleep:
+            with patch("scripts.collect_financeiro_zip.urlopen", side_effect=URLError(TimeoutError("timed out"))) as request:
+                with self.assertRaisesRegex(RuntimeError, "após três tentativas"):
+                    collect(Path("/tmp/tce-not-created-2026.json"))
+        self.assertEqual(request.call_count, 3)
+        self.assertIn(10, [call.args[0] for call in sleep.call_args_list])
+
     def test_bloqueia_arquivo_vazio(self):
         with self.assertRaises(ValueError):
             calculate("")

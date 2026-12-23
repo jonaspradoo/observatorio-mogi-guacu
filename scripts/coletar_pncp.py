@@ -9,6 +9,7 @@ import argparse
 import json
 import re
 import time
+import ssl
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from decimal import Decimal, InvalidOperation
@@ -133,6 +134,15 @@ def request_page(start: date, end: date, page: int, modalidade: int = MODALIDADE
                 raise RuntimeError("PNCP limitou acesso por mais de 120 segundos; abortando") from None
             print(f"PNCP HTTP 429: respeitando espera de {wait}s", flush=True)
             time.sleep(max(10, wait))
+        except (URLError, TimeoutError, ConnectionError) as exc:
+            reason = getattr(exc, "reason", exc)
+            if isinstance(reason, ssl.SSLError):
+                raise RuntimeError("PNCP: falha TLS/certificado; validação de certificado preservada") from exc
+            if attempt == 2:
+                raise RuntimeError("PNCP: falha transitória de rede após três tentativas") from exc
+            wait = 10 * (attempt + 1)
+            print(f"PNCP: falha de rede; nova tentativa em {wait}s", flush=True)
+            time.sleep(wait)
     raise RuntimeError("PNCP indisponível após tentativas limitadas")
 
 

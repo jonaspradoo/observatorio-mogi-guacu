@@ -6,10 +6,18 @@ BASE = "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao"
 
 
 def validate(payload):
-    if not isinstance(payload, dict) or payload.get("schema") != 1 or payload.get("status") != "piloto_modalidade_6_nao_publicar":
+    if not isinstance(payload, dict) or payload.get("schema") != 1:
         raise ValueError("Arquivo PNCP em formato ou status inesperado")
-    if payload.get("fonte") != BASE or payload.get("municipio_ibge") != 3530706 or payload.get("modalidade_id") != 6:
+    piloto = payload.get("status") == "piloto_modalidade_6_nao_publicar"
+    amplo = payload.get("status") == "catalogo_municipal_experimental"
+    if not piloto and not amplo:
+        raise ValueError("Catálogo PNCP desconhecido")
+    if payload.get("fonte") != BASE or payload.get("municipio_ibge") != 3530706:
         raise ValueError("Fonte ou filtro municipal PNCP inesperado")
+    if piloto and payload.get("modalidade_id") != 6:
+        raise ValueError("Modalidade piloto incompatível")
+    if amplo and payload.get("modalidades_consultadas") != list(range(1, 14)):
+        raise ValueError("Coleta ampliada PNCP sem todas as modalidades")
     rows = payload.get("registros")
     if not isinstance(rows, list):
         raise ValueError("Registros PNCP não são uma lista")
@@ -33,9 +41,9 @@ def validate(payload):
 def render(rows, since, until, clean):
     current = [r for r in rows if since <= r["publicado_em"] <= until]
     current.sort(key=lambda r: (r["publicado_em"], r["id"]), reverse=True)
-    lines = ["## PNCP — pregões eletrônicos municipais publicados", ""]
+    lines = ["## PNCP — contratações municipais publicadas", ""]
     lines.append(f"Registros encontrados com publicação entre {since} e {until}: **{len(current)}**.")
-    lines.append("_Somente modalidade 6 e órgãos municipais; não representa todas as licitações._")
+    lines.append("_Fonte PNCP com cobertura parcial nas janelas coletadas; não representa todas as licitações._")
     lines.append("")
     if not current:
         lines.append("_Nenhum registro deste recorte no histórico. Não significa ausência de licitações._")

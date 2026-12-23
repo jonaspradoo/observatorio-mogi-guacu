@@ -50,6 +50,32 @@ class PncpTests(unittest.TestCase):
         row["orgaoEntidade"]["esferaId"] = "N"
         self.assertIsNone(normalize(row))
 
+    def test_timeout_de_rede_repassa_apos_3_tentativas(self):
+        from scripts.coletar_pncp import request_page
+        from unittest.mock import patch
+        from urllib.error import URLError
+        from datetime import date
+
+        with patch("scripts.coletar_pncp.time.sleep") as sleep:
+            with patch("scripts.coletar_pncp.urlopen", side_effect=URLError(TimeoutError("timed out"))) as urlopen:
+                with self.assertRaisesRegex(RuntimeError, "falha transitória de rede"):
+                    request_page(date(2026, 12, 1), date(2026, 12, 2), 1)
+        self.assertEqual(urlopen.call_count, 3)
+        self.assertIn(10, [call.args[0] for call in sleep.call_args_list])
+
+    def test_certificado_tls_nao_e_ignorado(self):
+        import ssl
+        from scripts.coletar_pncp import request_page
+        from unittest.mock import patch
+        from urllib.error import URLError
+        from datetime import date
+
+        with patch("scripts.coletar_pncp.time.sleep"):
+            with patch("scripts.coletar_pncp.urlopen", side_effect=URLError(ssl.SSLCertVerificationError("hostname mismatch"))) as opener:
+                with self.assertRaisesRegex(RuntimeError, "TLS"):
+                    request_page(date(2026, 12, 1), date(2026, 12, 2), 1)
+        self.assertEqual(opener.call_count, 1)
+
     def test_limite_http_429_aguarda_e_tenta_novamente(self):
         from scripts.coletar_pncp import request_page
         from unittest.mock import patch

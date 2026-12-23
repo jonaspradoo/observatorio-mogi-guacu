@@ -47,7 +47,7 @@ export function validarContratacoes(dados: unknown, slug: string): ResumoContrat
     const seen = new Set<string>();
     for (const item of rows) {
       if (!objeto(item) || typeof item.id !== "string" ||
-          !new RegExp("^" + cnpj + "-1-\\d{1,10}/2026$").test(item.id) ||
+          !new RegExp("^" + cnpj + "-\\d-\\d{1,10}/\\d{4}$").test(item.id) ||
           seen.has(item.id) || item.cnpj_orgao !== cnpj ||
           typeof item.publicado_em !== "string" ||
           !/^2026-\d{2}-\d{2}$/.test(item.publicado_em) ||
@@ -57,9 +57,11 @@ export function validarContratacoes(dados: unknown, slug: string): ResumoContrat
           typeof item.modalidade !== "string" ||
           typeof item.situacao !== "string" ||
           typeof item.url !== "string" ||
-          !new RegExp("^https://pncp\\.gov\\.br/app/editais/" + cnpj + "/2026/\\d+$").test(item.url) ||
+          !new RegExp("^https://pncp\\.gov\\.br/app/editais/" + cnpj + "/\\d{4}/\\d+$").test(item.url) ||
           !(item.valor_estimado === null ||
             (typeof item.valor_estimado === "string" && /^\d+(?:\.\d+)?$/.test(item.valor_estimado)))) return null;
+      const controlYear = item.id.split('/')[1];
+      if (!item.url.includes('/' + controlYear + '/')) return null;
       seen.add(item.id);
     }
   }

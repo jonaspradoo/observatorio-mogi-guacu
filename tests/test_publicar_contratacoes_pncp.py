@@ -35,6 +35,23 @@ class Tests(unittest.TestCase):
         self.assertEqual(data["orgaos"]["prefeitura"], [])
         self.assertEqual(data["orgaos"]["hospital-municipal"][0]["valor_estimado"], "0.0")
 
+    def test_controle_pncp_com_digito_variavel(self):
+        data = fixture()
+        data["registros"][0]["id"] = "59015438000196-2-000171/2026"
+        self.assertEqual(len(normalize(data)["orgaos"]["hospital-municipal"]), 1)
+
+    def test_ano_do_controle_pode_ser_anterior_a_publicacao(self):
+        data = fixture()
+        data["registros"][0]["id"] = "59015438000196-1-000171/2025"
+        data["registros"][0]["url_documental"] = "https://pncp.gov.br/app/editais/59015438000196/2025/171"
+        self.assertEqual(len(normalize(data)["orgaos"]["hospital-municipal"]), 1)
+
+    def test_ano_do_link_deve_corresponder_ao_controle(self):
+        data = fixture()
+        data["registros"][0]["id"] = "59015438000196-1-000171/2025"
+        with self.assertRaisesRegex(ValueError, "Link documental"):
+            normalize(data)
+
     def test_outro_ano_rejeitado(self):
         data = fixture()
         data["registros"][0]["publicado_em"] = "2025-11-25"
