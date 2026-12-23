@@ -1,10 +1,6 @@
 name: Piloto PNCP e Diário Oficial — sem publicação
 
 on:
-  push:
-    paths:
-      - ".github/workflows/piloto-pncp-diario.yml"
-      - "scripts/coletar_pncp.py"
   workflow_dispatch:
 
 permissions:
