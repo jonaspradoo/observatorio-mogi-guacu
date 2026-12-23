@@ -313,3 +313,17 @@ h1, h2, h3, p { margin-top: 0; }
 @media(max-width:600px){.mg-item ul{columns:1}.mg-tabs button{font-size:14px}.mg-profile{padding:15px}}
 
 .mg-stats>div{display:flex;flex-direction:column-reverse;justify-content:end}
+
+.mg-topics{margin:24px 0;padding:clamp(16px,3vw,30px);background:#fff;border:1px solid #d5dae1;border-radius:18px}
+.mg-topics h3{font-size:clamp(23px,3vw,32px);line-height:1.1;letter-spacing:-.035em;font-weight:800}
+.mg-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin:16px -8px 8px}
+.mg-bars button{display:grid;grid-template-columns:1fr auto 58px;align-items:center;gap:8px;text-align:left;padding:10px 8px;line-height:1.2;border-radius:10px;font-size:15px}
+.mg-bars strong{font-size:21px}
+.mg-bars small{text-align:right;font-weight:400}
+.mg-bars i{display:block;height:6px;border-radius:5px;background:#e2e7f3;grid-column:1/-1}
+.mg-bars i i{background:#254cd2;min-width:2px}
+.mg-bars button:hover{background:#f3f6fc}
+.mg-bars button[aria-pressed=true]{background:#e8f47b}
+.mg-all{color:#2347bd;text-decoration:underline;padding:10px 0}
+.mg-topics details{border-top:1px solid #d5dae1;margin-top:12px;padding-top:14px;font-size:15px}
+@media(max-width:760px){.mg-bars{grid-template-columns:1fr}}
