@@ -40,6 +40,26 @@ class TestPublicacaoFinanceira(unittest.TestCase):
         self.assertEqual(result["orgaos"]["prefeitura"]["eventos"]["Valor Pago"]["valor_reais"], "300.75")
         self.assertNotIn("Anulação", result["orgaos"]["prefeitura"]["eventos"])
 
+    def test_exercicio_2027_validado_separadamente(self):
+        source = sample(months=1)
+        source["exercicio"] = 2027
+        source["fonte"] = source["fonte"].replace("2026.zip", "2027.zip")
+        valid = validate(
+            source,
+            now=datetime(2027, 1, 15, tzinfo=ZoneInfo("America/Sao_Paulo")),
+            year=2027,
+        )
+        self.assertEqual(valid["ano"], 2027)
+        self.assertTrue(valid["fonte"].endswith("2027.zip"))
+
+    def test_impede_dados_2026_serem_publicados_como_2027(self):
+        with self.assertRaisesRegex(ValueError, "Origem"):
+            validate(
+                sample(months=1),
+                now=datetime(2027, 1, 15, tzinfo=ZoneInfo("America/Sao_Paulo")),
+                year=2027,
+            )
+
     def test_contagem_divergente_bloqueia(self):
         data = sample()
         data["quantidade_registros"] += 1

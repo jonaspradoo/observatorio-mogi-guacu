@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: dados-coletados-escrita
+  group: dados-pncp
   cancel-in-progress: false
 
 jobs:

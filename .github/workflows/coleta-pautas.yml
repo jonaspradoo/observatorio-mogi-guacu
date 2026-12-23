@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: dados-coletados-escrita
+  group: dados-pautas
   cancel-in-progress: false
 
 jobs:
@@ -92,6 +92,16 @@ jobs:
             echo "Nenhum dado novo. Nenhum commit necessário."
           else
             git -C historico commit -m "data: atualizar pautas oficiais"
-            git -C historico push origin HEAD:dados-coletados
+            for tentativa in 1 2 3; do
+              if git -C historico push origin HEAD:dados-coletados; then
+                break
+              fi
+              if [[ "${tentativa}" == "3" ]]; then
+                echo "Falha ao gravar branch de dados após três tentativas" >&2
+                exit 1
+              fi
+              git -C historico fetch origin dados-coletados
+              git -C historico rebase origin/dados-coletados
+            done
             echo "Histórico atualizado na branch dados-coletados."
           fi

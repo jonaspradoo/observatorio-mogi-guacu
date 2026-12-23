@@ -21,7 +21,7 @@ DEFAULT = Path(__file__).resolve().parents[1] / "dados/pncp/contratacoes_municip
 
 
 def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODALIDADES):
-    if end < start or (end - start).days > 30 or start.year != 2026 or end.year != 2026:
+    if end < start or (end - start).days > 30 or start.year != end.year or start.year < 2026:
         raise ValueError("Janela inválida: até 31 dias")
     if end > datetime.now(ZoneInfo("America/Sao_Paulo")).date():
         raise ValueError("Janela inclui data futura")
@@ -68,7 +68,8 @@ def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODAL
         })
     old = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
     if old and (old.get("schema") != 1 or old.get("status") != "catalogo_municipal_experimental"
-                or old.get("municipio_ibge") != MUNICIPIO):
+                or old.get("municipio_ibge") != MUNICIPIO
+                or old.get("ano_publicacao", start.year) != start.year):
         raise ValueError("Histórico incompatível; não sobrescrever")
     merged = {r["id"]: r for r in old.get("registros", [])}
     merged.update(collected)
@@ -82,6 +83,7 @@ def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODAL
         "schema": 1,
         "status": "catalogo_municipal_experimental",
         "fonte": BASE, "municipio_ibge": MUNICIPIO,
+        "ano_publicacao": start.year,
         "modalidades_consultadas": list(MODALIDADES),
         "janela_ultima_consulta": {"inicio": start.isoformat(), "fim": end.isoformat()},
         "registros_ultima_consulta": len(collected),
@@ -123,4 +125,4 @@ if __name__ == "__main__":
     if options.inicio:
         collect_all(options.inicio, options.fim, options.saida)
     else:
-        collect_all(today - timedelta(days=options.dias-1), today, options.saida)
+        collect_all(max(date(today.year, 1, 1), today - timedelta(days=options.dias-1)), today, options.saida)

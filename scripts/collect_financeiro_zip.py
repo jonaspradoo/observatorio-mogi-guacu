@@ -15,9 +15,11 @@ import json
 import unicodedata
 import zipfile
 import time
+import sys
 import ssl
 from collections import defaultdict
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from decimal import Decimal
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -92,7 +94,7 @@ def aggregate(reader, year: int = EXPECTED_YEAR):
 
 
 def collect(output: Path | None = None, year: int = EXPECTED_YEAR) -> Path:
-    if type(year) is not int or not 2024 <= year <= 2026:
+    if type(year) is not int or not 2024 <= year <= datetime.now(ZoneInfo('America/Sao_Paulo')).year:
         raise ValueError("Exercício não permitido; somente 2024–2026")
     source = SOURCE_TEMPLATE.format(year=year)
     if output is None:
@@ -158,7 +160,14 @@ def collect(output: Path | None = None, year: int = EXPECTED_YEAR) -> Path:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--ano", type=int, default=2026, choices=(2024, 2025, 2026))
+    parser.add_argument("--ano", type=int, default=2026)
     parser.add_argument("--saida", type=Path, default=None)
     args = parser.parse_args()
-    collect(args.saida, year=args.ano)
+    try:
+        collect(args.saida, year=args.ano)
+    except HTTPError as exc:
+        current = datetime.now(ZoneInfo("America/Sao_Paulo"))
+        if exc.code == 404 and args.ano >= 2027 and args.ano == current.year and current.month <= 3:
+            print(f"TCE-SP: arquivo do exercício {args.ano} ainda indisponível na origem (HTTP 404).", flush=True)
+            sys.exit(78)  # situação esperada no começo do novo exercício; não inventar valores
+        raise

@@ -25,7 +25,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: dados-coletados-escrita
+  group: dados-pncp
   cancel-in-progress: false
 
 jobs:
@@ -51,6 +51,29 @@ jobs:
           python -m unittest discover -s tests -p 'test_coletar_pncp.py' -v
           python -m unittest discover -s tests -p 'test_coletar_pncp_amplo.py' -v
           python -m unittest discover -s tests -p 'test_publicar_contratacoes_pncp.py' -v
+      - name: Definir exercício e arquivos separados
+        shell: bash
+        env:
+          HIST_INICIO: ${{ inputs.inicio }}
+        run: |
+          set -euo pipefail
+          atual="$(TZ=America/Sao_Paulo date +%Y)"
+          if [[ -n "${HIST_INICIO}" ]]; then
+            ano="${HIST_INICIO:0:4}"
+          else
+            ano="${atual}"
+          fi
+          if ! [[ "${ano}" =~ ^[0-9]{4}$ ]] || (( ano < 2026 || ano > atual )); then
+            echo "Exercício PNCP inválido" >&2
+            exit 1
+          fi
+          if [[ "${ano}" == "2026" ]]; then
+            echo "CAT_PATH=dados/pncp/contratacoes_municipais.json" >> "${GITHUB_ENV}"
+            echo "PUBLIC_PATH=dados/pncp/contratacoes_por_orgao_2026.json" >> "${GITHUB_ENV}"
+          else
+            echo "CAT_PATH=dados/pncp/${ano}/contratacoes_municipais.json" >> "${GITHUB_ENV}"
+            echo "PUBLIC_PATH=dados/pncp/${ano}/contratacoes_por_orgao.json" >> "${GITHUB_ENV}"
+          fi
       - name: Coletar modalidades e órgãos municipais
         shell: bash
         env:
@@ -65,25 +88,25 @@ jobs:
             fi
             PYTHONPATH=codigo python -m scripts.coletar_pncp_amplo \
               --inicio "${HIST_INICIO}" --fim "${HIST_FIM}" \
-              --saida historico/dados/pncp/contratacoes_municipais.json
+              --saida "historico/${CAT_PATH}"
           else
             PYTHONPATH=codigo python -m scripts.coletar_pncp_amplo --dias 14 \
-              --saida historico/dados/pncp/contratacoes_municipais.json
+              --saida "historico/${CAT_PATH}"
           fi
       - name: Validar e separar registros de Prefeitura e Hospital
         shell: bash
         run: |
           set -euo pipefail
           PYTHONPATH=codigo python -m scripts.publicar_contratacoes_pncp \
-            --entrada historico/dados/pncp/contratacoes_municipais.json \
-            --saida historico/dados/pncp/contratacoes_por_orgao_2026.json
+            --entrada "historico/${CAT_PATH}" \
+            --saida "historico/${PUBLIC_PATH}"
       - name: Gravar somente catálogo completo e verificado
         shell: bash
         run: |
           set -euo pipefail
           git -C historico config user.name "observatorio-mg-bot"
           git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C historico add dados/pncp/contratacoes_municipais.json dados/pncp/contratacoes_por_orgao_2026.json
+          git -C historico add "${CAT_PATH}" "${PUBLIC_PATH}"
           if ! git -C historico diff --cached --quiet; then
             git -C historico commit -m "data: catalogo de contratações municipais PNCP 2026"
             git -C historico push origin HEAD:dados-coletados
