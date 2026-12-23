@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "ano": 2026,
+  "meses_concluidos": [
+    11
+  ],
+  "ultima_janela_concluida": {
+    "inicio": "2026-11-01",
+    "fim": "2026-11-30",
+    "registros_municipais": 54
+  }
+}

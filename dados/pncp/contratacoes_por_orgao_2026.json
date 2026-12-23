@@ -5,12 +5,221 @@
   "municipio_ibge": 3530706,
   "fonte": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
   "ultima_janela": {
-    "inicio": "2026-04-01",
-    "fim": "2026-04-30"
+    "inicio": "2026-11-01",
+    "fim": "2026-11-30"
   },
   "limites": "Lista parcial de publicações PNCP registradas nas janelas coletadas. Não é lista exaustiva, contrato assinado ou pagamento.",
   "orgaos": {
     "prefeitura": [
+      {
+        "id": "45301264000113-1-000367/2026",
+        "publicado_em": "2026-11-30",
+        "objeto": "CONTROLE/REMOÇÃO DE ABELHAS E AFINS.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "5110.0",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/367"
+      },
+      {
+        "id": "45301264000113-1-000366/2026",
+        "publicado_em": "2026-11-27",
+        "objeto": "Contratação Direta por Inexigibilidade de Licitação – Pagamento de Taxas de Inscrição de Atletas e  Serviços de Arbitragem – Final do Campeonato Brasileiro de Xadrez para Deficientes Visuais – FBXDV.",
+        "modalidade": "Inexigibilidade",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "33920.0",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/366"
+      },
+      {
+        "id": "45301264000113-1-000365/2026",
+        "publicado_em": "2026-11-27",
+        "objeto": "Serviço de Manutenção em câmara fria na Secretaria de Educação",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "13633.33",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/365"
+      },
+      {
+        "id": "45301264000113-1-000364/2026",
+        "publicado_em": "2026-11-26",
+        "objeto": "Aquisição de 07 (sete) conjuntos completos de Equipamentos de Proteção Individual (EPIs) de\r\nMergulho Autônomo para atendimento operacional nas missões de busca, salvamento, resgate\r\ne recuperação de vítimas e bens em corpos d'água em Mogi Guaçu e região.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "32251.59",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/364"
+      },
+      {
+        "id": "45301264000113-1-000363/2026",
+        "publicado_em": "2026-11-23",
+        "objeto": "DISPENSA DE LICITAÇÃO - Contratação de empresa especializada para fornecimento,confecção e instalação de revestimentos decorativos em tecido tipo \"Lycra\" tencionada, em formato de \"asa delta\", para ambientação do Parque da Família, localizado no município de Mogi Guaçu – SP.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "9800.0",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/363"
+      },
+      {
+        "id": "45301264000113-1-000362/2026",
+        "publicado_em": "2026-11-23",
+        "objeto": "REFORMA DA PISCINA DO CENTRO ESPORTIVO WALDEMAR FERRARI",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "122860.65",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/362"
+      },
+      {
+        "id": "45301264000113-1-000361/2026",
+        "publicado_em": "2026-11-19",
+        "objeto": "CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS DE INSTALAÇÃO DE SISTEMA DE CONTROLE DE ACESSO DE FECHADURA ELÉTRICA/ELETRÔNICA COM FORNECIMENTO DE MATERIAIS E MÃO DE OBRA.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "2183.49",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/361"
+      },
+      {
+        "id": "45301264000113-1-000360/2026",
+        "publicado_em": "2026-11-19",
+        "objeto": "Contratação de empresa especializada para PRESTAÇÃO DE SERVIÇOS COM FORNECIMENTO E PLANTIO DE 1760M² DE GRAMA TIPO “ESMERALDA” (em placas).",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "28864.0",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/360"
+      },
+      {
+        "id": "45301264000113-1-000359/2026",
+        "publicado_em": "2026-11-18",
+        "objeto": "CONTRATAÇÃO DE EMPRESA PARA A PRESTAÇÃO DE SERVIÇOS TÉCNICOS SIOPE",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "22050.0",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/359"
+      },
+      {
+        "id": "45301264000113-1-000358/2026",
+        "publicado_em": "2026-11-18",
+        "objeto": "EDITAL DE CHAMAMENTO PÚBLICO Nº STI/01/2026 CREDENCIAMENTO PARA HOMOLOGAÇÃO TÉCNICA DE INTEGRAÇÃO DE SOLUÇÕES TECNOLÓGICAS, CÂMERAS, SENSORES, DISPOSITIVOS IOT E PLATAFORMAS DIGITAIS AOS SISTEMAS MUNICIPAIS DE MOGI GUAÇU",
+        "modalidade": "Credenciamento",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "0.0",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/358"
+      },
+      {
+        "id": "45301264000113-1-000357/2026",
+        "publicado_em": "2026-11-16",
+        "objeto": "Aquisição e instalação de PLAYGROUNDS em módulos de uso contínuo e permanente, nas quantidades e especificações estabelecidas no ANEXO I – TERMO DE REFERÊNCIA.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Suspensa",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "0.0",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/357"
+      },
+      {
+        "id": "45301264000113-1-000356/2026",
+        "publicado_em": "2026-11-16",
+        "objeto": "Execução de calçada em concreto armado na Rua José de Oliveira, Parque Real Guaçu.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "129031.89",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/356"
+      },
+      {
+        "id": "45301264000113-1-000355/2026",
+        "publicado_em": "2026-11-12",
+        "objeto": "Contratação de empresa especializada em engenharia para a execução de obras e serviços de implantação de faixas de desaceleração e dispositivos viários nas Avenidas Brasil, Presidente Tancredo de Almeida Neves, Padre Jaime e Trabalhadores, no Município de Mogi Guaçu – SP.",
+        "modalidade": "Concorrência - Eletrônica",
+        "situacao": "Suspensa",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "753328.27",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/355"
+      },
+      {
+        "id": "45301264000113-1-000354/2026",
+        "publicado_em": "2026-11-12",
+        "objeto": "Contratação de empresa especializada para locação 145 (cento e quarenta e cinco) Coletores de Ponto com reconhecimento facial e biométrico, com fonte de alimentação e nobreak, softwares de gestão de ponto (100% Web em cloud computing), incluindo instalação, configuração, implantação, manutenção, suporte técnico e treinamento, com integração com o sistema de folha de pagamento.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Suspensa",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "0.0",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/354"
+      },
+      {
+        "id": "45301264000113-1-000353/2026",
+        "publicado_em": "2026-11-12",
+        "objeto": "Contratação de empresa especializada para o fornecimento parcelado, conforme demanda, de gêneros alimentícios destinados ao atendimento dos Programas e Projetos da Secretaria Municipal de Assistência Social, conforme especificações, condições e quantitativos descritos no Anexo I – Termo de Referência.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "141635.0",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/353"
+      },
+      {
+        "id": "45301264000113-1-000352/2026",
+        "publicado_em": "2026-11-12",
+        "objeto": "CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS DE LIMPEZA E HIGIENIZAÇÃO DE APARELHOS DE AR-CONDICIONADO DO GABINETE DO PREFEITO.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "1227.0",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/352"
+      },
+      {
+        "id": "45301264000113-1-000351/2026",
+        "publicado_em": "2026-11-09",
+        "objeto": "Aquisição de materiais de expediente, destinados ao atendimento das necessidades\r\nadministrativas desta secretaria.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "9328.6",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/351"
+      },
+      {
+        "id": "45301264000113-1-000350/2026",
+        "publicado_em": "2026-11-04",
+        "objeto": "Aquisição de materiais médico-veterinários, destinados à estruturação e adequação da unidade operacional da Secretaria Municipal de Bem-Estar e Defesa Animal do Município de Mogi Guaçu.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "7789.93",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/350"
+      },
+      {
+        "id": "45301264000113-1-000349/2026",
+        "publicado_em": "2026-11-04",
+        "objeto": "Aquisição complementar e temporária de 3.087 kg de ração para cães adultos, destinada à alimentação dos animais acolhidos, resgatados, assistidos ou mantidos sob responsabilidade da Secretaria Municipal de Bem-Estar e Defesa Animal.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "MUNICIPIO DE MOGI-GUACU",
+        "cnpj_orgao": "45301264000113",
+        "valor_estimado": "20158.11",
+        "url": "https://pncp.gov.br/app/editais/45301264000113/2026/349"
+      },
       {
         "id": "45301264000113-1-000142/2026",
         "publicado_em": "2026-04-30",
