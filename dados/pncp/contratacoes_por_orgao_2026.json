@@ -5,8 +5,8 @@
   "municipio_ibge": 3530706,
   "fonte": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
   "ultima_janela": {
-    "inicio": "2026-06-01",
-    "fim": "2026-06-30"
+    "inicio": "2026-05-01",
+    "fim": "2026-05-31"
   },
   "limites": "Lista parcial de publicações PNCP registradas nas janelas coletadas. Não é lista exaustiva, contrato assinado ou pagamento.",
   "orgaos": {
@@ -1133,6 +1133,171 @@
         "cnpj_orgao": "59015438000196",
         "valor_estimado": "55626.4",
         "url": "https://pncp.gov.br/app/editais/59015438000196/2026/74"
+      },
+      {
+        "id": "59015438000196-1-000073/2026",
+        "publicado_em": "2026-05-22",
+        "objeto": "AQUISIÇÃO DE MATERIAIS ELÉTRICOS PARA ADEQUAÇÕES, MANUTENÇÃO E MELHORIAS NAS INSTALAÇÕES DO HOSPITAL MUNICIPAL DR. TABAJARA RAMOS, UPA STA MARTA E PPA JD NOVO.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "10644.91",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/73"
+      },
+      {
+        "id": "59015438000196-1-000072/2026",
+        "publicado_em": "2026-05-22",
+        "objeto": "Aquisição de bobina de papel para aparelho de Eletrocardiograma através de dispensa licitação motivado pelo aumento súbito de consumo do material, uma vez que foram comprados novos equipamentos que utilizam a bobina que até então era pouco utilizada, vale a pena frisar que o material restou fracassado no processo licitatório 2025/87.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "4425.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/72"
+      },
+      {
+        "id": "59015438000196-1-000071/2026",
+        "publicado_em": "2026-05-21",
+        "objeto": "Aquisição de torneiras para cafeteiras industrias e Reposição de Estoque- Em substituição dos rodizios que estão quebrados.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "2420.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/71"
+      },
+      {
+        "id": "59015438000196-1-000070/2026",
+        "publicado_em": "2026-05-18",
+        "objeto": "Registro de preços para o fornecimento parcelado de Solução Parenteral para uso no Hospital Municipal Dr. Tabajara Ramos e Unidades de Pronto Atendimento",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "237445.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/70"
+      },
+      {
+        "id": "59015438000196-1-000069/2026",
+        "publicado_em": "2026-05-18",
+        "objeto": "Registro de Preços para eventual aquisição parcelada de contraste para o abastecimento do Hospital Municipal Dr. Tabajara Ramos.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "1386400.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/69"
+      },
+      {
+        "id": "59015438000196-1-000068/2026",
+        "publicado_em": "2026-05-18",
+        "objeto": "Contatação de empresa especializada para manutenção preventiva e corretiva no sistema de monitoramento controle de acesso.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "32149.2",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/68"
+      },
+      {
+        "id": "59015438000196-1-000067/2026",
+        "publicado_em": "2026-05-11",
+        "objeto": "Reposição de Estoque- Aguardando Abertura do PL Nº 55 com abertura no dia 27/04/2026",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "46820.5",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/67"
+      },
+      {
+        "id": "59015438000196-1-000066/2026",
+        "publicado_em": "2026-05-08",
+        "objeto": "Registro de Preços para aquisição parcelada de medicamentos oncológicos para atender a demanda do Hospital Municipal Dr. Tabajara Ramos por um período de 12 (doze) meses.",
+        "modalidade": "Pregão - Eletrônico",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "5992900.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/66"
+      },
+      {
+        "id": "59015438000196-1-000065/2026",
+        "publicado_em": "2026-05-08",
+        "objeto": "Aquisição de periféricos necessarios para reposição de estoque do setor de Centro de Processamento de dados do Hospital Municipal Dr Tabajara Ramos, por um período de 12 (doze) meses",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "27968.8",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/65"
+      },
+      {
+        "id": "59015438000196-1-000064/2026",
+        "publicado_em": "2026-05-06",
+        "objeto": "AQUISIÇÃO EM PARCELA ÚNICA DOS MATERIAIS DESTINADOS À RECOMPOSIÇÃO DOS VIDROS E ADEQUAÇÃO ESTRUTURAL DOS AMBIENTES AFETADOS, DO SETOR DE FISIOTERAPIA DO HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "11151.76",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/64"
+      },
+      {
+        "id": "59015438000196-1-000063/2026",
+        "publicado_em": "2026-05-06",
+        "objeto": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA MANUTENÇÃO CORRETIVA DE CADEIRAS DE RODAS E POLTRONAS DE ACOMPANHANTES PERTENCENTES AO HOSPITAL MUNICIPAL Dr. TABAJARA RAMOS, UPA STA MARTA E PPA JD NOVO.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "7828.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/63"
+      },
+      {
+        "id": "59015438000196-1-000061/2026",
+        "publicado_em": "2026-05-04",
+        "objeto": "Aquisição de materiais permanentes destinados a complementação de itens para a reabertura da UTI do Hospital Municipal Dr. Tabajara Ramos.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "21232.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/61"
+      },
+      {
+        "id": "59015438000196-1-000060/2026",
+        "publicado_em": "2026-05-04",
+        "objeto": "Aquisição, em parcela única, de materiais de custeio de Fisioterapia para abastecimento dos setores assistenciais situados nas dependências do HMTR e UPAS.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "16850.14",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/60"
+      },
+      {
+        "id": "59015438000196-1-000059/2026",
+        "publicado_em": "2026-05-04",
+        "objeto": "AQUISIÇÃO DE MATERIAIS PARA REPARO E CONSTRUÇÃO DE NOVO ENCANAMENTO DE ESGOTO DO SETOR LABORATÓRIO - URINÁLISE, DO HOSPITAL MUNICIPAL DR. TABAJARA RAMOS.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "1086.64",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/59"
+      },
+      {
+        "id": "59015438000196-1-000058/2026",
+        "publicado_em": "2026-05-04",
+        "objeto": "Aquisição de Capa reforçada de Processo Licitatório, em parcela única, para reposição de estoque do Setor de Compras e Licitações.",
+        "modalidade": "Dispensa",
+        "situacao": "Divulgada no PNCP",
+        "orgao": "HOSPITAL MUNICIPAL DR. TABAJARA RAMOS",
+        "cnpj_orgao": "59015438000196",
+        "valor_estimado": "2625.0",
+        "url": "https://pncp.gov.br/app/editais/59015438000196/2026/58"
       }
     ]
   }
