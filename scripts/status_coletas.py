@@ -32,12 +32,22 @@ def summarize(root: Path, now: datetime | None = None):
         window = pncp.get("janela_ultima_consulta") or {}
         end = window.get("fim")
         lag = (now.date() - date.fromisoformat(end)).days if isinstance(end, str) else None
+        last_retro = (retro.get("ultima_janela_concluida") or {}) if isinstance(retro, dict) else {}
+        historica = window.get("inicio") == last_retro.get("inicio") and end == last_retro.get("fim")
+        situacao = ("janela_historica_consultada" if historica else
+                    "recente" if lag is not None and 0 <= lag <= 7 else
+                    "verificar_atualizacao")
+        rows = pncp.get("registros", [])
+        ultima_publicacao = max((r.get("publicado_em", "") for r in rows), default=None) if isinstance(rows, list) else None
         results["pncp_2026"] = {
-            "situacao": "recente" if lag is not None and 0 <= lag <= 7 else "verificar_atualizacao",
+            "situacao": situacao,
             "ultima_janela": window,
+            "ultima_publicacao_no_acervo": ultima_publicacao,
             "registros_armazenados": pncp.get("total_registros_historico"),
             "dias_desde_fim_da_janela": lag,
-            "aviso": "Cobertura parcial das datas consultadas; não indica ausência de licitações.",
+            "aviso": ("A última operação foi retrocoleta histórica; não inferir que a coleta recente esteja atrasada."
+                     if historica else
+                     "Cobertura parcial das datas consultadas; não indica ausência de licitações."),
         }
     else:
         results["pncp_2026"] = {"situacao": "sem_snapshot"}
