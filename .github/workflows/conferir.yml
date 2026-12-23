@@ -7,10 +7,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install playwright && python -m playwright install chromium --only-shell
+      - run: pip install requests
       - run: python scripts/conferir.py
-  guia:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: npm ci --no-audit --no-fund && cat node_modules/next/dist/docs/01-app/01-getting-started/*server-and-client-components*md
