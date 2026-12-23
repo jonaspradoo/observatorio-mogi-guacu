@@ -1,21 +1,19 @@
+import Mandatos from "@/components/mandatos";
 import Link from "next/link";
 import { orgaos } from "@/lib/orgaos";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import ContadorSubsidios from "@/components/contador-subsidios";
 
-const chamadas: Record<string, { pergunta: string; acao: string; numero: string }> = {
+const chamadas: Record<string, { pergunta: string; acao: string }> = {
   prefeitura: {
-    numero: "01",
     pergunta: "Para onde vai o dinheiro da Prefeitura?",
     acao: "Ver gastos e contratações",
   },
   "hospital-municipal": {
-    numero: "02",
     pergunta: "O que o Hospital está comprando?",
     acao: "Acompanhar o Hospital",
   },
   "camara-municipal": {
-    numero: "03",
     pergunta: "O que acontece na Câmara?",
     acao: "Ver pautas e projetos",
   },
@@ -41,8 +39,8 @@ export default function Home() {
               O que a Prefeitura gasta, o que o Hospital contrata e o que a Câmara faz.
               Tudo explicado para quem vive aqui.
             </p>
-            <a className="citizen-hero-link" href="#comece">
-              Comece a explorar <span aria-hidden="true">↘</span>
+            <a className="citizen-hero-link" href="#vereadores">
+              Ver os 13 vereadores <span aria-hidden="true">↘</span>
             </a>
           </div>
         </section>
@@ -51,12 +49,13 @@ export default function Home() {
           <ContadorSubsidios />
         </div>
 
+        <Mandatos />
         <section className="citizen-entry" id="comece" aria-labelledby="inicio-exploracao">
           <div className="container">
-            <p className="citizen-section-kicker">Comece por aqui</p>
+            <p className="citizen-section-kicker">Outras consultas</p>
             <div className="citizen-section-heading">
-              <h2 id="inicio-exploracao">O que você quer descobrir?</h2>
-              <p>Não precisa entender de política. Escolha uma pergunta e veja os dados.</p>
+              <h2 id="inicio-exploracao">Explore os órgãos municipais</h2>
+
             </div>
             <div className="citizen-agency-grid" id="orgaos">
               {orgaos.map((orgao, index) => {
@@ -73,7 +72,7 @@ export default function Home() {
                       />
                     </span>
                     <span className="citizen-agency-body">
-                      <span className="citizen-agency-label">{chamada.numero} / {orgao.nome}</span>
+                      <span className="citizen-agency-label">{orgao.nome}</span>
                       <span className="citizen-agency-question">{chamada.pergunta}</span>
                       <span className="citizen-agency-link">
                         {chamada.acao} <span aria-hidden="true">↗</span>

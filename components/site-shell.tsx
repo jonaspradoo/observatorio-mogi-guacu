@@ -9,7 +9,7 @@ export function SiteHeader() {
           <span className="brand-name">Observatório <strong>Mogi Guaçu</strong></span>
         </Link>
         <nav className="main-nav" aria-label="Navegação principal">
-          <Link href="/#comece">Explorar</Link>
+          <Link href="/#vereadores">Vereadores</Link>
           <Link href="/metodologia">Como funciona</Link>
         </nav>
       </div>

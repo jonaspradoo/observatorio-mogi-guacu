@@ -279,3 +279,37 @@ h1, h2, h3, p { margin-top: 0; }
   .citizen-agency-card { transition: none; }
   .citizen-agency-card:hover { transform: none; }
 }
+
+#vereadores{padding-block:clamp(32px,5vw,72px);color:#1a2840}
+#vereadores h2{font-size:clamp(34px,5vw,58px);font-weight:850;letter-spacing:-.055em;line-height:1.03;margin:12px 0 20px}
+#vereadores p{line-height:1.5;margin:8px 0}
+#vereadores small,.mg-note{font-size:14px;color:#526077}
+#vereadores a{color:#2347bd;text-decoration:underline;text-underline-offset:3px}
+.mg-controls{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.mg-controls>*{background:white;border:1px solid #bbc3cf;border-radius:10px;padding:12px;min-width:0;max-width:100%;flex:1 1 170px;font-size:16px}
+.mg-controls input{flex:2 1 260px}
+.mg-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.mg-card,.mg-item{border-radius:18px;border:1px solid #d5dae1;background:white;padding:19px;min-width:0}
+.mg-person{display:flex;gap:15px;align-items:center}
+.mg-person img{width:84px;height:92px;object-fit:cover;object-position:top;background:#e6ebf6;border-radius:14px}
+.mg-person h3{font-size:22px;line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:4px 0}
+.mg-person b{color:#254cd2;font-size:13px}
+.mg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 5px;border-top:1px solid #e1e4eb;margin:18px 0;padding-top:16px}
+.mg-stats dt{font-size:13px;line-height:1.2}
+.mg-stats dd{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.25}
+#vereadores button,#vereadores summary{cursor:pointer;font-weight:700}
+.mg-btn{padding:12px 16px;border-radius:10px;background:#1a2840;color:white}
+.mg-card .mg-btn{width:100%;display:flex;justify-content:space-between}
+.mg-btn:hover,.mg-btn[aria-pressed=true]{background:#e8f47b;color:#1a2840}
+.mg-item{margin-bottom:10px;overflow-wrap:anywhere}
+.mg-item summary{font-size:18px;line-height:1.35}
+.mg-item summary span{font-size:13px;color:#254cd2;display:block;margin:6px 0}
+.mg-item ul{columns:2;margin:12px 0}
+.mg-item li{break-inside:avoid;padding:5px 0}
+.mg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.mg-profile{padding:20px;background:#e9eef9;border-radius:20px}
+.mg-profile .mg-stats{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}
+#atividade{padding-top:36px}
+@media(max-width:600px){.mg-item ul{columns:1}.mg-tabs button{font-size:14px}.mg-profile{padding:15px}}
+
+.mg-stats>div{display:flex;flex-direction:column-reverse;justify-content:end}
