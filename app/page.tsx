@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { orgaos } from "@/lib/orgaos";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
+import ContadorSubsidios from "@/components/contador-subsidios";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
           <a className="text-link intro-link" href="#orgaos">Escolher um órgão <span aria-hidden="true">↓</span></a>
         </section>
 
+        <ContadorSubsidios />
         <section className="directory-section" id="orgaos" aria-labelledby="titulo-orgaos">
           <div className="container">
             <div className="section-heading">
