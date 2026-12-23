@@ -6,10 +6,7 @@ on:
     - cron: "35 11 * * 2,5"
   push:
     paths:
-      - ".github/workflows/pncp-municipal-amplo.yml"
-      - "scripts/coletar_pncp.py"
       - "scripts/coletar_pncp_amplo.py"
-      - "scripts/publicar_contratacoes_pncp.py"
   workflow_dispatch:
     inputs:
       inicio:
