@@ -193,3 +193,89 @@ h1, h2, h3, p { margin-top: 0; }
   .salary-bottomline { align-items: flex-start; flex-direction: column; }
   .salary-share { width: 100%; }
 }
+
+
+/*
+ * Home cidadã: linguagem visual de publicação digital, sem aparência
+ * de portal administrativo. Regras restritas à home para preservar
+ * os painéis documentais internos já validados.
+ */
+.citizen-home { --citizen-ink: #171d21; --citizen-blue: #254cd2; --citizen-yellow: #e8f47b; color: var(--citizen-ink); }
+.citizen-hero { background: #1a2840; color: #fff; overflow: hidden; }
+.citizen-hero-inner { padding-block: 62px 70px; position: relative; }
+.citizen-kicker { display: flex; align-items: center; gap: 9px; color: #f0f2f3; font-weight: 700; font-size: 12px; letter-spacing: .025em; }
+.citizen-live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--citizen-yellow); flex: none; box-shadow: 0 0 0 4px rgba(232,244,123,.13); }
+.citizen-city { margin-left: auto; opacity: .7; font-weight: 500; white-space: nowrap; }
+.citizen-hero h1 { font-family: Arial, Helvetica, sans-serif; font-size: clamp(45px, 7.1vw, 92px); font-weight: 850; max-width: 1030px; letter-spacing: -.068em; line-height: 1.045; margin: 36px 0 24px; }
+.citizen-hero h1 span { color: var(--citizen-yellow); }
+.citizen-hero p { font-size: clamp(17px, 2vw, 22px); line-height: 1.53; max-width: 650px; color: #e2e8f0; margin: 0 0 28px; }
+.citizen-hero-link { display: inline-flex; align-items: center; gap: 21px; background: var(--citizen-yellow); color: #1b2430; padding: 14px 18px; border-radius: 7px; font-weight: 800; font-size: 14px; }
+.citizen-hero-link:hover { background: #f5ffad; }
+.citizen-counter-wrap { background: #e8f47b; color: #162131; padding-block: 55px 51px; }
+.citizen-counter-wrap .salary-section { padding-block: 0; }
+.citizen-counter-wrap .salary-topline .eyebrow { color: #273c24; font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .075em; }
+.citizen-counter-wrap .salary-year { color: #465a37; font-weight: 700; }
+.citizen-counter-wrap .salary-section h2 { font-family: Arial, Helvetica, sans-serif; font-size: clamp(26px, 3.9vw, 43px); font-weight: 800; letter-spacing: -.045em; line-height: 1.12; max-width: 850px; }
+.citizen-counter-wrap .salary-description { color: #33432c; font-size: 15px; }
+.citizen-counter-wrap .salary-value { color: #121b25; font-family: Arial, Helvetica, sans-serif; font-weight: 850; font-size: clamp(43px, 8.9vw, 104px); letter-spacing: -.067em; margin-bottom: 25px; }
+.citizen-counter-wrap .salary-bottomline { border-color: #c1cf73; }
+.citizen-counter-wrap .salary-disclaimer,
+.citizen-counter-wrap .salary-disclaimer strong { color: #30402f; }
+.citizen-counter-wrap .salary-dot { background: #1a2840; }
+.citizen-counter-wrap .salary-share { background: #1a2840; color: #fff; border-color: #1a2840; font-weight: 750; }
+.citizen-counter-wrap .salary-share:hover { background: #30405d; color: #fff; }
+.citizen-counter-wrap .salary-explanation { color: #38482e; }
+.citizen-counter-wrap .salary-explanation summary { color: #162131; }
+.citizen-counter-wrap .salary-sources a { color: #1a2840; }
+.citizen-entry { background: #f8f7f4; padding-block: 70px 83px; scroll-margin-top: 24px; }
+.citizen-section-kicker { font-size: 12px; text-transform: uppercase; font-weight: 800; letter-spacing: .08em; color: var(--citizen-blue); margin: 0 0 14px; }
+.citizen-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 28px; }
+.citizen-section-heading h2 { font-family: Arial, Helvetica, sans-serif; font-size: clamp(29px, 4vw, 50px); font-weight: 850; letter-spacing: -.058em; line-height: 1.12; margin: 0; }
+.citizen-section-heading p { font-size: 14px; color: #58616a; line-height: 1.65; max-width: 280px; margin: 0; }
+.citizen-agency-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; scroll-margin-top: 28px; }
+.citizen-agency-card { display: flex; flex-direction: column; min-width: 0; background: #fff; border-radius: 11px; overflow: hidden; border: 1px solid #e0e3de; transition: box-shadow .2s, transform .2s; }
+.citizen-agency-card:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(17,30,50,.09); }
+.citizen-agency-art { display: block; aspect-ratio: 16/9; overflow: hidden; background: #dce4e1; }
+.citizen-agency-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.citizen-agency-body { display: flex; flex-direction: column; flex: 1; padding: 24px 22px 23px; gap: 12px; }
+.citizen-agency-label { text-transform: uppercase; font-weight: 750; color: var(--citizen-blue); font-size: 11px; letter-spacing: .075em; }
+.citizen-agency-question { color: #19232e; font-size: clamp(21px, 2.4vw, 28px); font-weight: 850; letter-spacing: -.045em; line-height: 1.18; flex: 1; }
+.citizen-agency-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; color: var(--citizen-blue); font-weight: 750; font-size: 13px; }
+.citizen-agency-link span { font-size: 22px; line-height: 1; }
+.citizen-why { background: #ecf0ff; padding-block: 65px 74px; }
+.citizen-why-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 46px; align-items: center; }
+.citizen-why h2 { font-family: Arial, Helvetica, sans-serif; font-size: clamp(31px, 4.8vw, 57px); font-weight: 850; letter-spacing: -.06em; line-height: 1.07; max-width: 500px; margin: 0; }
+.citizen-why-inner > div:last-child p { color: #354358; font-size: 17px; line-height: 1.7; }
+.citizen-about-link { display: inline-flex; align-items: center; gap: 14px; font-weight: 800; font-size: 14px; color: var(--citizen-blue); border-bottom: 2px solid currentColor; padding-bottom: 6px; }
+@media (max-width: 760px) {
+  .citizen-hero-inner { padding-block: 45px 55px; }
+  .citizen-city { font-size: 11px; }
+  .citizen-kicker { flex-wrap: wrap; font-size: 11px; }
+  .citizen-hero h1 { font-size: clamp(43px, 10vw, 69px); letter-spacing: -.065em; margin: 29px 0 20px; }
+  .citizen-hero p { font-size: 16px; }
+  .citizen-counter-wrap { padding-block: 39px 42px; }
+  .citizen-counter-wrap .salary-section h2 { font-size: 28px; }
+  .citizen-counter-wrap .salary-value { font-size: clamp(36px, 9.5vw, 65px); letter-spacing: -.065em; }
+  .citizen-entry { padding-block: 56px 67px; }
+  .citizen-section-heading { display: block; }
+  .citizen-section-heading p { margin-top: 14px; max-width: 450px; }
+  .citizen-agency-grid { grid-template-columns: 1fr; gap: 13px; }
+  .citizen-agency-card { flex-direction: row; min-height: 148px; }
+  .citizen-agency-art { width: 36%; min-width: 116px; max-width: 190px; aspect-ratio: auto; }
+  .citizen-agency-body { padding: 17px 16px 17px; gap: 7px; }
+  .citizen-agency-question { font-size: clamp(19px, 5vw, 26px); }
+  .citizen-agency-link { margin-top: 6px; font-size: 12px; }
+  .citizen-why { padding-block: 58px; }
+  .citizen-why-inner { grid-template-columns: 1fr; gap: 22px; }
+  .citizen-why-inner > div:last-child p { font-size: 15px; }
+}
+@media (max-width: 365px) {
+  .citizen-hero h1 { font-size: 40px; }
+  .citizen-agency-art { min-width: 101px; }
+  .citizen-agency-body { padding: 15px 12px; }
+  .citizen-agency-question { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .citizen-agency-card { transition: none; }
+  .citizen-agency-card:hover { transform: none; }
+}

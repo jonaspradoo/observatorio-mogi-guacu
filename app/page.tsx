@@ -3,56 +3,105 @@ import { orgaos } from "@/lib/orgaos";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import ContadorSubsidios from "@/components/contador-subsidios";
 
+const chamadas: Record<string, { pergunta: string; acao: string; numero: string }> = {
+  prefeitura: {
+    numero: "01",
+    pergunta: "Para onde vai o dinheiro da Prefeitura?",
+    acao: "Ver gastos e contratações",
+  },
+  "hospital-municipal": {
+    numero: "02",
+    pergunta: "O que o Hospital está comprando?",
+    acao: "Acompanhar o Hospital",
+  },
+  "camara-municipal": {
+    numero: "03",
+    pergunta: "O que acontece na Câmara?",
+    acao: "Ver pautas e projetos",
+  },
+};
+
 export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main id="conteudo">
-        <section className="container home-intro" aria-labelledby="titulo-principal">
-          <p className="eyebrow">Transparência municipal · Mogi Guaçu</p>
-          <h1 id="titulo-principal">O que acontece com o dinheiro e as decisões da cidade?</h1>
-          <p className="lead">Informações públicas reunidas por órgão, com fontes identificadas e linguagem simples.</p>
-          <a className="text-link intro-link" href="#orgaos">Escolher um órgão <span aria-hidden="true">↓</span></a>
+      <main id="conteudo" className="citizen-home">
+        <section className="citizen-hero" aria-labelledby="titulo-principal">
+          <div className="container citizen-hero-inner">
+            <div className="citizen-kicker">
+              <span className="citizen-live-dot" aria-hidden="true" />
+              <span>Seu radar da política municipal</span>
+              <span className="citizen-city">Mogi Guaçu · SP</span>
+            </div>
+            <h1 id="titulo-principal">
+              A política da sua cidade.
+              <span> Sem enrolação.</span>
+            </h1>
+            <p>
+              O que a Prefeitura gasta, o que o Hospital contrata e o que a Câmara faz.
+              Tudo explicado para quem vive aqui.
+            </p>
+            <a className="citizen-hero-link" href="#comece">
+              Comece a explorar <span aria-hidden="true">↘</span>
+            </a>
+          </div>
         </section>
 
-        <ContadorSubsidios />
-        <section className="directory-section" id="orgaos" aria-labelledby="titulo-orgaos">
+        <div className="citizen-counter-wrap">
+          <ContadorSubsidios />
+        </div>
+
+        <section className="citizen-entry" id="comece" aria-labelledby="inicio-exploracao">
           <div className="container">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">Navegue por órgão</p>
-                <h2 id="titulo-orgaos">O que você quer acompanhar?</h2>
-              </div>
-              <p>Escolha uma instituição para encontrar seus assuntos e fontes de informação.</p>
+            <p className="citizen-section-kicker">Comece por aqui</p>
+            <div className="citizen-section-heading">
+              <h2 id="inicio-exploracao">O que você quer descobrir?</h2>
+              <p>Não precisa entender de política. Escolha uma pergunta e veja os dados.</p>
             </div>
-            <div className="agency-grid">
-              {orgaos.map((orgao, index) => (
-                <Link className="agency-card" href={`/orgaos/${orgao.slug}`} key={orgao.slug}>
-                  <span className="agency-art">
-                    <img src={orgao.ilustracao} alt="" loading={index === 0 ? "eager" : "lazy"} width="480" height="270" />
-                  </span>
-                  <span className="agency-bottom">
-                    <span className="agency-content">
-                      <span className="agency-title">{orgao.nome}</span>
-                      <span className="agency-description">{orgao.resumo}</span>
+            <div className="citizen-agency-grid" id="orgaos">
+              {orgaos.map((orgao, index) => {
+                const chamada = chamadas[orgao.slug];
+                return (
+                  <Link className="citizen-agency-card" href={`/orgaos/${orgao.slug}`} key={orgao.slug}>
+                    <span className="citizen-agency-art">
+                      <img
+                        src={orgao.ilustracao}
+                        width="480"
+                        height="270"
+                        loading={index === 0 ? "eager" : "lazy"}
+                        alt=""
+                      />
                     </span>
-                    <span className="agency-arrow" aria-hidden="true">↗</span>
-                  </span>
-                </Link>
-              ))}
+                    <span className="citizen-agency-body">
+                      <span className="citizen-agency-label">{chamada.numero} / {orgao.nome}</span>
+                      <span className="citizen-agency-question">{chamada.pergunta}</span>
+                      <span className="citizen-agency-link">
+                        {chamada.acao} <span aria-hidden="true">↗</span>
+                      </span>
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
-            <p className="section-footnote">Outros órgãos poderão ser incluídos conforme as fontes oficiais forem identificadas.</p>
           </div>
         </section>
 
-        <section className="container explanation" aria-labelledby="titulo-projeto">
-          <div>
-            <p className="eyebrow">Sobre o Observatório</p>
-            <h2 id="titulo-projeto">Dados antes de opinião.</h2>
-          </div>
-          <div>
-            <p>Organizamos documentos e registros públicos para facilitar o acompanhamento da administração municipal. Cada fonte tem seus limites, e a presença de um registro não significa irregularidade.</p>
-            <Link href="/metodologia" className="text-link">Entenda como funciona <span aria-hidden="true">↗</span></Link>
+        <section className="citizen-why" aria-labelledby="por-que">
+          <div className="container citizen-why-inner">
+            <div>
+              <p className="citizen-section-kicker">Por que isso importa?</p>
+              <h2 id="por-que">A fiscalização começa na nossa rua.</h2>
+            </div>
+            <div>
+              <p>
+                Decisões municipais afetam o atendimento de saúde, as obras, os serviços
+                e o dinheiro público. O Observatório aproxima você dos documentos e
+                explica o que eles mostram — e o que ainda não podemos concluir.
+              </p>
+              <Link className="citizen-about-link" href="/metodologia">
+                Veja como investigamos os dados <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
           </div>
         </section>
       </main>

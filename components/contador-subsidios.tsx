@@ -40,12 +40,12 @@ export default function ContadorSubsidios() {
   return (
     <section className="container salary-section" id="subsidios" aria-labelledby="titulo-subsidios">
       <div className="salary-topline">
-        <p className="eyebrow">De olho nos recursos públicos</p>
+        <p className="eyebrow">O contador da cidade</p>
         <span className="salary-year">Exercício {dados.ano}</span>
       </div>
-      <h2 id="titulo-subsidios">Quanto representam os subsídios dos vereadores?</h2>
+      <h2 id="titulo-subsidios">Quanto somam os subsídios dos vereadores?</h2>
       <p className="salary-description">
-        Projeção acumulada dos subsídios brutos dos {dados.quantidade} vereadores de Mogi Guaçu desde 1º de janeiro de 2026.
+        Uma estimativa dos subsídios brutos dos {dados.quantidade} vereadores, acumulada desde 1º de janeiro de 2026.
       </p>
       <div className="salary-value" aria-label="Valor estimado acumulado de subsídios">
         {centavos === null ? "Calculando…" : formatarCentavos(centavos)}
