@@ -2,8 +2,8 @@ name: Coletar contratações municipais PNCP — 2026
 
 on:
   schedule:
-    # Terças e sextas 08h35 Brasília, antes do dossiê editorial
-    - cron: "35 11 * * 2,5"
+    # Diariamente 08h35 Brasília, antes do dossiê editorial
+    - cron: "35 11 * * *"
   push:
     paths:
       - "scripts/coletar_pncp_amplo.py"
@@ -87,7 +87,7 @@ jobs:
               --inicio "${HIST_INICIO}" --fim "${HIST_FIM}" \
               --saida "historico/${CAT_PATH}"
           else
-            PYTHONPATH=codigo python -m scripts.coletar_pncp_amplo --dias 14 \
+            PYTHONPATH=codigo python -m scripts.coletar_pncp_amplo --dias 30 \
               --saida "historico/${CAT_PATH}"
           fi
       - name: Validar e separar registros de Prefeitura e Hospital

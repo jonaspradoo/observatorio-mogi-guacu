@@ -42,6 +42,7 @@ export default function Home() {
             <a className="citizen-hero-link" href="#vereadores">
               Ver os 13 vereadores <span aria-hidden="true">↘</span>
             </a>
+            <Link className="citizen-hero-link" href="/licitacoes">Acompanhar licitações ↗</Link>
           </div>
         </section>
 

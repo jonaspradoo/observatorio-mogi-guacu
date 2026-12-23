@@ -28,6 +28,7 @@ export default async function PainelContratacoes({ slug }: { slug: string }) {
     <section className="agency-detail-section procurement-section" aria-labelledby="titulo-contratacoes">
       <p className="eyebrow">Contratações públicas · 2026</p>
       <h2 id="titulo-contratacoes">Licitações e contratações publicadas</h2>
+      <a className="text-link" href="/licitacoes">Explorar o histórico municipal e os prazos ↗</a>
       {catalogo ? (
         <>
           <p className="procurement-intro">

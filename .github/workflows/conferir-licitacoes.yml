@@ -1,0 +1,44 @@
+name: Monitor de licitações
+on:
+  schedule:
+    - cron: '17 10,16,22 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/monitor_compras.py','.github/workflows/conferir-licitacoes.yml']
+  pull_request:
+    paths: ['scripts/monitor_compras.py','.github/workflows/conferir-licitacoes.yml']
+permissions:
+  contents: read
+concurrency:
+  group: monitor-compras-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  cobertura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+          persist-credentials: ${{ github.ref == 'refs/heads/main' }}
+      - run: python -m unittest discover -s tests -p 'test_*pncp*.py'
+      - run: python -m scripts.monitor_compras
+      - if: github.ref == 'refs/heads/main'
+        working-directory: historico
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dados/pncp/monitor.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Atualiza prazos e histórico das compras municipais'
+          for tentativa in 1 2 3; do
+            git pull --rebase origin dados-coletados && git push origin HEAD:dados-coletados && exit 0
+          done
+          exit 1
