@@ -2,7 +2,7 @@
   "schema": 1,
   "tipo": "monitor_atualizacao_fontes",
   "ultima_consulta": {
-    "consultado_em": "2026-12-23T06:48:33.405162-03:00",
+    "consultado_em": "2026-12-23T06:49:46.461969-03:00",
     "arquivo_tce": {
       "exercicio": 2026,
       "ultimo_mes_com_registros": 10,
@@ -219,7 +219,7 @@
       "interpretacao": "Competência observada no arquivo não demonstra prazo legal de envio ou atraso do órgão."
     },
     {
-      "consultado_em": "2026-12-23T06:48:33.405162-03:00",
+      "consultado_em": "2026-12-23T06:49:46.461969-03:00",
       "arquivo_tce": {
         "exercicio": 2026,
         "ultimo_mes_com_registros": 10,
