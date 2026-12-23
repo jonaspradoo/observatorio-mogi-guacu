@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/dossie-editorial.yml"
       - "scripts/gerar_dossie.py"
+      - "scripts/status_coletas.py"
 
 permissions:
   contents: write
@@ -46,13 +47,20 @@ jobs:
           set -euo pipefail
           PYTHONPATH=codigo python codigo/scripts/gerar_dossie.py --dados historico/dados --saida historico/dossies
 
+      - name: Registrar saúde dos snapshots e meses pendentes
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=codigo python -m scripts.status_coletas \
+            --dados historico/dados \
+            --saida historico/dados/status_coletas.json
       - name: Salvar dossiê sem publicar conteúdo no site
         shell: bash
         run: |
           set -euo pipefail
           git -C historico config user.name "observatorio-mg-bot"
           git -C historico config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C historico add dossies/
+          git -C historico add dossies/ dados/status_coletas.json
           if git -C historico diff --cached --quiet; then
             echo "Sem alterações."
           else
