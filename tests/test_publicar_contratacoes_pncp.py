@@ -52,6 +52,22 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Link documental"):
             normalize(data)
 
+    def test_publicacao_2027_em_pasta_separada(self):
+        data = fixture()
+        data["ano_publicacao"] = 2027
+        data["janela_ultima_consulta"] = {"inicio": "2027-01-01", "fim": "2027-01-15"}
+        for row in data["registros"]:
+            row["publicado_em"] = "2027-01-10"
+        report = normalize(data)
+        self.assertEqual(report["ano"], 2027)
+        self.assertEqual(len(report["orgaos"]["hospital-municipal"]), 1)
+
+    def test_impede_catalogo_com_anos_misturados(self):
+        data = fixture()
+        data["ano_publicacao"] = 2027
+        with self.assertRaises(ValueError):
+            normalize(data)
+
     def test_outro_ano_rejeitado(self):
         data = fixture()
         data["registros"][0]["publicado_em"] = "2025-11-25"
