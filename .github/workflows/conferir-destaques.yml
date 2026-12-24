@@ -1,0 +1,21 @@
+name: Validar publicação editorial
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import json, re
+          dados=json.load(open('lib/destaques.json'))
+          assert len({x['slug'] for x in dados})==len(dados)
+          for x in dados:
+              assert x['aprovado'] is True
+              assert re.fullmatch('[a-z0-9-]+',x['slug'])
+              assert x['fonte'].startswith('https://pncp.gov.br/app/editais/')
+              assert x['estimado']>0 and x['homologado']>0
+              assert x['leitura'] and x['verificar']
+          PY
