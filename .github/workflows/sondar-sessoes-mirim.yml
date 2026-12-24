@@ -1,0 +1,46 @@
+name: Coletar mandatos Mogi Mirim
+on:
+  schedule:
+    - cron: '45 12 * * 2,5'
+  workflow_dispatch:
+  pull_request:
+    paths: ['scripts/mandatos_mirim.py','tests/test_mandatos_mirim.py','.github/workflows/sondar-sessoes-mirim.yml']
+permissions:
+  contents: read
+concurrency:
+  group: mandatos-mirim
+  cancel-in-progress: false
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+      - run: pip install beautifulsoup4 -q
+      - run: PYTHONPATH=codigo python -m unittest discover -s codigo/tests -p test_mandatos_mirim.py
+      - run: python codigo/scripts/mandatos_mirim.py historico/dados/mogi-mirim/2026/mandatos.json
+      - if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          set -euo pipefail
+          cd historico
+          git config user.name "observatorio-mg-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/mogi-mirim/2026/mandatos.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: histórico legislativo Mogi Mirim"
+            for i in 1 2 3; do
+              if git push origin HEAD:dados-coletados; then exit 0; fi
+              git fetch origin dados-coletados
+              git rebase origin/dados-coletados
+            done
+            exit 1
+          fi

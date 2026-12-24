@@ -3,6 +3,7 @@ name: Validar interface Next.js
 on:
   pull_request:
     paths:
+      - "tests/navegacao_mirim.py"
       - "app/**"
       - "components/**"
       - "lib/**"
