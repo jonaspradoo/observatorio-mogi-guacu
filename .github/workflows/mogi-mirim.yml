@@ -1,0 +1,95 @@
+name: Coletar fontes Mogi Mirim
+on:
+  schedule:
+    - cron: '15 12 * * 2,5'
+  push:
+    branches: [main]
+    paths: ['scripts/coletar_mogi_mirim.py', '.github/workflows/mogi-mirim.yml']
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/coletar_mogi_mirim.py'
+      - 'scripts/coletar_legislativo_mirim.py'
+      - 'scripts/coletar_pncp_amplo.py'
+      - 'scripts/coletar_pncp.py'
+      - '.github/workflows/mogi-mirim.yml'
+permissions:
+  contents: read
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        fonte: [tce, pncp, legislativo]
+    permissions:
+      contents: write
+    concurrency:
+      group: mirim-dados-${{ matrix.fonte }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
+      - run: pip install beautifulsoup4 playwright -q
+        if: matrix.fonte == 'legislativo'
+      - name: Coletar
+        env:
+          FONTE: ${{ matrix.fonte }}
+        run: |
+          if [[ "$FONTE" == "legislativo" ]]; then
+            python codigo/scripts/coletar_legislativo_mirim.py "historico/dados/mogi-mirim/2026/$FONTE.json"
+          else
+            PYTHONPATH=codigo python -m scripts.coletar_mogi_mirim "$FONTE" --saida "historico/dados/mogi-mirim/2026/$FONTE.json"
+          fi
+      - name: Preservar dados verificados
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          FONTE: ${{ matrix.fonte }}
+        run: |
+          set -euo pipefail
+          cd historico
+          git config user.name "observatorio-mg-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "dados/mogi-mirim/2026/$FONTE.json"
+          if ! git diff --cached --quiet; then
+            git commit -m "data: Mogi Mirim $FONTE"
+            for i in 1 2 3; do
+              if git push origin HEAD:dados-coletados; then exit 0; fi
+              git fetch origin dados-coletados
+              git rebase origin/dados-coletados
+            done
+            exit 1
+          fi
+  verificar_portais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install beautifulsoup4 requests -q
+      - name: Verificar fontes locais
+        run: |
+          python - <<'PY'
+          import requests
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          for url in ['https://www.camaramogimirim.sp.gov.br/vereadores','https://mogimirim.siscam.com.br/','https://transparencia.mogimirim.sp.gov.br/transparencia/Colaborador/Colaboradores']:
+              try:
+                  r=requests.get(url,timeout=20)
+                  print(url,r.status_code,len(r.content))
+                  if r.status_code!=200: continue
+                  b=BeautifulSoup(r.content,'html.parser')
+                  for a in b.find_all('a',href=True):
+                      h=a['href']
+                      if '/vereadores/' in h and a.find('img'):
+                          img=a.find('img')
+                          print('PERFIL',a.get_text(' ',strip=True)[:100],urljoin(url,h),urljoin(url,img.get('src',''))[:250])
+                      elif any(k in a.get_text(' ',strip=True).lower() for k in ('propositura','votaç','sessões','matérias')):
+                          print('LEG',a.get_text(' ',strip=True)[:60],urljoin(url,h)[:180])
+              except requests.RequestException as e: print(type(e).__name__)
+          PY

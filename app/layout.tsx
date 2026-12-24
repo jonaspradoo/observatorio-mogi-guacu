@@ -6,8 +6,8 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Observatório Mogi Guaçu | Transparência municipal",
-  description: "Acompanhe dados públicos, atividade legislativa e despesas municipais de Mogi Guaçu em um observatório independente.",
+  title: "Observatório Mogi Guaçu e Mogi Mirim | Transparência municipal",
+  description: "Acompanhe dados públicos, atividade legislativa e despesas municipais de Mogi Guaçu e Mogi Mirim em um observatório independente.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
