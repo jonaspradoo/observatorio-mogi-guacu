@@ -15,14 +15,13 @@ jobs:
         run: |
           python - <<'PY'
           from bs4 import BeautifulSoup
-          import re,requests
-          from scripts.monitor_prefeitura import PREFEITURA_URL
-          s=requests.Session()
-          r=s.get(PREFEITURA_URL,timeout=25)
-          print(r.status_code,len(r.content))
-          def clean(t): return re.sub(r'\d{6,}', '...',t)
-          b=BeautifulSoup(r.content,'html.parser')
-          print(clean(' '.join(b.stripped_strings))[:1100])
-          for a in b.find_all('a'):
-           if re.search('folha|remunera|servidor|pessoal|sal.rio|cargo|abertos',a.get_text(),re.I): print(clean(str(a)[:380]))
+          import requests,re
+          for url in ['https://digital.mogiguacu.sp.gov.br/atalho/transparencia/','https://mogiguacu.sp.gov.br/']:
+           try:
+            r=requests.get(url,timeout=15)
+            print(r.status_code)
+            b=BeautifulSoup(r.content,'html.parser')
+            for a in b.select('a[href]'):
+             if re.search('abertos|transpar.ncia|pagamento|remunera|intertec|pessoal',a.get_text()+' '+a['href'],re.I): print(a.get_text(strip=True)[:60],a['href'][:160])
+           except requests.RequestException: print('indisponível')
           PY
