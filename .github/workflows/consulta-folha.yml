@@ -1,0 +1,28 @@
+name: Conferir folha municipal
+on:
+  pull_request:
+    paths: ['.github/workflows/consulta-folha.yml']
+permissions:
+  contents: read
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4 requests playwright -q
+      - name: Conferir consulta pública de pessoal
+        run: |
+          python - <<'PY'
+          from bs4 import BeautifulSoup
+          import re,requests
+          from scripts.monitor_prefeitura import PREFEITURA_URL
+          s=requests.Session()
+          r=s.get(PREFEITURA_URL,timeout=25)
+          print(r.status_code,len(r.content))
+          def clean(t): return re.sub(r'\d{6,}', '...',t)
+          b=BeautifulSoup(r.content,'html.parser')
+          print(clean(' '.join(b.stripped_strings))[:1100])
+          for a in b.find_all('a'):
+           if re.search('folha|remunera|servidor|pessoal|sal.rio|cargo|abertos',a.get_text(),re.I): print(clean(str(a)[:380]))
+          PY
