@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-import {fontesMirim as f,vereadoresMirim as vereadores} from "@/lib/mogi-mirim";
+import {fontesMirim as f,vereadoresMirim as vereadores,perfisMirim} from "@/lib/mogi-mirim";
 const raiz="https://raw.githubusercontent.com/jonaspradoo/observatorio-mogi-guacu/dados-coletados/dados/mogi-mirim/2026/";
 const normal=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const fmt=(n:number)=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -16,10 +16,10 @@ export function VereadoresMirim(){
  const lista=vereadores.filter(v=>(!p||p===v[1])&&normal(v[0]).includes(normal(q)));
  return <section id="vereadores" className="container mirim-section">
  <p className="citizen-section-kicker">Câmara de Mogi Mirim · 2026</p><h2>Os 17 vereadores de Mogi Mirim</h2>
- <p className="mg-note">Composição oficial consultada em 24/12/2026. Os votos eleitorais são de 2024. As estatísticas de propostas, votações e presença ainda estão em integração.</p>
+ <p className="mg-note">Composição oficial consultada em 24/12/2026. Os votos eleitorais são de 2024. As estatísticas de propostas, votações e presença ainda estão em integração. Os votos de Marcos Antonio Franco constam com valores divergentes em duas páginas oficiais e estão em conferência.</p>
  <div className="mg-controls"><input type="search" aria-label="Nome do vereador" placeholder="Buscar vereador por nome" value={q} onChange={e=>Q(e.target.value)}/><select aria-label="Partido" value={p} onChange={e=>P(e.target.value)}><option value="">Todos os partidos</option>{[...new Set(vereadores.map(v=>v[1]))].sort().map(v=><option key={v}>{v}</option>)}</select></div>
  <p role="status">{lista.length} vereadores</p>
- <div className="mg-grid">{lista.map(([nome,partido,votos])=><article className="mg-card" key={nome}><div className="mg-person"><span className="mirim-initials" aria-hidden="true">{nome.split(" ").slice(0,2).map(x=>x[0]).join("")}</span><div><b>{partido}</b><h3>{nome}</h3><small>{votos===null?"Votos de 2024 em conferência":votos.toLocaleString("pt-BR")+" votos em 2024"}</small></div></div><button className="mg-btn" type="button" aria-expanded={selecionado===nome} onClick={()=>S(selecionado===nome?null:nome)}>Acompanhar mandato {selecionado===nome?"−":"+"}</button>{selecionado===nome&&<div><p>Propostas · Projetos · Indicações · Votos nominais</p><p className="mg-note">Indicadores em apuração.</p><a className="mirim-source" href={f.camara}>Ficha oficial na Câmara ↗</a><a className="mirim-source" href={f.legislativo}>Consultar atividade legislativa ↗</a></div>}</article>)}</div></section>
+ <div className="mg-grid">{lista.map(([nome,partido,votos])=><article className="mg-card" key={nome}><div className="mg-person"><span className="mirim-initials" aria-hidden="true">{nome.split(" ").slice(0,2).map(x=>x[0]).join("")}</span><div><b>{partido}</b><h3>{nome}</h3><small>{votos===null?"Votos de 2024 em conferência":votos.toLocaleString("pt-BR")+" votos em 2024"}</small></div></div><button className="mg-btn" type="button" aria-expanded={selecionado===nome} onClick={()=>S(selecionado===nome?null:nome)}>Acompanhar mandato {selecionado===nome?"−":"+"}</button>{selecionado===nome&&<div><p>Propostas · Projetos · Indicações · Votos nominais</p><p className="mg-note">Indicadores em apuração.</p><a className="mirim-source" href={perfisMirim[vereadores.findIndex(v=>v[0]===nome)]}>Ficha oficial na Câmara ↗</a><a className="mirim-source" href={f.legislativo}>Consultar atividade legislativa ↗</a></div>}</article>)}</div></section>
 }
 export function DadosMirim(){
  const [tce,T]=useState<Tce|null>(null),[pncp,P]=useState<Pncp|null>(null),[org,O]=useState(""),[compra,C]=useState(""),[termo,B]=useState(""),[limite,L]=useState(12),[fase,F]=useState("Valor Pago");
