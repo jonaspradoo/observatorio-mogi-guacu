@@ -37,7 +37,6 @@ def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODAL
         pages = None
         municipal = 0
         excluded = 0
-        fora_municipio = 0
         while True:
             response = request_page(start, end, page, modalidade=code, **kwargs)
             if not isinstance(response, dict) or not isinstance(response.get("data"), list):
@@ -52,7 +51,7 @@ def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODAL
             if page > pages and response["data"]:
                 raise ValueError("Página inesperada sem paginação declarada")
             for raw in response["data"]:
-                item = normalize(raw, modalidade=code)
+                item = normalize(raw, modalidade=code, **kwargs)
                 if item is None:
                     excluded += 1
                     continue
@@ -69,7 +68,6 @@ def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODAL
         per_modality.append({
             "codigo": code, "paginas": pages, "registros_municipais": municipal,
             "registros_outras_esferas": excluded,
-            **({"registros_fora_municipio": fora_municipio} if municipio != MUNICIPIO else {}),
         })
     old = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
     if old and (old.get("schema") != 1 or old.get("status") != "catalogo_municipal_experimental"
