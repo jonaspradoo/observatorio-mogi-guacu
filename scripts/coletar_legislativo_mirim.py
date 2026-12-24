@@ -11,21 +11,19 @@ def extrair(html):
     dados=[]
     for tr in soup.select("table tr"):
         cells=tr.find_all("td",recursive=False)
-        if len(cells)<3: continue
+        if not cells: continue
         a=cells[0].find("a",href=True)
         if not a: continue
-        titulo=" ".join(a.stripped_strings)
-        if not re.search(r"\d+/2026\b",titulo): continue
-        try: data=datetime.strptime(cells[1].get_text(strip=True),"%d/%m/%Y").date()
+        texto_linha=" ".join(" ".join(c.stripped_strings) for c in cells)
+        m=re.fullmatch(r"(.+?\d+/2026)\s+(\d{2}/\d{2}/2026)\s+(.+)",texto_linha)
+        if not m: continue
+        titulo, data_str, texto=m.groups()
+        try: data=datetime.strptime(data_str,"%d/%m/%Y").date()
         except ValueError: continue
-        if data.year!=2026: continue
         url=urljoin(FONTE,a["href"])
         if urlparse(url).scheme!="https" or urlparse(url).hostname!="mogimirim.siscam.com.br": continue
-        texto=" ".join(cells[2].stripped_strings)
         if not texto: continue
         dados.append(dict(titulo=titulo,data=data.isoformat(),texto=texto,url=url))
-    if not dados:
-        print("Diagnóstico de tabela", [(len(tr.find_all("td",recursive=False)), [(x.get_text(" ",strip=True)[:50],x.find("a") and str(x.find("a").get("href"))[:120]) for x in tr.find_all("td",recursive=False)[:4]]) for tr in soup.select("table tr")[:8]])
     if not dados or len({d["url"] for d in dados})!=len(dados):
         raise ValueError("Tabela de propostas incompatível ou vazia")
     return dados
@@ -33,20 +31,7 @@ if __name__=="__main__":
     with urlopen(Request(FONTE,headers={"User-Agent":"ObservatorioMunicipal (consulta publica)"}),timeout=25) as r:
         html=r.read(2000001)
         if len(html)>2000000: raise ValueError("Resposta excessiva")
-    try:
-        dados=extrair(html)
-    except ValueError:
-        # A página pode montar a tabela pública após executar JavaScript.
-        from playwright.sync_api import sync_playwright
-        with sync_playwright() as pw:
-            browser=pw.chromium.launch(channel="chrome")
-            page=browser.new_page()
-            response=page.goto(FONTE,wait_until="domcontentloaded",timeout=30000)
-            if response is None or response.status!=200: raise ValueError("Consulta pública indisponível")
-            page.get_by_text("Recentes",exact=True).first.wait_for(timeout=20000)
-            page.locator("table tr td a").first.wait_for(timeout=20000)
-            dados=extrair(page.content())
-            browser.close()
+    dados=extrair(html)
     path=Path(sys.argv[1])
     old=json.loads(path.read_text()) if path.exists() else {}
     if old and (old.get("municipio_ibge")!=3530805 or old.get("fonte")!=FONTE):
