@@ -11,7 +11,7 @@ def extrair(html):
     dados=[]
     for tr in soup.select("table tr"):
         cells=tr.find_all("td",recursive=False)
-        if len(cells)!=3: continue
+        if len(cells)<3: continue
         a=cells[0].find("a",href=True)
         if not a: continue
         titulo=" ".join(a.stripped_strings)
@@ -31,7 +31,20 @@ if __name__=="__main__":
     with urlopen(Request(FONTE,headers={"User-Agent":"ObservatorioMunicipal (consulta publica)"}),timeout=25) as r:
         html=r.read(2000001)
         if len(html)>2000000: raise ValueError("Resposta excessiva")
-    dados=extrair(html)
+    try:
+        dados=extrair(html)
+    except ValueError:
+        # A página pode montar a tabela pública após executar JavaScript.
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(channel="chrome")
+            page=browser.new_page()
+            response=page.goto(FONTE,wait_until="domcontentloaded",timeout=30000)
+            if response is None or response.status!=200: raise ValueError("Consulta pública indisponível")
+            page.get_by_text("Recentes",exact=True).first.wait_for(timeout=20000)
+            page.locator("table tr td a").first.wait_for(timeout=20000)
+            dados=extrair(page.content())
+            browser.close()
     path=Path(sys.argv[1])
     old=json.loads(path.read_text()) if path.exists() else {}
     if old and (old.get("municipio_ibge")!=3530805 or old.get("fonte")!=FONTE):

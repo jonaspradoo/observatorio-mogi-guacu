@@ -37,7 +37,7 @@ jobs:
         with:
           ref: dados-coletados
           path: historico
-      - run: pip install beautifulsoup4 -q
+      - run: pip install beautifulsoup4 playwright -q
         if: matrix.fonte == 'legislativo'
       - name: Coletar
         env:
