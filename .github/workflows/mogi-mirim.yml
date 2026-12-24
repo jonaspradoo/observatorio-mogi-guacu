@@ -2,10 +2,15 @@ name: Coletar fontes Mogi Mirim
 on:
   schedule:
     - cron: '15 12 * * 2,5'
+  push:
+    branches: [main]
+    paths: ['scripts/coletar_mogi_mirim.py', '.github/workflows/mogi-mirim.yml']
   workflow_dispatch:
   pull_request:
     paths:
       - 'scripts/coletar_mogi_mirim.py'
+      - 'scripts/coletar_pncp_amplo.py'
+      - 'scripts/coletar_pncp.py'
       - '.github/workflows/mogi-mirim.yml'
 permissions:
   contents: read
@@ -54,3 +59,29 @@ jobs:
             done
             exit 1
           fi
+  verificar_portais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install beautifulsoup4 requests -q
+      - name: Verificar fontes locais
+        run: |
+          python - <<'PY'
+          import requests
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          for url in ['https://www.camaramogimirim.sp.gov.br/vereadores','https://mogimirim.siscam.com.br/','https://transparencia.mogimirim.sp.gov.br/transparencia/Colaborador/Colaboradores']:
+              try:
+                  r=requests.get(url,timeout=20)
+                  print(url,r.status_code,len(r.content))
+                  if r.status_code!=200: continue
+                  b=BeautifulSoup(r.content,'html.parser')
+                  for a in b.find_all('a',href=True):
+                      h=a['href']
+                      if '/vereadores/' in h and a.find('img'):
+                          img=a.find('img')
+                          print('PERFIL',a.get_text(' ',strip=True)[:100],urljoin(url,h),urljoin(url,img.get('src',''))[:250])
+                      elif any(k in a.get_text(' ',strip=True).lower() for k in ('propositura','votaç','sessões','matérias')):
+                          print('LEG',a.get_text(' ',strip=True)[:60],urljoin(url,h)[:180])
+              except requests.RequestException as e: print(type(e).__name__)
+          PY
