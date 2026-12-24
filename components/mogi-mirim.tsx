@@ -41,3 +41,12 @@ export function DadosMirim(){
  <p className="mg-note">Estimativa, homologação e pagamento são valores diferentes. Nenhuma irregularidade é inferida automaticamente.</p><a className="mirim-source" href={f.pncp}>Portal Nacional de Contratações Públicas ↗</a></section>
  </>;
 }
+
+type Proposta={titulo:string;data:string;texto:string;url:string};
+export function AtividadeMirim(){
+  const [lista,atualizar]=useState<Proposta[]|null>(null);
+  useEffect(()=>{fetch(raiz+"legislativo.json").then(r=>{if(!r.ok)throw Error();return r.json()}).then(v=>{if(v.municipio_ibge===3530805&&v.fonte===f.legislativo&&Array.isArray(v.registros)&&v.registros.length&&v.registros.every((x:Proposta)=>x.url.startsWith("https://mogimirim.siscam.com.br/")&&x.data.startsWith("2026-")&&typeof x.texto==="string"))atualizar(v.registros)}).catch(()=>{})},[]);
+  return <section id="atividade" className="container mirim-section"><p className="citizen-section-kicker">Atividade legislativa</p><h2>Propostas e sessões recentes</h2>
+  {lista?<><p>{lista.length} registros recentes no histórico parcial. Não representa o total da legislatura.</p><div className="mirim-table">{lista.slice(0,12).map(x=><details key={x.url}><summary>{x.titulo} · {x.data}</summary><p>{x.texto}</p><a className="mirim-source" href={x.url}>Conferir documento ↗</a></details>)}</div></>:<><p>Consulta documental de 24/12/2026. Aguardando a primeira atualização automática.</p><div className="mirim-grid">{[["Projeto de Lei 125/2026","14/12/2026","Campanha de prevenção a golpes digitais contra idosos"],["Indicação 794/2026","14/12/2026","Proposta de gratuidade em vagas reservadas a pessoas com deficiência"],["Indicação 792/2026","11/12/2026","Pedido de tapa-buracos no Jardim Silvânia"]].map(([titulo,data,info])=><article key={titulo} className="mg-card"><small>{data}</small><h3>{titulo}</h3><p>{info}</p><a className="mirim-source" href={f.legislativo}>Consultar no SISCAM ↗</a></article>)}</div></>}
+  <p className="mg-note">Autoria e votação individual em apuração.</p><div className="mirim-card-actions"><a href={f.legislativo}>Todas as proposituras ↗</a><a href={f.sessoes}>Sessões e votações ↗</a></div></section>
+}

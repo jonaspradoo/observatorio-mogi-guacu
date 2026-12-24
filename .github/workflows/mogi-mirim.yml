@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - 'scripts/coletar_mogi_mirim.py'
+      - 'scripts/coletar_legislativo_mirim.py'
       - 'scripts/coletar_pncp_amplo.py'
       - 'scripts/coletar_pncp.py'
       - '.github/workflows/mogi-mirim.yml'
@@ -21,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fonte: [tce, pncp]
+        fonte: [tce, pncp, legislativo]
     permissions:
       contents: write
     concurrency:
@@ -36,10 +37,17 @@ jobs:
         with:
           ref: dados-coletados
           path: historico
+      - run: pip install beautifulsoup4 -q
+        if: matrix.fonte == 'legislativo'
       - name: Coletar
         env:
           FONTE: ${{ matrix.fonte }}
-        run: PYTHONPATH=codigo python -m scripts.coletar_mogi_mirim "$FONTE" --saida "historico/dados/mogi-mirim/2026/$FONTE.json"
+        run: |
+          if [[ "$FONTE" == "legislativo" ]]; then
+            python codigo/scripts/coletar_legislativo_mirim.py "historico/dados/mogi-mirim/2026/$FONTE.json"
+          else
+            PYTHONPATH=codigo python -m scripts.coletar_mogi_mirim "$FONTE" --saida "historico/dados/mogi-mirim/2026/$FONTE.json"
+          fi
       - name: Preservar dados verificados
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         env:
