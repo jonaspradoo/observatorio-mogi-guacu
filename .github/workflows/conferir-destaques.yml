@@ -1,0 +1,23 @@
+name: Conferir destaques no PNCP
+on:
+  pull_request:
+    paths: ['.github/workflows/conferir-destaques.yml','lib/destaques.json']
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python - <<'PY'
+          import json,time,urllib.request
+          for c,n in [('52742236000105',209),('52742236000105',131),('59015438000196',127)]:
+              for path in ['', '/itens']:
+                  try:
+                      url=f'https://pncp.gov.br/api/pncp/v1/orgaos/{c}/compras/2026/{n}'+path
+                      with urllib.request.urlopen(url,timeout=25) as r: d=json.load(r)
+                      if path: print(n,str([{k:x.get(k) for k in ('numeroItem','descricao','quantidade','valorUnitarioEstimado','valorTotal','situacaoCompraItemNome')} for x in d])[:900])
+                      else: print(n,{k:d.get(k) for k in ['numeroControlePNCP','valorTotalEstimado','valorTotalHomologado','objetoCompra','dataAtualizacao']})
+                  except Exception as e: print(n,str(e))
+                  time.sleep(2)
+          PY
