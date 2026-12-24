@@ -1,0 +1,37 @@
+name: Investigar fonte de sessões Mogi Mirim
+on:
+  pull_request:
+    paths: ['.github/workflows/sondar-sessoes-mirim.yml']
+permissions:
+  contents: read
+jobs:
+  sondar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4 -q
+      - run: |
+          python - <<'PY'
+          from urllib.request import urlopen,Request
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          import re
+          urls=['https://mogimirim.siscam.com.br/sessoes','https://mogimirim.siscam.com.br/Sessoes/Sessao/1188']
+          for u in urls:
+           with urlopen(Request(u,headers={'User-Agent':'ObservatorioMunicipal (consulta publica)'}),timeout=25) as r: b=BeautifulSoup(r.read(5000000),'html.parser')
+           print('PAGINA',u)
+           if '1188' not in u:
+            for a in b.select('a[href]'):
+             t=a.get_text(' ',strip=True);h=a['href']
+             if re.search('sess|20[0-9]{2}|p.gina|cronol|pesquis|anter|pr.xim',t+' '+h,re.I):print('LINK',t[:110],h[:220])
+            for form in b.select('form'): print('FORM',form.get('action'),[(x.get('name'),x.get('type')) for x in form.select('input,select')][:30])
+           else:
+            for el in b.find_all(string=re.compile(r'^\s*(?:Votação:|Autoria:|Presentes \(|A favor:|Resultado:|Coautoria:|Voto:|Nominal)')):
+             parent=el.parent
+             print('ESTRUTURA',parent.name,parent.get('class'),str(parent)[:300], 'PAI',parent.parent.name,parent.parent.get('class'), 'AVO',parent.parent.parent.name,parent.parent.parent.get('class'))
+             if 'Nominal' in str(el):print('NOMINAL',str(parent.parent.parent)[:6000]);break
+            for a in b.select('a[href]'):
+             if re.search('sess|vot',a['href'],re.I):print('LINK',a.get_text(' ',strip=True)[:90],a['href'][:180])
+          
+          PY
