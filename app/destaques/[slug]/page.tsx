@@ -6,7 +6,7 @@ import { Valores } from "@/components/vitrine";
 import { destaques, caminho, legenda, site } from "@/lib/vitrine";
 
 type Props={params:Promise<{slug:string}>};
-export function generateStaticParams(){return destaques.map(({slug})=>({slug}))}
+export function generateStaticParams(){return destaques.length ? destaques.map(({slug})=>({slug})) : [{slug:"sem-publicacoes"}]}
 async function ler({params}:Props){
  const {slug}=await params;
  const item=destaques.find(x=>x.slug===slug);
