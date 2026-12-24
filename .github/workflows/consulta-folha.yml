@@ -1,27 +1,16 @@
 name: Conferir folha municipal
 on:
   pull_request:
-    paths: ['.github/workflows/consulta-folha.yml']
+    paths:
+      - 'scripts/importar_folha.py'
+      - 'tests/test_importar_folha.py'
+      - 'lib/secretarias.json'
+      - '.github/workflows/consulta-folha.yml'
 permissions:
   contents: read
 jobs:
-  consulta:
+  validar:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
-      - run: pip install beautifulsoup4 requests playwright -q
-      - name: Conferir consulta pública de pessoal
-        run: |
-          python - <<'PY'
-          from bs4 import BeautifulSoup
-          import requests,re
-          for url in ['https://digital.mogiguacu.sp.gov.br/atalho/transparencia/','https://mogiguacu.sp.gov.br/']:
-           try:
-            r=requests.get(url,timeout=15)
-            print(r.status_code)
-            b=BeautifulSoup(r.content,'html.parser')
-            for a in b.select('a[href]'):
-             if re.search('abertos|transpar.ncia|pagamento|remunera|intertec|pessoal',a.get_text()+' '+a['href'],re.I): print(a.get_text(strip=True)[:60],a['href'][:160])
-           except requests.RequestException: print('indisponível')
-          PY
+      - run: python -m unittest discover -s tests -p test_importar_folha.py

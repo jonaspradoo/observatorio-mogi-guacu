@@ -7,11 +7,14 @@ from playwright.sync_api import sync_playwright
 path = Path("lib/folha-executivo.json")
 original = path.read_bytes()
 def month(n):
-    return dict(mes=f"2026-0{n}", completa=n<3, fonte="https://example.org",
-        registros=[dict(pessoa="a", vinculo="1", nome="Teste A", cargo="Assessor I",
-                        lotacao="gabinete",grupo="Assessores",bruto=n*10000,encargos=1000),
-                   dict(pessoa="b", vinculo="2", nome="Teste B", cargo="Adjunto",
-                        lotacao="administracao",grupo="Adjuntos",bruto=20000,encargos=None)])
+    from io import StringIO
+    from scripts.importar_folha import importar
+    csv = Path("docs/modelo-folha.csv").read_text() + (
+        f"2026-0{n};a;1;Teste A;Assessor I;gabinete;Assessores;{n*100},00;10,00\n"
+        f"2026-0{n};b;2;Teste B;Adjunto;administracao;Adjuntos;200,00;\n")
+    item = importar(StringIO(csv), f"2026-0{n}", 2, f"{n*100+200},00")
+    item["completa"] = n < 3
+    return item
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome")

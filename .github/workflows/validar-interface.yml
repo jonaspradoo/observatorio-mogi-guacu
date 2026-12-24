@@ -3,6 +3,9 @@ name: Validar interface Next.js
 on:
   pull_request:
     paths:
+      - "scripts/importar_folha.py"
+      - "docs/modelo-folha.csv"
+      - "tests/folha_demo.py"
       - "app/**"
       - "components/**"
       - "lib/**"
@@ -37,4 +40,4 @@ jobs:
           for i in {1..30}; do curl -fsS http://localhost:3000/ >/dev/null && break || sleep 1; done
           python tests/navegacao_orgaos.py
           python tests/executivo.py
-          python tests/folha_demo.py
+          PYTHONPATH=. python tests/folha_demo.py
