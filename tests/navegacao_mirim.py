@@ -6,6 +6,7 @@ with sync_playwright() as pw:
         page.goto("http://localhost:3000/")
         page.locator(".city-switch").get_by_text("Mogi Mirim").click()
         page.wait_for_url("**/mogi-mirim")
+        expect(page.locator(".city-switch [aria-current=page]:visible")).to_have_count(1,timeout=15000)
         expect(page.locator(".city-switch [aria-current=page]:visible")).to_have_text("Mogi Mirim",timeout=15000)
         page.wait_for_load_state("networkidle")
         expect(page.locator("#vereadores .mg-card")).to_have_count(1)7
@@ -17,6 +18,7 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.locator(".city-switch:visible").get_by_text("Mogi Guaçu").click()
         page.wait_for_url("http://localhost:3000/")
+        expect(page.locator(".city-switch [aria-current=page]:visible")).to_have_count(1,timeout=15000)
         expect(page.locator(".city-switch [aria-current=page]:visible")).to_have_text("Mogi Guaçu",timeout=15000)
         expect(page.locator("#subsidios:visible").get_by_text("13 vereadores",exact=False).first).to_be_visible(timeout=15000)
     browser.close()

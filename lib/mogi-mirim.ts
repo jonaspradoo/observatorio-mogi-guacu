@@ -33,3 +33,22 @@ export const perfisMirim=[
   "https://www.camaramogimirim.sp.gov.br/vereadores/marcio-dener-coran/58",
   "https://www.camaramogimirim.sp.gov.br/vereadores/wilians-mendes-de-oliveira/59"
 ] as const;
+export const fotosMirim=[
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736181412677c06a46ad2e362480918.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736181444677c06c498a8f769293933.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736181964677c08cc657cc596740962.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736181662677c079e1b8b4012541471.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736182068677c09348a506443828259.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736185837677c17edd64d0968359123.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F16099620505ff6124289722816248760.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736183683677c0f83ee837567317048.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736183721677c0fa9ab4c8580900998.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736183945677c1089bd893273725227.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736185368677c1618c7c82429167945.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F173998835267b61d80a9111728557426.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736183379677c0e5371aaf117377278.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736185943677c18570b62f205496308.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736186066677c18d2b2cdc961033247.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736183413677c0e7550c21769956287.jpg",
+  "https://www.camaramogimirim.sp.gov.br/thumb_vereadores.php?img=fotos%2F1736184013677c10cd849c9588229114.jpg"
+] as const;
