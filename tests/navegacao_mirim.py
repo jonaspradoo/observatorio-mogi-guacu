@@ -9,10 +9,10 @@ with sync_playwright() as pw:
         expect(page.locator(".city-switch [aria-current=page]:visible")).to_have_count(1,timeout=15000)
         expect(page.locator(".city-switch [aria-current=page]:visible")).to_have_text("Mogi Mirim",timeout=15000)
         page.wait_for_load_state("networkidle")
-        expect(page.locator("#vereadores .mg-card")).to_have_count(1)7
+        expect(page.locator("#vereadores .mg-card")).to_have_count(17)
         assert "17 vereadores" in page.locator("#subsidios").inner_text()
         page.locator("#vereadores input").fill("Cinoe")
-        assert page.locator("#vereadores .mg-card").count()==1
+        expect(page.locator("#vereadores .mg-card")).to_have_count(1)
         page.locator("#vereadores .mg-btn").click()
         assert page.get_by_text("Indicadores em apuração.",exact=True).is_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
