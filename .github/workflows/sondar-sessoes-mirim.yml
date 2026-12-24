@@ -1,42 +1,46 @@
-name: Investigar fonte de sessões Mogi Mirim
+name: Coletar mandatos Mogi Mirim
 on:
+  schedule:
+    - cron: '45 12 * * 2,5'
+  workflow_dispatch:
   pull_request:
-    paths: ['.github/workflows/sondar-sessoes-mirim.yml']
+    paths: ['scripts/mandatos_mirim.py','tests/test_mandatos_mirim.py','.github/workflows/sondar-sessoes-mirim.yml']
 permissions:
   contents: read
+concurrency:
+  group: mandatos-mirim
+  cancel-in-progress: false
 jobs:
-  sondar:
+  coleta:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 22
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: codigo
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dados-coletados
+          path: historico
       - run: pip install beautifulsoup4 -q
-      - run: |
-          python - <<'PY'
-          from urllib.request import urlopen,Request
-          from urllib.parse import urlencode,urljoin
-          from bs4 import BeautifulSoup
-          import re
-          base='https://mogimirim.siscam.com.br'
-          def fetch(u,data=None):
-           with urlopen(Request(u,data=data,headers={'User-Agent':'ObservatorioMunicipal (consulta publica)'}),timeout=30) as r:return BeautifulSoup(r.read(6000000),'html.parser')
-          b=fetch(base+'/sessoes')
-          f=b.select_one('form[action*="Sessoes/Pesquisa"]')
-          print('FORM',str(f)[:5000])
-          params={el['name']:el.get('value','') for el in f.select('input[name]')}
-          params['ano']='2026';params['pagina']='1'
-          params['tipo']=''
-          url=urljoin(base,f['action']).split('#')[0]
-          res=fetch(url+'?'+urlencode(params)) if f.get('method','get').lower()=='get' else fetch(url,urlencode(params).encode())
-          print('RESULTADO',res.get_text(' ',strip=True)[-1500:])
-          for a in res.select('a[href]'):
-           if re.search('Sessao/|Pesquisa',a['href'],re.I):print('ITEM',a.get_text(' ',strip=True)[:80],a['href'][:250])
-          b=fetch(base+'/Sessoes/Sessao/1188')
-          el=b.find('strong',string=re.compile('Autoria:'))
-          for i,p in enumerate(list(el.parents)[:6]): print('PAI',i,p.name,p.get('class'),len(p.get_text()),str(p)[:650] if i==3 else '')
-          print('FREQ',str(b.find('strong',string=re.compile('Presentes')).parent.parent)[:1500])
-          for el in b.find_all('strong',string=re.compile('Votação:')):
-           t=el.parent.get_text(' ',strip=True)
-           if 'Simbólica' not in t: print('OUTRA',t,str(list(el.parents)[3])[:5500]);break
-          
-          PY
+      - run: PYTHONPATH=codigo python -m unittest discover -s codigo/tests -p test_mandatos_mirim.py
+      - run: python codigo/scripts/mandatos_mirim.py historico/dados/mogi-mirim/2026/mandatos.json
+      - if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          set -euo pipefail
+          cd historico
+          git config user.name "observatorio-mg-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/mogi-mirim/2026/mandatos.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: histórico legislativo Mogi Mirim"
+            for i in 1 2 3; do
+              if git push origin HEAD:dados-coletados; then exit 0; fi
+              git fetch origin dados-coletados
+              git rebase origin/dados-coletados
+            done
+            exit 1
+          fi
