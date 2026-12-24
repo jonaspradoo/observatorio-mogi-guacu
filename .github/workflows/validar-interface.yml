@@ -37,3 +37,4 @@ jobs:
           for i in {1..30}; do curl -fsS http://localhost:3000/ >/dev/null && break || sleep 1; done
           python tests/navegacao_orgaos.py
           python tests/executivo.py
+          python tests/folha_demo.py
