@@ -24,6 +24,8 @@ def extrair(html):
         texto=" ".join(cells[2].stripped_strings)
         if not texto: continue
         dados.append(dict(titulo=titulo,data=data.isoformat(),texto=texto,url=url))
+    if not dados:
+        print("Diagnóstico de tabela", [(len(tr.find_all("td",recursive=False)), [(x.get_text(" ",strip=True)[:50],x.find("a") and str(x.find("a").get("href"))[:120]) for x in tr.find_all("td",recursive=False)[:4]]) for tr in soup.select("table tr")[:8]])
     if not dados or len({d["url"] for d in dados})!=len(dados):
         raise ValueError("Tabela de propostas incompatível ou vazia")
     return dados
