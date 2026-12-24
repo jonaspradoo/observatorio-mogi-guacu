@@ -14,24 +14,29 @@ jobs:
       - run: |
           python - <<'PY'
           from urllib.request import urlopen,Request
+          from urllib.parse import urlencode,urljoin
           from bs4 import BeautifulSoup
-          from urllib.parse import urljoin
           import re
-          urls=['https://mogimirim.siscam.com.br/sessoes','https://mogimirim.siscam.com.br/Sessoes/Sessao/1188']
-          for u in urls:
-           with urlopen(Request(u,headers={'User-Agent':'ObservatorioMunicipal (consulta publica)'}),timeout=25) as r: b=BeautifulSoup(r.read(5000000),'html.parser')
-           print('PAGINA',u)
-           if '1188' not in u:
-            for a in b.select('a[href]'):
-             t=a.get_text(' ',strip=True);h=a['href']
-             if re.search('sess|20[0-9]{2}|p.gina|cronol|pesquis|anter|pr.xim',t+' '+h,re.I):print('LINK',t[:110],h[:220])
-            for form in b.select('form'): print('FORM',form.get('action'),[(x.get('name'),x.get('type')) for x in form.select('input,select')][:30])
-           else:
-            for el in b.find_all(string=re.compile(r'^\s*(?:Votação:|Autoria:|Presentes \(|A favor:|Resultado:|Coautoria:|Voto:|Nominal)')):
-             parent=el.parent
-             print('ESTRUTURA',parent.name,parent.get('class'),str(parent)[:300], 'PAI',parent.parent.name,parent.parent.get('class'), 'AVO',parent.parent.parent.name,parent.parent.parent.get('class'))
-             if 'Nominal' in str(el):print('NOMINAL',str(parent.parent.parent)[:6000]);break
-            for a in b.select('a[href]'):
-             if re.search('sess|vot',a['href'],re.I):print('LINK',a.get_text(' ',strip=True)[:90],a['href'][:180])
+          base='https://mogimirim.siscam.com.br'
+          def fetch(u,data=None):
+           with urlopen(Request(u,data=data,headers={'User-Agent':'ObservatorioMunicipal (consulta publica)'}),timeout=30) as r:return BeautifulSoup(r.read(6000000),'html.parser')
+          b=fetch(base+'/sessoes')
+          f=b.select_one('form[action*="Sessoes/Pesquisa"]')
+          print('FORM',str(f)[:5000])
+          params={el['name']:el.get('value','') for el in f.select('input[name]')}
+          params['ano']='2026';params['pagina']='1'
+          params['tipo']=''
+          url=urljoin(base,f['action']).split('#')[0]
+          res=fetch(url+'?'+urlencode(params)) if f.get('method','get').lower()=='get' else fetch(url,urlencode(params).encode())
+          print('RESULTADO',res.get_text(' ',strip=True)[-1500:])
+          for a in res.select('a[href]'):
+           if re.search('Sessao/|Pesquisa',a['href'],re.I):print('ITEM',a.get_text(' ',strip=True)[:80],a['href'][:250])
+          b=fetch(base+'/Sessoes/Sessao/1188')
+          el=b.find('strong',string=re.compile('Autoria:'))
+          for i,p in enumerate(list(el.parents)[:6]): print('PAI',i,p.name,p.get('class'),len(p.get_text()),str(p)[:650] if i==3 else '')
+          print('FREQ',str(b.find('strong',string=re.compile('Presentes')).parent.parent)[:1500])
+          for el in b.find_all('strong',string=re.compile('Votação:')):
+           t=el.parent.get_text(' ',strip=True)
+           if 'Simbólica' not in t: print('OUTRA',t,str(list(el.parents)[3])[:5500]);break
           
           PY
