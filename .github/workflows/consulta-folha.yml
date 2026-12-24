@@ -1,0 +1,16 @@
+name: Conferir folha municipal
+on:
+  pull_request:
+    paths:
+      - 'scripts/importar_folha.py'
+      - 'tests/test_importar_folha.py'
+      - 'lib/secretarias.json'
+      - '.github/workflows/consulta-folha.yml'
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -p test_importar_folha.py
