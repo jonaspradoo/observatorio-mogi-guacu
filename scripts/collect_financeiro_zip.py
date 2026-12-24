@@ -53,7 +53,7 @@ def parse_month(value: str) -> int:
     raise ValueError("Mês inesperado no arquivo: " + repr(value)[:35])
 
 
-def aggregate(reader, year: int = EXPECTED_YEAR):
+def aggregate(reader, year: int = EXPECTED_YEAR, municipio: str = "Mogi Guaçu"):
     if not reader.fieldnames or not HEADERS.issubset(set(reader.fieldnames)):
         raise ValueError("Cabeçalho CSV incompatível com o esquema validado")
     summary = defaultdict(lambda: {"eventos": 0, "valor": Decimal("0")})
@@ -67,7 +67,7 @@ def aggregate(reader, year: int = EXPECTED_YEAR):
             raise ValueError("Número de colunas diferente do cabeçalho")
         if raw["ano_exercicio"].strip() != str(year):
             raise ValueError("Exercício divergente no arquivo")
-        if normalize(raw["ds_municipio"]) != "MOGI GUACU":
+        if normalize(raw["ds_municipio"]) != normalize(municipio):
             raise ValueError("Município divergente no arquivo")
         month = parse_month(raw["mes_referencia"])
         org = " ".join(raw["ds_orgao"].split())
@@ -93,10 +93,12 @@ def aggregate(reader, year: int = EXPECTED_YEAR):
     return rows, groups, dict(sorted(event_codes.items()))
 
 
-def collect(output: Path | None = None, year: int = EXPECTED_YEAR) -> Path:
+def collect(output: Path | None = None, year: int = EXPECTED_YEAR, municipio: str = "Mogi Guaçu") -> Path:
     if type(year) is not int or not 2024 <= year <= datetime.now(ZoneInfo('America/Sao_Paulo')).year:
         raise ValueError("Exercício não permitido; somente 2024–2026")
-    source = SOURCE_TEMPLATE.format(year=year)
+    if municipio not in ("Mogi Guaçu", "Mogi Mirim") or (municipio != "Mogi Guaçu" and output is None):
+        raise ValueError("Município ou destino inválido")
+    source = SOURCE_TEMPLATE.replace("mogi-guacu", "mogi-mirim" if municipio == "Mogi Mirim" else "mogi-guacu").format(year=year)
     if output is None:
         output = Path(__file__).resolve().parents[1] / "dados" / "financeiro" / str(year) / "resumo_zip.json"
     request = Request(source, headers={
@@ -131,11 +133,11 @@ def collect(output: Path | None = None, year: int = EXPECTED_YEAR) -> Path:
         with archive.open(csv_files[0]) as stream:
             text = io.TextIOWrapper(stream, encoding="cp1252", newline="")
             reader = csv.DictReader(text, delimiter=";")
-            rows, groups, types = aggregate(reader, year=year)
+            rows, groups, types = aggregate(reader, year=year, municipio=municipio)
     result = {
         "schema": 1,
         "status": "experimental_nao_publicar",
-        "municipio": "Mogi Guaçu",
+        "municipio": municipio,
         "exercicio": year,
         "fonte": source,
         "sha256_zip": hashlib.sha256(raw).hexdigest(),

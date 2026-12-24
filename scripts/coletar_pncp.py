@@ -38,21 +38,21 @@ def parse_money(value):
     return str(number)
 
 
-def normalize(row, modalidade=MODALIDADE):
+def normalize(row, modalidade=MODALIDADE, municipio=MUNICIPIO):
     if not isinstance(row, dict):
         raise ValueError("Registro PNCP não é objeto")
     unidade = row.get("unidadeOrgao")
     orgao = row.get("orgaoEntidade")
     if not isinstance(unidade, dict) or not isinstance(orgao, dict):
         raise ValueError("Identificação de órgão ausente no PNCP")
-    if str(unidade.get("codigoIbge")) != str(MUNICIPIO) or unidade.get("ufSigla") != "SP":
+    if str(unidade.get("codigoIbge")) != str(municipio) or unidade.get("ufSigla") != "SP":
         raise ValueError("Município retornado pelo PNCP diverge do filtro")
     if orgao.get("esferaId") not in ("M", "E", "F", "D"):
         return None  # Esfera não verificável: excluir e contabilizar, sem atribuir à Prefeitura
     if orgao.get("esferaId") != "M":
         return None  # filtro do IBGE também abrange unidades federais/estaduais na cidade
     if orgao.get("poderId") not in ("E", "L") and not (
-        orgao.get("poderId") == "N" and orgao.get("cnpj") == "45301264000113"
+        orgao.get("poderId") == "N" and orgao.get("cnpj") == {3530706: "45301264000113", 3530805: "45332095000189"}.get(municipio)
     ):
         return None  # poder nao classificado como Executivo/Legislativo
     if row.get("modalidadeId") != modalidade:
@@ -77,7 +77,7 @@ def normalize(row, modalidade=MODALIDADE):
     return {
         "id": pncp_id,
         "tipo": "contratacao_publicada_pncp",
-        "municipio_ibge_unidade": MUNICIPIO,
+        "municipio_ibge_unidade": municipio,
         "poder": orgao["poderId"],
         "cnpj_orgao": cnpj,
         "orgao": str(orgao.get("razaoSocial") or orgao.get("razaosocial") or "")[:180],
@@ -100,12 +100,12 @@ def normalize(row, modalidade=MODALIDADE):
     }
 
 
-def request_page(start: date, end: date, page: int, modalidade: int = MODALIDADE):
+def request_page(start: date, end: date, page: int, modalidade: int = MODALIDADE, municipio: int = MUNICIPIO):
     params = {
         "dataInicial": start.strftime("%Y%m%d"),
         "dataFinal": end.strftime("%Y%m%d"),
         "codigoModalidadeContratacao": modalidade,
-        "codigoMunicipioIbge": MUNICIPIO,
+        "codigoMunicipioIbge": municipio,
         "pagina": page,
         "tamanhoPagina": 50,
     }

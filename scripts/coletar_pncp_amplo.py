@@ -20,7 +20,10 @@ MAX_PAGES_PER_MODALITY = 20
 DEFAULT = Path(__file__).resolve().parents[1] / "dados/pncp/contratacoes_municipais.json"
 
 
-def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODALIDADES):
+def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODALIDADES, municipio=MUNICIPIO):
+    if municipio not in (3530706, 3530805) or (municipio != MUNICIPIO and output == DEFAULT):
+        raise ValueError("Município ou destino inválido")
+    kwargs = {} if municipio == MUNICIPIO else {"municipio": municipio}
     if end < start or (end - start).days > 30 or start.year != end.year or start.year < 2026:
         raise ValueError("Janela inválida: até 31 dias")
     if end > datetime.now(ZoneInfo("America/Sao_Paulo")).date():
@@ -35,7 +38,7 @@ def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODAL
         municipal = 0
         excluded = 0
         while True:
-            response = request_page(start, end, page, modalidade=code)
+            response = request_page(start, end, page, modalidade=code, **kwargs)
             if not isinstance(response, dict) or not isinstance(response.get("data"), list):
                 raise ValueError(f"Esquema de resposta PNCP inválido na modalidade {code}")
             total = response.get("totalPaginas")
@@ -82,7 +85,7 @@ def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODAL
     result = {
         "schema": 1,
         "status": "catalogo_municipal_experimental",
-        "fonte": BASE, "municipio_ibge": MUNICIPIO,
+        "fonte": BASE, "municipio_ibge": municipio,
         "ano_publicacao": start.year,
         "modalidades_consultadas": list(MODALIDADES),
         "janela_ultima_consulta": {"inicio": start.isoformat(), "fim": end.isoformat()},
