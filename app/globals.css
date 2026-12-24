@@ -395,3 +395,28 @@ h1, h2, h3, p { margin-top: 0; }
 .og-box .mg-controls>*{flex-basis:100%}
 .og-object{font-size:15px}
 }
+
+.vt{padding-block:clamp(34px,5vw,68px);color:#192840}
+.vt h2,.vt h1{font-size:clamp(38px,5vw,60px);line-height:1.04;font-weight:850;letter-spacing:-.05em}
+.vt p{font-size:16px;line-height:1.5;margin:14px 0}
+.vt-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:26px}
+.vt-grid>a{display:flex;flex-direction:column;align-items:flex-start;border-radius:20px;background:#e4ecff;padding:clamp(20px,3vw,34px);justify-content:space-between;gap:15px;min-width:0}
+.vt-grid>a:first-child{grid-row:span 2;background:#192840;color:#fff}
+.vt-grid>a:nth-child(3){background:#e8f47b}
+.vt-grid h3{font-size:clamp(24px,2.4vw,32px);line-height:1.08;font-weight:800;letter-spacing:-.035em;margin:0}
+.vt-grid>a:first-child h3{font-size:clamp(32px,4vw,50px)}
+.vt-grid>a:hover strong{text-decoration:underline}
+.vt-grid small{font-size:14px;font-weight:600}
+.vt-prices{display:flex;gap:12px 26px;flex-wrap:wrap;margin:0}
+.vt-prices dt{font-size:14px}
+.vt-prices dd{font-size:clamp(21px,2vw,27px);font-weight:800;letter-spacing:-.04em;margin:0}
+.vt-grid>a:first-child dd{color:#e8f47b;font-size:clamp(26px,2.4vw,34px)}
+.vt-detail{max-width:760px}
+.vt-detail article{margin-top:38px}
+.vt-detail .vt-prices{padding:25px;background:#e8f47b;border-radius:18px;justify-content:space-between;margin:28px 0}
+.vt-detail p{font-size:18px;line-height:1.55}
+.vt-detail h2{font-size:28px;margin-top:32px}
+.vt-detail a{font-weight:700;color:#254cd2}
+.vt-share{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.vt-share a,.vt-share button{display:block;background:#192840;color:white;padding:14px 18px;border-radius:12px;cursor:pointer;font-weight:700}
+@media(max-width:800px){.vt-grid{grid-template-columns:1fr}}
