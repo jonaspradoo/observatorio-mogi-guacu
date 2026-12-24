@@ -26,10 +26,6 @@ jobs:
           cache: npm
       - name: Instalar dependências do lockfile
         run: npm ci --no-audit --no-fund
-      - name: Conferir guia e diretório público
-        run: |
-          head -80 node_modules/next/dist/docs/01-app/01-getting-started/03-layouts-and-pages.md
-          curl -Ls --max-time 15 https://mogiguacu.sp.gov.br/ | grep -ioE 'href="[^"]*(orgao/|secretarias|transparencia)[^"]*"' | sort -u | head -60 || true
       - name: Validar tipos
         run: npx tsc --noEmit
       - name: Construir páginas e rotas
@@ -40,3 +36,4 @@ jobs:
           npm run start > /tmp/site.log 2>&1 &
           for i in {1..30}; do curl -fsS http://localhost:3000/ >/dev/null && break || sleep 1; done
           python tests/navegacao_orgaos.py
+          python tests/executivo.py

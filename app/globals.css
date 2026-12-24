@@ -395,3 +395,21 @@ h1, h2, h3, p { margin-top: 0; }
 .og-box .mg-controls>*{flex-basis:100%}
 .og-object{font-size:15px}
 }
+
+.exec-link,.exec-total{background:#192840;color:white;border-radius:18px;padding:clamp(20px,4vw,40px);margin:26px auto}
+.exec-link{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-weight:700;font-size:21px}
+.exec-link span:last-child,.exec-total strong{color:#e8f47b}
+.executivo{padding-block:48px;line-height:1.5}
+.executivo h1{font-size:clamp(36px,6vw,66px);line-height:1.04;max-width:800px;letter-spacing:-.045em;font-weight:800}
+.executivo h2{font-size:27px;font-weight:700;margin-top:36px;line-height:1.18}
+.executivo p{margin:14px 0;max-width:78ch}
+.exec-total h2{margin:0;font-size:18px}
+.exec-total strong{display:block;font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;line-height:1.2;margin-top:14px}
+.exec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px;margin:20px 0}
+.exec-grid article,.executivo details{background:white;padding:20px;border:1px solid var(--border);border-radius:14px}
+.exec-grid h3{font-size:19px;font-weight:bold;margin:10px 0}
+.exec-grid b,.executivo a{color:var(--accent)}
+.executivo a{text-decoration:underline;text-underline-offset:3px}
+.executivo details{margin-top:18px}
+.executivo summary{cursor:pointer;font-weight:bold}
+@media(max-width:580px){.header-inner{flex-wrap:wrap;padding-block:14px}}

@@ -34,6 +34,7 @@ export default async function PaginaOrgao({ params }: { params: Promise<{ slug: 
             {orgaos.map(o=><Link key={o.slug} href={"/orgaos/"+o.slug} aria-current={slug===o.slug?"page":undefined}>{o.nome.split(" ")[0]}</Link>)}
           </nav>
           <h1>{orgao.nome}</h1>
+          {slug==="prefeitura" && <Link className="text-link" href="/executivo">Prefeito, gabinete e secretários →</Link>}
           <p>{slug==="hospital-municipal"?"Dr. Tabajara Ramos · Mogi Guaçu":slug==="prefeitura"?"Administração direta · Mogi Guaçu":"Poder Legislativo · Mogi Guaçu"}</p>
         </div>
       </div>

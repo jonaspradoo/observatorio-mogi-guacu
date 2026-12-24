@@ -50,6 +50,7 @@ export default function Home() {
           <ContadorSubsidios />
         </div>
 
+        <div className="container"><Link className="exec-link" href="/executivo"><span>Quanto custa a equipe do prefeito?</span><span>Gabinete e secretarias ↗</span></Link></div>
         <Mandatos />
         <section className="citizen-entry" id="comece" aria-labelledby="inicio-exploracao">
           <div className="container">
