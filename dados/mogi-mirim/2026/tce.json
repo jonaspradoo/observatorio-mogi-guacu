@@ -1,0 +1,971 @@
+{
+  "schema": 1,
+  "status": "experimental_nao_publicar",
+  "municipio": "Mogi Mirim",
+  "exercicio": 2026,
+  "fonte": "https://transparencia.tce.sp.gov.br/sites/default/files/csv/despesas-mogi-mirim-2026.zip",
+  "sha256_zip": "720abeaa871a322665ea06e1916882fe0c7dcaa58e69beec7435cb1881a90df9",
+  "quantidade_registros": 56948,
+  "tipos_originais_tce": {
+    "Anulação": 642,
+    "Empenhado": 16362,
+    "Reforço": 173,
+    "Valor Liquidado": 20397,
+    "Valor Pago": 19374
+  },
+  "agregados": [
+    {
+      "mes": 1,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 56,
+      "valor_somado_reais": "1837682.50"
+    },
+    {
+      "mes": 1,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 33,
+      "valor_somado_reais": "674513.94"
+    },
+    {
+      "mes": 1,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 9,
+      "valor_somado_reais": "32505.86"
+    },
+    {
+      "mes": 1,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 11,
+      "valor_somado_reais": "4876181.07"
+    },
+    {
+      "mes": 1,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 744,
+      "valor_somado_reais": "200511433.99"
+    },
+    {
+      "mes": 1,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 1,
+      "valor_somado_reais": "30.00"
+    },
+    {
+      "mes": 1,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 345,
+      "valor_somado_reais": "31462421.25"
+    },
+    {
+      "mes": 1,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 253,
+      "valor_somado_reais": "26467421.23"
+    },
+    {
+      "mes": 1,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 7,
+      "valor_somado_reais": "1231647.72"
+    },
+    {
+      "mes": 1,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 150,
+      "valor_somado_reais": "18817722.20"
+    },
+    {
+      "mes": 1,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 4,
+      "valor_somado_reais": "64397.20"
+    },
+    {
+      "mes": 1,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 93,
+      "valor_somado_reais": "5011917.82"
+    },
+    {
+      "mes": 1,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 62,
+      "valor_somado_reais": "4242057.22"
+    },
+    {
+      "mes": 2,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 28,
+      "valor_somado_reais": "757450.25"
+    },
+    {
+      "mes": 2,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 43,
+      "valor_somado_reais": "734988.43"
+    },
+    {
+      "mes": 2,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 41,
+      "valor_somado_reais": "690870.17"
+    },
+    {
+      "mes": 2,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 17,
+      "valor_somado_reais": "1976716.55"
+    },
+    {
+      "mes": 2,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1659,
+      "valor_somado_reais": "53338599.48"
+    },
+    {
+      "mes": 2,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 1,
+      "valor_somado_reais": "70.37"
+    },
+    {
+      "mes": 2,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1736,
+      "valor_somado_reais": "57902043.16"
+    },
+    {
+      "mes": 2,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1301,
+      "valor_somado_reais": "49472129.22"
+    },
+    {
+      "mes": 2,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 3,
+      "valor_somado_reais": "63050.00"
+    },
+    {
+      "mes": 2,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 137,
+      "valor_somado_reais": "12089274.19"
+    },
+    {
+      "mes": 2,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 155,
+      "valor_somado_reais": "6178798.39"
+    },
+    {
+      "mes": 2,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 143,
+      "valor_somado_reais": "6131650.28"
+    },
+    {
+      "mes": 3,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 8,
+      "valor_somado_reais": "7626.08"
+    },
+    {
+      "mes": 3,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 30,
+      "valor_somado_reais": "689140.84"
+    },
+    {
+      "mes": 3,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 71,
+      "valor_somado_reais": "825536.57"
+    },
+    {
+      "mes": 3,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 69,
+      "valor_somado_reais": "849723.45"
+    },
+    {
+      "mes": 3,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 22,
+      "valor_somado_reais": "16304981.86"
+    },
+    {
+      "mes": 3,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1427,
+      "valor_somado_reais": "102815886.24"
+    },
+    {
+      "mes": 3,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 4,
+      "valor_somado_reais": "292319.59"
+    },
+    {
+      "mes": 3,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1721,
+      "valor_somado_reais": "52902001.91"
+    },
+    {
+      "mes": 3,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1735,
+      "valor_somado_reais": "50233580.88"
+    },
+    {
+      "mes": 3,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 5,
+      "valor_somado_reais": "31480.89"
+    },
+    {
+      "mes": 3,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 116,
+      "valor_somado_reais": "6050311.24"
+    },
+    {
+      "mes": 3,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 3,
+      "valor_somado_reais": "4608.13"
+    },
+    {
+      "mes": 3,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 189,
+      "valor_somado_reais": "6169392.65"
+    },
+    {
+      "mes": 3,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 180,
+      "valor_somado_reais": "5977560.41"
+    },
+    {
+      "mes": 4,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 4,
+      "valor_somado_reais": "20784.78"
+    },
+    {
+      "mes": 4,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 32,
+      "valor_somado_reais": "833297.54"
+    },
+    {
+      "mes": 4,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 63,
+      "valor_somado_reais": "936389.55"
+    },
+    {
+      "mes": 4,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 63,
+      "valor_somado_reais": "876824.43"
+    },
+    {
+      "mes": 4,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 37,
+      "valor_somado_reais": "13803283.25"
+    },
+    {
+      "mes": 4,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1517,
+      "valor_somado_reais": "59318282.79"
+    },
+    {
+      "mes": 4,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 7,
+      "valor_somado_reais": "629636.01"
+    },
+    {
+      "mes": 4,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1852,
+      "valor_somado_reais": "44635748.15"
+    },
+    {
+      "mes": 4,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1810,
+      "valor_somado_reais": "51501513.14"
+    },
+    {
+      "mes": 4,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 15,
+      "valor_somado_reais": "12511.29"
+    },
+    {
+      "mes": 4,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 128,
+      "valor_somado_reais": "6288849.42"
+    },
+    {
+      "mes": 4,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 191,
+      "valor_somado_reais": "6322870.99"
+    },
+    {
+      "mes": 4,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 183,
+      "valor_somado_reais": "6531161.45"
+    },
+    {
+      "mes": 5,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 9,
+      "valor_somado_reais": "28999.81"
+    },
+    {
+      "mes": 5,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 33,
+      "valor_somado_reais": "875169.20"
+    },
+    {
+      "mes": 5,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 70,
+      "valor_somado_reais": "879626.39"
+    },
+    {
+      "mes": 5,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 63,
+      "valor_somado_reais": "834658.56"
+    },
+    {
+      "mes": 5,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 30,
+      "valor_somado_reais": "5680417.71"
+    },
+    {
+      "mes": 5,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1518,
+      "valor_somado_reais": "48790231.24"
+    },
+    {
+      "mes": 5,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 19,
+      "valor_somado_reais": "2433197.62"
+    },
+    {
+      "mes": 5,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1899,
+      "valor_somado_reais": "70585222.60"
+    },
+    {
+      "mes": 5,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1841,
+      "valor_somado_reais": "61207959.79"
+    },
+    {
+      "mes": 5,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 10,
+      "valor_somado_reais": "130148.43"
+    },
+    {
+      "mes": 5,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 127,
+      "valor_somado_reais": "6791323.28"
+    },
+    {
+      "mes": 5,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 4,
+      "valor_somado_reais": "104373.51"
+    },
+    {
+      "mes": 5,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 200,
+      "valor_somado_reais": "6784294.17"
+    },
+    {
+      "mes": 5,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 192,
+      "valor_somado_reais": "6735133.54"
+    },
+    {
+      "mes": 6,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 5,
+      "valor_somado_reais": "14009.96"
+    },
+    {
+      "mes": 6,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 38,
+      "valor_somado_reais": "804464.69"
+    },
+    {
+      "mes": 6,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 70,
+      "valor_somado_reais": "921610.56"
+    },
+    {
+      "mes": 6,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 66,
+      "valor_somado_reais": "881049.29"
+    },
+    {
+      "mes": 6,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 36,
+      "valor_somado_reais": "580433.96"
+    },
+    {
+      "mes": 6,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1561,
+      "valor_somado_reais": "48671001.64"
+    },
+    {
+      "mes": 6,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 9,
+      "valor_somado_reais": "1079950.00"
+    },
+    {
+      "mes": 6,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 2162,
+      "valor_somado_reais": "59271996.29"
+    },
+    {
+      "mes": 6,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 2091,
+      "valor_somado_reais": "60525167.92"
+    },
+    {
+      "mes": 6,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 7,
+      "valor_somado_reais": "2442.02"
+    },
+    {
+      "mes": 6,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 105,
+      "valor_somado_reais": "7217033.36"
+    },
+    {
+      "mes": 6,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 191,
+      "valor_somado_reais": "6882907.31"
+    },
+    {
+      "mes": 6,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 196,
+      "valor_somado_reais": "6438113.28"
+    },
+    {
+      "mes": 7,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 11,
+      "valor_somado_reais": "46195.32"
+    },
+    {
+      "mes": 7,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 31,
+      "valor_somado_reais": "1169385.61"
+    },
+    {
+      "mes": 7,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 70,
+      "valor_somado_reais": "849859.42"
+    },
+    {
+      "mes": 7,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 80,
+      "valor_somado_reais": "926925.26"
+    },
+    {
+      "mes": 7,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 48,
+      "valor_somado_reais": "4964951.62"
+    },
+    {
+      "mes": 7,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1518,
+      "valor_somado_reais": "53850243.90"
+    },
+    {
+      "mes": 7,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 28,
+      "valor_somado_reais": "7126018.57"
+    },
+    {
+      "mes": 7,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1933,
+      "valor_somado_reais": "57392033.29"
+    },
+    {
+      "mes": 7,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1939,
+      "valor_somado_reais": "62117325.43"
+    },
+    {
+      "mes": 7,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 16,
+      "valor_somado_reais": "382855.03"
+    },
+    {
+      "mes": 7,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 129,
+      "valor_somado_reais": "6953039.83"
+    },
+    {
+      "mes": 7,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 2,
+      "valor_somado_reais": "1704.68"
+    },
+    {
+      "mes": 7,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 216,
+      "valor_somado_reais": "7089734.50"
+    },
+    {
+      "mes": 7,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 224,
+      "valor_somado_reais": "7047940.21"
+    },
+    {
+      "mes": 8,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 3,
+      "valor_somado_reais": "52015.63"
+    },
+    {
+      "mes": 8,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 22,
+      "valor_somado_reais": "937732.41"
+    },
+    {
+      "mes": 8,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 55,
+      "valor_somado_reais": "805743.33"
+    },
+    {
+      "mes": 8,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 60,
+      "valor_somado_reais": "880896.05"
+    },
+    {
+      "mes": 8,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 121,
+      "valor_somado_reais": "3594347.46"
+    },
+    {
+      "mes": 8,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1466,
+      "valor_somado_reais": "33379701.96"
+    },
+    {
+      "mes": 8,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 27,
+      "valor_somado_reais": "3162401.01"
+    },
+    {
+      "mes": 8,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 1992,
+      "valor_somado_reais": "52309483.98"
+    },
+    {
+      "mes": 8,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1979,
+      "valor_somado_reais": "56677811.53"
+    },
+    {
+      "mes": 8,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 4,
+      "valor_somado_reais": "18520.97"
+    },
+    {
+      "mes": 8,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 113,
+      "valor_somado_reais": "5495602.24"
+    },
+    {
+      "mes": 8,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 4,
+      "valor_somado_reais": "6205.50"
+    },
+    {
+      "mes": 8,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 195,
+      "valor_somado_reais": "7394712.98"
+    },
+    {
+      "mes": 8,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 165,
+      "valor_somado_reais": "6492136.94"
+    },
+    {
+      "mes": 9,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 5,
+      "valor_somado_reais": "12994.41"
+    },
+    {
+      "mes": 9,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 21,
+      "valor_somado_reais": "679036.22"
+    },
+    {
+      "mes": 9,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 61,
+      "valor_somado_reais": "835185.30"
+    },
+    {
+      "mes": 9,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 57,
+      "valor_somado_reais": "828670.38"
+    },
+    {
+      "mes": 9,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 94,
+      "valor_somado_reais": "2708608.30"
+    },
+    {
+      "mes": 9,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1613,
+      "valor_somado_reais": "48932339.43"
+    },
+    {
+      "mes": 9,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 20,
+      "valor_somado_reais": "2448028.46"
+    },
+    {
+      "mes": 9,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 2105,
+      "valor_somado_reais": "60881837.44"
+    },
+    {
+      "mes": 9,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 1931,
+      "valor_somado_reais": "58003710.21"
+    },
+    {
+      "mes": 9,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 14,
+      "valor_somado_reais": "267612.44"
+    },
+    {
+      "mes": 9,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 119,
+      "valor_somado_reais": "6480965.89"
+    },
+    {
+      "mes": 9,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 4,
+      "valor_somado_reais": "370774.66"
+    },
+    {
+      "mes": 9,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 224,
+      "valor_somado_reais": "7830445.76"
+    },
+    {
+      "mes": 9,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 224,
+      "valor_somado_reais": "7207823.01"
+    },
+    {
+      "mes": 10,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 3,
+      "valor_somado_reais": "415641.08"
+    },
+    {
+      "mes": 10,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 21,
+      "valor_somado_reais": "1001346.33"
+    },
+    {
+      "mes": 10,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 55,
+      "valor_somado_reais": "843467.26"
+    },
+    {
+      "mes": 10,
+      "orgao": "CÂMARA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 59,
+      "valor_somado_reais": "818702.30"
+    },
+    {
+      "mes": 10,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 87,
+      "valor_somado_reais": "4356899.78"
+    },
+    {
+      "mes": 10,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 1803,
+      "valor_somado_reais": "49096065.49"
+    },
+    {
+      "mes": 10,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 32,
+      "valor_somado_reais": "4309927.75"
+    },
+    {
+      "mes": 10,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 2218,
+      "valor_somado_reais": "56794888.96"
+    },
+    {
+      "mes": 10,
+      "orgao": "PREFEITURA MUNICIPAL DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 2161,
+      "valor_somado_reais": "57526001.80"
+    },
+    {
+      "mes": 10,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Anulação",
+      "quantidade_linhas": 10,
+      "valor_somado_reais": "862075.07"
+    },
+    {
+      "mes": 10,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Empenhado",
+      "quantidade_linhas": 100,
+      "valor_somado_reais": "5450165.78"
+    },
+    {
+      "mes": 10,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Reforço",
+      "quantidade_linhas": 4,
+      "valor_somado_reais": "105341.49"
+    },
+    {
+      "mes": 10,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Liquidado",
+      "quantidade_linhas": 189,
+      "valor_somado_reais": "7297903.84"
+    },
+    {
+      "mes": 10,
+      "orgao": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTOS DE MOGI MIRIM",
+      "tipo_original": "Valor Pago",
+      "quantidade_linhas": 197,
+      "valor_somado_reais": "7353333.47"
+    }
+  ],
+  "metodologia": "Valores por mês, órgão e tipo_original, sem unir eventos distintos.",
+  "advertencias": [
+    "Tipos ainda não mapeados para fases do gasto; não chamar valores de pagamentos.",
+    "Agregados não representam valor de contrato nem irregularidade.",
+    "O arquivo do exercício pode ser parcial, atrasado ou atualizado pelo órgão de origem.",
+    "Não somar tipos distintos entre si como se fossem total de despesa.",
+    "Nenhum dado de fornecedor, CPF ou registro individual foi persistido."
+  ]
+}
