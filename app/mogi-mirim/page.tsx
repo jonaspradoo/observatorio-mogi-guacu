@@ -1,0 +1,15 @@
+import {SiteHeader,SiteFooter} from "@/components/site-shell";
+import ContadorSubsidios from "@/components/contador-subsidios";
+import {VereadoresMirim,DadosMirim} from "@/components/mogi-mirim";
+import {fontesMirim as f} from "@/lib/mogi-mirim";
+export const metadata={title:"Observatório Mogi Mirim | Transparência municipal"};
+export default function MogiMirim(){
+ return <><SiteHeader cidade="mirim"/><main id="conteudo" className="citizen-home">
+ <section className="citizen-hero"><div className="container citizen-hero-inner"><div className="citizen-kicker"><span className="citizen-live-dot"/><span>Seu radar da política municipal</span><span className="citizen-city">Mogi Mirim · SP</span></div><h1>A política da sua cidade.<span> Sem enrolação.</span></h1><p>O que a Prefeitura gasta, quem decide e o que a Câmara faz. Tudo explicado para quem vive aqui.</p><a className="citizen-hero-link" href="#vereadores">Ver os 17 vereadores ↘</a> <a className="citizen-hero-link" href="#licitacoes">Acompanhar licitações ↗</a> <a className="citizen-hero-link" href="#executivo">Prefeito e equipe ↗</a></div></section>
+ <div className="citizen-counter-wrap"><ContadorSubsidios cidade="mirim"/></div>
+ <VereadoresMirim/>
+ <section id="executivo" className="container mirim-section"><p className="citizen-section-kicker">Executivo municipal</p><h2>Quanto custa a equipe do prefeito?</h2><p>Subsídios de referência fixados em lei para 2025–2028. Reajustes e pagamentos efetivos ainda precisam ser conferidos.</p><div className="mirim-grid">{[["Prefeito","Paulo de Oliveira e Silva","R$ 17.120"],["Vice-prefeita","Maria Helena Scudeler de Barros","R$ 8.560"],["Secretários","Por titular","R$ 12.560"]].map(([cargo,nome,valor])=><article key={cargo} className="mg-card"><p className="citizen-section-kicker">{cargo}</p><h3>{nome}</h3><strong className="mirim-kpi">{valor}</strong><small> / mês</small></article>)}</div><p className="mg-note">A remuneração da vice é devida quando em exercício da função. A folha de gabinete, adjuntos e assessores está em apuração.</p><a className="mirim-source" href={f.folha}>Consultar folha oficial ↗</a><div className="mirim-card-actions"><a href={f.gabinete}>Gabinete ↗</a><a href={f.executivo}>Lei 6.786/2024 ↗</a><a href={f.secretario}>Lei 6.679/2023 ↗</a></div></section>
+ <DadosMirim/>
+ <section id="fontes" className="container mirim-section"><h2>Fontes e metodologia</h2><p>Dados independentes de Mogi Guaçu. Código IBGE 3530805. A lista de vereadores e os subsídios têm origem nos registros oficiais consultados em 24/12/2026.</p><div className="mirim-grid">{[["Prefeitura",f.prefeitura],["Câmara · lista oficial",f.camara],["Sistema legislativo",f.legislativo],["TCE-SP · despesas",f.tce],["PNCP · contratações",f.pncp],["Folha de pagamento",f.folha],["Votos eleitorais · posse",f.posse]].map(([nome,url])=><a className="mg-card" key={nome} href={url}>{nome} ↗</a>)}</div><p>As fontes TCE-SP e PNCP têm coleta própria. A atividade parlamentar e a folha dependem de validação do acesso e do formato de origem. Informações pendentes não aparecem como zero.</p></section>
+ </main><SiteFooter cidade="mirim"/></>
+}

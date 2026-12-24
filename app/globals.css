@@ -395,3 +395,20 @@ h1, h2, h3, p { margin-top: 0; }
 .og-box .mg-controls>*{flex-basis:100%}
 .og-object{font-size:15px}
 }
+
+.city-switch{display:flex;gap:8px;padding-bottom:12px}
+.city-switch a{border:1px solid var(--border);padding:9px 22px;border-radius:9px;font-size:15px;font-weight:700;flex:1;text-align:center;max-width:230px}
+.city-switch .city-active{color:white;background:#192840;border-color:#192840}
+.mirim-section{padding-block:30px;scroll-margin-top:20px}
+.mirim-section h2{font-size:clamp(27px,4vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1.12;margin:8px 0 15px}
+.mirim-section p{margin:10px 0}
+.mirim-kpi{font-size:clamp(25px,4vw,38px);font-weight:800;letter-spacing:-.04em;color:#192840;overflow-wrap:anywhere}
+.mirim-source{display:block;text-decoration:underline;text-underline-offset:3px;margin:12px 0;color:#254cd2;font-weight:600;overflow-wrap:anywhere}
+.mirim-card-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.mirim-card-actions a{font-weight:700;color:#254cd2}
+.mirim-initials{display:grid;place-items:center;background:#e6ebf6;color:#192840;font-weight:800;font-size:26px;width:74px;height:80px;border-radius:14px;flex:none}
+.mirim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.mirim-table{display:grid;gap:8px}
+.mirim-table details{background:white;border:1px solid var(--border);padding:16px;border-radius:14px}
+.mirim-table summary{cursor:pointer;font-weight:bold;overflow-wrap:anywhere}
+@media(max-width:600px){.header-inner{flex-wrap:wrap;padding-block:12px}.city-switch a{padding-inline:8px}.mirim-section{padding-block:24px}}

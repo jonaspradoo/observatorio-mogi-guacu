@@ -71,7 +71,7 @@ def collect_all(start: date, end: date, output: Path = DEFAULT, modalities=MODAL
         })
     old = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
     if old and (old.get("schema") != 1 or old.get("status") != "catalogo_municipal_experimental"
-                or old.get("municipio_ibge") != MUNICIPIO
+                or old.get("municipio_ibge") != municipio
                 or old.get("ano_publicacao", start.year) != start.year):
         raise ValueError("Histórico incompatível; não sobrescrever")
     merged = {r["id"]: r for r in old.get("registros", [])}
