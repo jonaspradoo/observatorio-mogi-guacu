@@ -9,7 +9,7 @@ export const fontesMirim={
   tce:"https://transparencia.tce.sp.gov.br/municipio/mogi-mirim/2026/despesas",
   pncp:"https://pncp.gov.br/app/editais",
   executivo:"https://www.mogimirim.sp.gov.br/uploads/legislacao/35933/yorn7hQ3nstlQ-XFoyEMmiqpNZzgK9rr.pdf",
-  secretario:"https://www.mogimirim.sp.gov.br/legislacao/index?LegislacaoSearch_id_=&page=149"
+  secretario:"https://www.mogimirim.sp.gov.br/legislacao/index?LegislacaoSearch%5Bid_legislacao_categoria%5D=3&LegislacaoSearch%5Bq%5D=&page=21"
 };
 export const vereadoresMirim=[
  ["Cristiano Gaioto","PDT",762],["Wagner Ricardo Pereira","PL",811],["Daniella Gonçalves de Amoedo Campos","PP",534],["Luis Roberto Tavares","Podemos",926],["Marcos Paulo Cegatti","PSD",574],["Ademir Souza Floretti Junior","Republicanos",603],["Alexandre Cintra","PSDB",417],["Cinoê Duzo","PP",735],["Ernani Luiz Donatti Gragnanello","PT",410],["Everton Bombarda","PDT",901],["João Victor Coutinho Gasparini","União Brasil",1686],["Manoel Eduardo Pereira da Cruz Palomino","PSD",1123],["Mara Cristina Choquetta","PDT",1141],["Marcio Evandro Ribeiro","União Brasil",579],["Marcos Antonio Franco","União Brasil",null],["Sargento Coran","PP",631],["Wilians Mendes de Oliveira","PDT",642]
