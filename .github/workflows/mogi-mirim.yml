@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - 'scripts/coletar_mogi_mirim.py'
+      - 'tests/test_cobertura_pncp_mirim.py'
       - 'scripts/coletar_legislativo_mirim.py'
       - 'scripts/coletar_pncp_amplo.py'
       - 'scripts/coletar_pncp.py'
@@ -18,7 +19,7 @@ permissions:
 jobs:
   coleta:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -39,6 +40,9 @@ jobs:
           path: historico
       - run: pip install beautifulsoup4 playwright -q
         if: matrix.fonte == 'legislativo'
+      - name: Validar cobertura PNCP
+        if: matrix.fonte == 'pncp'
+        run: PYTHONPATH=codigo python -m unittest discover -s codigo/tests -p test_cobertura_pncp_mirim.py
       - name: Coletar
         env:
           FONTE: ${{ matrix.fonte }}
