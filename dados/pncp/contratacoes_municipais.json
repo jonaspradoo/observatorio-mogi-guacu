@@ -20,10 +20,10 @@
     13
   ],
   "janela_ultima_consulta": {
-    "inicio": "2026-07-01",
-    "fim": "2026-07-31"
+    "inicio": "2026-11-27",
+    "fim": "2026-12-26"
   },
-  "registros_ultima_consulta": 69,
+  "registros_ultima_consulta": 61,
   "consulta_por_modalidade": [
     {
       "codigo": 1,
@@ -45,8 +45,8 @@
     },
     {
       "codigo": 4,
-      "paginas": 0,
-      "registros_municipais": 0,
+      "paginas": 1,
+      "registros_municipais": 2,
       "registros_outras_esferas": 0
     },
     {
@@ -58,26 +58,26 @@
     {
       "codigo": 6,
       "paginas": 1,
-      "registros_municipais": 7,
+      "registros_municipais": 4,
       "registros_outras_esferas": 3
     },
     {
       "codigo": 7,
-      "paginas": 0,
-      "registros_municipais": 0,
+      "paginas": 1,
+      "registros_municipais": 1,
       "registros_outras_esferas": 0
     },
     {
       "codigo": 8,
       "paginas": 2,
-      "registros_municipais": 58,
-      "registros_outras_esferas": 8
+      "registros_municipais": 48,
+      "registros_outras_esferas": 11
     },
     {
       "codigo": 9,
       "paginas": 1,
-      "registros_municipais": 4,
-      "registros_outras_esferas": 1
+      "registros_municipais": 6,
+      "registros_outras_esferas": 0
     },
     {
       "codigo": 10,
@@ -93,9 +93,9 @@
     },
     {
       "codigo": 12,
-      "paginas": 0,
+      "paginas": 1,
       "registros_municipais": 0,
-      "registros_outras_esferas": 0
+      "registros_outras_esferas": 1
     },
     {
       "codigo": 13,
