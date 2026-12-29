@@ -71,7 +71,7 @@ export default function Mandatos(){
  }
  function indicadores(v:typeof lista[number]){
   if(!dados)return null;
-  return <><dl className="mg-stats">{Object.entries(v.stats).map(([k,n])=><div key={k}><dt>{k}</dt><dd>{k==="Votos nominais"?num(n):<a className="audit-stat-link" href={propostaLink("guacu",String(v.id),({"Indicações":"Indicação","Projetos":"Projetos","Requerimentos":"Requerimento","Moções":"Moção"} as Record<string,string>)[k])} aria-label={num(n)+" "+k+" de "+v.apelido}>{num(n)} ↗</a>}</dd></div>)}</dl>
+  return <><dl className="mg-stats">{Object.entries(v.stats).map(([k,n])=><div key={k}><dt>{k}</dt><dd>{k==="Votos nominais"?num(n):<a className="audit-stat-link" href={propostaLink("guacu",String(v.id),({"Indicações":"Indicação","Projetos":"Projetos","Requerimentos":"Requerimento","Moções":"Moção"} as Record<string,string>)[k])} aria-label={num(n)+" "+k+" de "+v.apelido}>{num(n)}</a>}</dd></div>)}</dl>
   {v.f&&<p className="mg-note">Presença em <strong>{v.f.P} de {v.f.P+v.f.A+v.f.F}</strong> sessões registradas{v.f.suplente?" · Suplente":""}</p>}</>
  }
  return <section className="container" id="vereadores">
