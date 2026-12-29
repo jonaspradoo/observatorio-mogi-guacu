@@ -1,3 +1,4 @@
+import AcessoFiscalizacao from "@/components/acesso-fiscalizacao";
 import Mandatos from "@/components/mandatos";
 import Link from "next/link";
 import { orgaos } from "@/lib/orgaos";
@@ -50,6 +51,7 @@ export default function Home() {
           <ContadorSubsidios />
         </div>
 
+        <AcessoFiscalizacao cidade="guacu" />
         <Mandatos />
         <section className="citizen-entry" id="comece" aria-labelledby="inicio-exploracao">
           <div className="container">

@@ -1,3 +1,4 @@
+import AcessoFiscalizacao from "@/components/acesso-fiscalizacao";
 import {SiteHeader,SiteFooter} from "@/components/site-shell";
 import ContadorSubsidios from "@/components/contador-subsidios";
 import {VereadoresMirim,AtividadeMirim} from "@/components/mogi-mirim";
@@ -9,6 +10,7 @@ export default function MogiMirim(){
  return <><SiteHeader cidade="mirim"/><main id="conteudo" className="citizen-home">
  <section className="citizen-hero"><div className="container citizen-hero-inner"><div className="citizen-kicker"><span className="citizen-live-dot"/><span>Seu radar da política municipal</span><span className="citizen-city">Mogi Mirim · SP</span></div><h1>A política da sua cidade.<span> Sem enrolação.</span></h1><p>O que a Prefeitura gasta, quem decide e o que a Câmara faz. Tudo explicado para quem vive aqui.</p><a className="citizen-hero-link" href="#vereadores">Ver os 17 vereadores ↘</a> <a className="citizen-hero-link" href="#licitacoes">Acompanhar licitações ↗</a> <a className="citizen-hero-link" href="#executivo">Prefeito e equipe ↗</a></div></section>
  <div className="citizen-counter-wrap"><ContadorSubsidios cidade="mirim"/></div>
+ <AcessoFiscalizacao cidade="mirim"/>
  <VereadoresMirim/>
  <AtividadeMirim/>
  <ExecutivoMirim/>

@@ -11,6 +11,8 @@ export function SiteHeader({cidade="guacu"}:{cidade?:"guacu"|"mirim"}) {
         </Link>
         <nav className="main-nav" aria-label="Navegação principal">
           <Link href={base+"#vereadores"}>Vereadores</Link>
+          <Link href={"/propostas?cidade="+cidade}>Propostas</Link>
+          <Link href={"/fiscalizacao?cidade="+cidade}>Fiscalização</Link>
           {mirim&&<Link href={base+"#executivo"}>Prefeito</Link>}
           <Link href={mirim?base+"#fontes":"/metodologia"}>Como funciona</Link>
         </nav>

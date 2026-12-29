@@ -1,0 +1,4 @@
+import {fiscalLink,propostaLink,type Cidade} from "@/lib/fiscalizacao";
+export default function AcessoFiscalizacao({cidade}:{cidade:Cidade}){
+ return <section className="container audit-entry" aria-labelledby="audit-entry-title"><div className="audit-entry-copy"><p className="citizen-section-kicker">Fiscalize o que afeta você</p><h2 id="audit-entry-title">O que pediram para sua rua?</h2><form action="/propostas" method="get" className="audit-query-form"><input type="hidden" name="cidade" value={cidade}/><input name="q" aria-label="Buscar sua rua ou bairro" placeholder="Digite a rua, bairro ou assunto" type="search"/><button type="submit">Buscar propostas ↗</button></form></div><div className="audit-entry-links"><a href={propostaLink(cidade)}>Todas as propostas <span>↗</span></a><a href={propostaLink(cidade)+"&modo=repeticoes"}>Pedidos semelhantes <span>↗</span></a><a href={fiscalLink(cidade)}>Investigar valores públicos <span>↗</span></a></div></section>
+}
