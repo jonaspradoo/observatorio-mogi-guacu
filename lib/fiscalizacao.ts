@@ -40,7 +40,7 @@ export function repeticoes(propostas:Proposta[]){
   const t=normal(p.texto).replace(/\b(ver|cons|dr|dra|prof|profa|eng|cel|dep|pres|gov|gen|cap|maj|sarg|st|sta|jd)\.(?=\s+[a-z])/g,"$1"),servico=servicos.find(([,re])=>re.test(t))?.[0];
   if(!servico)continue;
   // Só agrupamos menções estruturadas; não deduzimos endereços ou resolução do problema.
-  const rua=t.match(/\b(rua|avenida|travessa|praca|estrada)\s+([a-z0-9][a-z0-9 .'-]{2,100}?)(?=\s+(?:no|na|nos|nas)\s+(?:jardim|jd\.?|vila|bairro|parque|residencial|loteamento|centro)\b|\s+(?:numero|nº|n°|defronte|em frente|esquina|proximo|entre)\b|[,;.!?]|$)/i);
+  const rua=t.match(/\b(rua|avenida|travessa|praca|estrada)\s+([a-z0-9][a-z0-9 .'-]{2,100}?)(?=\s+(?:no|na|nos|nas)\s+(?:jardim|jd\.?|vila|bairro|parque|residencial|loteamento|centro)\b|\s+(?:numero|nº|n°|defronte|em frente|esquina|proximo|entre|tendo como|situad[oa]|localizad[oa]|com inicio|em toda|nas proximidades|trecho|em direcao|sentido|altura|ao lado|junto ao|bem como)\b|[,;.!?]|$)/i);
   if(!rua)continue;
   const nome=rua[2].trim().replace(/\s+/g," ");
   if(nome.split(" ").length>9||nome.length<3||/\b(?:e (?:rua|avenida)|com a (?:rua|avenida)|localizada|localizado|municipio|realizacao|sem denominacao)\b/.test(nome)||/^(?:ver|cons|dr|dra|prof|profa|eng|cel|dep|pres|gov|gen|cap|maj|sarg|st|sta)$/.test(nome))continue;
