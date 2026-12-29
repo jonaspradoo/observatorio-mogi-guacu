@@ -1,4 +1,6 @@
 "use client";
+import {propostaLink} from "@/lib/fiscalizacao";
+import {chaveNome} from "@/lib/mandatos-mirim";
 import {useEffect,useState} from "react";
 import {MandatosMirim,validarMandatos,estatisticas,materiasUnicas,normalNome,VotoMirim} from "@/lib/mandatos-mirim";
 const url="https://raw.githubusercontent.com/jonaspradoo/observatorio-mogi-guacu/dados-coletados/dados/mogi-mirim/2026/mandatos.json";
@@ -13,7 +15,7 @@ export function CoberturaMirim({dados}:{dados:MandatosMirim}){
 export function IndicadoresMirim({dados,nome,aberto=false}:{dados:MandatosMirim;nome:string;aberto?:boolean}){
  const e=estatisticas(dados,nome);
  const [limite,L]=useState(5);
- return <><dl className="mg-stats">{[["Propostas",e.materias.length],["Indicações",e.indicacoes],["Projetos",e.projetos],["Requerimentos",e.requerimentos],["Presenças",e.presencas.length?e.presentes+"/"+e.presencas.length:"—"],["Votos nominais identificados",e.votos.length?e.votos.length:"—"]].map(([label,n])=><div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}</dl>
+ return <><dl className="mg-stats">{[["Propostas",e.materias.length],["Indicações",e.indicacoes],["Projetos",e.projetos],["Requerimentos",e.requerimentos],["Presenças",e.presencas.length?e.presentes+"/"+e.presencas.length:"—"],["Votos nominais identificados",e.votos.length?e.votos.length:"—"]].map(([label,n])=><div key={label}><dt>{label}</dt><dd>{["Propostas","Indicações","Projetos","Requerimentos"].includes(String(label))?<a className="audit-stat-link" href={propostaLink("mirim",chaveNome(nome),({"Indicações":"Indicação","Projetos":"Projetos","Requerimentos":"Requerimento"} as Record<string,string>)[String(label)])} aria-label={n+" "+label+" de "+nome}>{n} ↗</a>:n}</dd></div>)}</dl>
  {aberto&&<><p className="mg-note">Autoria e coautoria, sem contar subscrições. Cada documento conta uma vez, mesmo em várias sessões. Frequência considera o primeiro registro de frequência publicado por sessão. {e.presencas.length?e.ausentes+" ausências registradas.":"Sem frequência individual identificada."} Votação simbólica não identifica cada voto.</p>
  <h4>Matérias do vereador</h4>{e.materias.length?<div className="mirim-table">{e.materias.slice(0,limite).map(m=><details key={m.url}><summary>{m.titulo}</summary><p>{m.texto}</p><small>Primeira sessão encontrada: {m.data}</small><a className="mirim-source" href={m.url}>Documento oficial ↗</a></details>)}</div>:<p className="mg-note">Nenhuma matéria com autoria identificada no recorte.</p>}
  {e.materias.length>limite&&<button type="button" className="mg-btn" onClick={()=>L(limite+5)}>Mais matérias</button>}

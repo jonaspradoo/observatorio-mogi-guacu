@@ -1,5 +1,6 @@
 "use client";
 
+import {propostaLink} from "@/lib/fiscalizacao";
 import { classificar } from "../lib/assuntos";
 import { useState, useEffect } from "react";
 import perfis from "../lib/perfis.json";
@@ -70,7 +71,7 @@ export default function Mandatos(){
  }
  function indicadores(v:typeof lista[number]){
   if(!dados)return null;
-  return <><dl className="mg-stats">{Object.entries(v.stats).map(([k,n])=><div key={k}><dt>{k}</dt><dd>{num(n)}</dd></div>)}</dl>
+  return <><dl className="mg-stats">{Object.entries(v.stats).map(([k,n])=><div key={k}><dt>{k}</dt><dd>{k==="Votos nominais"?num(n):<a className="audit-stat-link" href={propostaLink("guacu",String(v.id),({"Indicações":"Indicação","Projetos":"Projetos","Requerimentos":"Requerimento","Moções":"Moção"} as Record<string,string>)[k])} aria-label={num(n)+" "+k+" de "+v.apelido}>{num(n)} ↗</a>}</dd></div>)}</dl>
   {v.f&&<p className="mg-note">Presença em <strong>{v.f.P} de {v.f.P+v.f.A+v.f.F}</strong> sessões registradas{v.f.suplente?" · Suplente":""}</p>}</>
  }
  return <section className="container" id="vereadores">
@@ -93,7 +94,7 @@ export default function Mandatos(){
  <select aria-label="Ordenar por" value={ordem} onChange={e=>setOrdem(e.target.value)}>{["Nome","Eleição",...Object.keys(lista[0].stats)].map(x=><option key={x} value={x}>{x==="Nome"?"Nome de A a Z":x==="Eleição"?"Mais votos em 2024":"Mais "+x.toLowerCase()}</option>)}</select>
  </div>
  {!mostrar.length&&<p>Nenhum vereador encontrado com esses filtros.</p>}
- <div className="mg-grid">{mostrar.map(v=><article key={v.id} className="mg-card"><Pessoa v={v}/>{indicadores(v)}<button className="mg-btn" onClick={()=>{setMensagem("");location.hash="vereador-"+v.id}}>Ver atuação <span>↗</span></button></article>)}</div>
+ <div className="mg-grid">{mostrar.map(v=><article key={v.id} className="mg-card"><Pessoa v={v}/>{indicadores(v)}<a className="audit-card-link" href={propostaLink("guacu",String(v.id))}>Ler todas as propostas →</a><button className="mg-btn" onClick={()=>{setMensagem("");location.hash="vereador-"+v.id}}>Ver atuação <span>↗</span></button></article>)}</div>
  </>}
  <div id="atividade">
  <h2>{votando?"Como votou a Câmara?":"Últimas propostas"}</h2>
