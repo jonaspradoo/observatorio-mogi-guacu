@@ -20,10 +20,10 @@
     13
   ],
   "janela_ultima_consulta": {
-    "inicio": "2026-12-02",
+    "inicio": "2026-12-01",
     "fim": "2026-12-31"
   },
-  "registros_ultima_consulta": 52,
+  "registros_ultima_consulta": 56,
   "consulta_por_modalidade": [
     {
       "codigo": 1,
@@ -63,14 +63,14 @@
     },
     {
       "codigo": 7,
-      "paginas": 0,
-      "registros_municipais": 0,
+      "paginas": 1,
+      "registros_municipais": 1,
       "registros_outras_esferas": 0
     },
     {
       "codigo": 8,
       "paginas": 2,
-      "registros_municipais": 42,
+      "registros_municipais": 45,
       "registros_outras_esferas": 9
     },
     {

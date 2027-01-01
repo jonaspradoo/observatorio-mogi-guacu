@@ -10,11 +10,12 @@
     8,
     9,
     10,
-    11
+    11,
+    12
   ],
   "ultima_janela_concluida": {
-    "inicio": "2026-03-01",
-    "fim": "2026-03-31",
-    "registros_municipais": 116
+    "inicio": "2026-12-01",
+    "fim": "2026-12-31",
+    "registros_municipais": 56
   }
 }
