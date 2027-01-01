@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "status": "catalogo_municipal_experimental",
+  "fonte": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
+  "municipio_ibge": 3530706,
+  "ano_publicacao": 2027,
+  "modalidades_consultadas": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "janela_ultima_consulta": {
+    "inicio": "2027-01-01",
+    "fim": "2027-01-01"
+  },
+  "registros_ultima_consulta": 0,
+  "consulta_por_modalidade": [
+    {
+      "codigo": 1,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 2,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 3,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 4,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 5,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 6,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 7,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 8,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 9,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 10,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 11,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 12,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    },
+    {
+      "codigo": 13,
+      "paginas": 0,
+      "registros_municipais": 0,
+      "registros_outras_esferas": 0
+    }
+  ],
+  "total_registros_historico": 0,
+  "orgaos_encontrados": [],
+  "registros": [],
+  "limites": [
+    "Cobertura restrita às datas efetivamente consultadas; não equivale a todas as contratações históricas.",
+    "Todos os códigos de modalidade 1-13 foram consultados, mas registros não publicados no PNCP não aparecem.",
+    "Órgãos são identificados por CNPJ e esfera; unidades municipais podem diferir da administração direta.",
+    "Valores publicados, inclusive 0, não significam valores pagos ou custo nulo.",
+    "Nenhuma suspeita de irregularidade é inferida automaticamente."
+  ]
+}
